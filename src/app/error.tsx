@@ -12,14 +12,13 @@ export default function GlobalRouteError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  useEffect(() => {
-    // Detect ChunkLoadError caused by server restarts or hot-reloading cache mismatch
-    const isChunkError =
-      error.name === "ChunkLoadError" ||
-      error.message?.includes("Loading chunk") ||
-      error.message?.includes("failed to fetch") ||
-      error.message?.includes("dynamically imported module");
+  const isChunkError =
+    error.name === "ChunkLoadError" ||
+    error.message?.includes("Loading chunk") ||
+    error.message?.includes("failed to fetch") ||
+    error.message?.includes("dynamically imported module");
 
+  useEffect(() => {
     if (isChunkError && typeof window !== "undefined") {
       const lastReload = sessionStorage.getItem("nexora_chunk_reload_ts");
       const now = Date.now();
@@ -29,7 +28,7 @@ export default function GlobalRouteError({
         window.location.reload();
       }
     }
-  }, [error]);
+  }, [isChunkError]);
 
   return (
     <div className="min-h-[75vh] flex flex-col items-center justify-center px-4 relative overflow-hidden text-center bg-white">
@@ -44,22 +43,24 @@ export default function GlobalRouteError({
       </span>
 
       <h1 className="text-3xl sm:text-5xl font-bold font-heritage tracking-tight text-[#111111] mb-3">
-        Client Route Sync in Progress
+        {isChunkError ? "Client Route Sync in Progress" : "Application Error"}
       </h1>
 
       <p className="text-sm sm:text-base text-[#3f3f4c] font-medium max-w-md mx-auto mb-8 leading-relaxed">
-        The application received an updated bundle from the development server. Refresh to sync your browser with the latest compiled assets.
+        {isChunkError
+          ? "The application received an updated bundle from the server. Refresh to sync your browser with the latest compiled assets."
+          : error.message || "An unexpected client error occurred."}
       </p>
 
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Button
           variant="violet"
           size="lg"
-          onClick={() => window.location.reload()}
+          onClick={() => (isChunkError ? window.location.reload() : reset())}
           className="shadow-md gap-2 font-bold"
         >
           <RotateCw className="w-4 h-4" />
-          Reload Route
+          {isChunkError ? "Reload Route" : "Try Again"}
         </Button>
         <Button href="/" variant="secondary" size="lg" className="gap-2 font-semibold">
           <Home className="w-4 h-4 text-secondary" />

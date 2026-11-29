@@ -26,7 +26,7 @@ export default function DocsPage() {
   -H "Authorization: Bearer nx_live_YOUR_KEY_HERE" \\
   -H "Content-Type: application/json" \\
   -d '{
-    "model": "gemini-2.5-flash",
+    "model": "gemini-3.8-flash",
     "messages": [
       {"role": "user", "content": "Analyze our infrastructure architecture latency metrics."}
     ]
@@ -42,7 +42,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="gemini-2.5-flash", # Or "google-veo-video-2", "claude-3-5-sonnet", "gpt-4o"
+    model="gemini-3.8-flash", # Or "google-veo-video-2", "claude-3-5-sonnet", "gpt-4o"
     messages=[
         {"role": "user", "content": "Generate technical system architecture draft."}
     ]

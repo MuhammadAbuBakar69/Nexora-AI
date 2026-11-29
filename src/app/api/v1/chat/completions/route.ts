@@ -102,8 +102,10 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json().catch(() => null);
-    const rawModel = typeof body?.model === "string" ? body.model.trim() : "gemini-2.5-flash";
-    const model = rawModel.replace(/^(google|openai|anthropic)\//, "");
+    const rawModel = typeof body?.model === "string" ? body.model.trim() : "gemini-3.8-flash";
+    const strippedModel = rawModel.replace(/^(google|openai|anthropic)\//, "");
+    const model =
+      strippedModel === "gemini-2.5-flash" ? "gemini-3.8-flash" : strippedModel;
     const messages: ChatMessage[] = Array.isArray(body?.messages) ? body.messages : [];
 
     if (messages.length === 0) {
