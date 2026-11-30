@@ -123,8 +123,8 @@ export async function POST(request: Request) {
 
     const checkoutBase =
       env === "production"
-        ? "https://getsafepay.com/checkout/pay"
-        : "https://sandbox.api.getsafepay.com/checkout/pay";
+        ? "https://www.getsafepay.com/components"
+        : "https://sandbox.api.getsafepay.com/components";
 
     const checkoutUrl =
       `${checkoutBase}?env=${env}` +
