@@ -51,8 +51,8 @@ export function QuotaQuoteCalculator({ onRequestQuota }: QuotaQuoteCalculatorPro
     tokenMillions >= 50 || videoSeconds >= 300
       ? "enterprise"
       : tokenMillions >= 10 || videoSeconds >= 60
-      ? "growth"
-      : "starter";
+        ? "growth"
+        : "starter";
 
   const handleRequestAllocation = () => {
     const quote: CustomerQuote = {
@@ -81,7 +81,7 @@ export function QuotaQuoteCalculator({ onRequestQuota }: QuotaQuoteCalculatorPro
           <span>Real-Time Quota &amp; Commercial Estimator</span>
         </div>
         <div className="flex items-center gap-3 text-[11px]">
-          <span className="hidden sm:inline">$1.00 = ₨280.00 PKR</span>
+          <span className="hidden sm:inline">$1.00 = PKR 280.00</span>
           <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
             Safepay &amp; Raast Ready
           </span>
@@ -213,22 +213,20 @@ export function QuotaQuoteCalculator({ onRequestQuota }: QuotaQuoteCalculatorPro
                 <button
                   type="button"
                   onClick={() => setCurrency("PKR")}
-                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
-                    currency === "PKR"
-                      ? "bg-[#111111] text-white"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
+                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${currency === "PKR"
+                    ? "bg-[#111111] text-white"
+                    : "text-slate-600 hover:text-slate-900"
+                    }`}
                 >
                   PKR
                 </button>
                 <button
                   type="button"
                   onClick={() => setCurrency("USD")}
-                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
-                    currency === "USD"
-                      ? "bg-[#111111] text-white"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
+                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${currency === "USD"
+                    ? "bg-[#111111] text-white"
+                    : "text-slate-600 hover:text-slate-900"
+                    }`}
                 >
                   USD
                 </button>
@@ -240,9 +238,9 @@ export function QuotaQuoteCalculator({ onRequestQuota }: QuotaQuoteCalculatorPro
                 Estimated Monthly Total
               </span>
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+                <span className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
                   {currency === "PKR"
-                    ? `₨${totalPkr.toLocaleString()}`
+                    ? `PKR ${totalPkr.toLocaleString()}`
                     : `$${totalUsd.toFixed(2)}`}
                 </span>
                 <span className="text-xs text-slate-500">/ month</span>
@@ -255,33 +253,33 @@ export function QuotaQuoteCalculator({ onRequestQuota }: QuotaQuoteCalculatorPro
             <div className="py-4 space-y-2 text-xs">
               <div className="flex items-center justify-between text-slate-600">
                 <span>LLM Text Tokens ({tokenMillions}M)</span>
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-slate-900 tabular-nums">
                   {currency === "PKR"
-                    ? `₨${Math.round(tokenCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                    ? `PKR ${Math.round(tokenCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
                     : `$${tokenCostUsd.toFixed(2)}`}
                 </span>
               </div>
               <div className="flex items-center justify-between text-slate-600">
                 <span>Google Veo Video ({videoSeconds}s)</span>
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-slate-900 tabular-nums">
                   {currency === "PKR"
-                    ? `₨${Math.round(videoCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                    ? `PKR ${Math.round(videoCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
                     : `$${videoCostUsd.toFixed(2)}`}
                 </span>
               </div>
               <div className="flex items-center justify-between text-slate-600">
                 <span>Media Generation ({imageUnits} img)</span>
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-slate-900 tabular-nums">
                   {currency === "PKR"
-                    ? `₨${Math.round(imageCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                    ? `PKR ${Math.round(imageCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
                     : `$${imageCostUsd.toFixed(2)}`}
                 </span>
               </div>
               <div className="flex items-center justify-between text-slate-600">
                 <span>Edge Routing &amp; Caching</span>
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-slate-900 tabular-nums">
                   {currency === "PKR"
-                    ? `₨${Math.round(platformFeeUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                    ? `PKR ${Math.round(platformFeeUsd * USD_TO_PKR_RATE).toLocaleString()}`
                     : `$${platformFeeUsd.toFixed(2)}`}
                 </span>
               </div>
@@ -308,7 +306,9 @@ export function QuotaQuoteCalculator({ onRequestQuota }: QuotaQuoteCalculatorPro
                   onClick={() => setIsSadaPayOpen(true)}
                   className="w-full rounded-full bg-[#02AAB0] hover:bg-[#008f94] text-white text-xs font-semibold h-11 px-4 inline-flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
                 >
-                  <span>Checkout via Safepay / SadaPay (₨{totalPkr.toLocaleString()} PKR)</span>
+                  <span className="tabular-nums">
+                    Checkout via Safepay / SadaPay (PKR {totalPkr.toLocaleString()})
+                  </span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
 
@@ -332,7 +332,7 @@ export function QuotaQuoteCalculator({ onRequestQuota }: QuotaQuoteCalculatorPro
       <SadaPayCheckoutModal
         isOpen={isSadaPayOpen}
         onClose={() => setIsSadaPayOpen(false)}
-        planName={`${recommendedPlan.toUpperCase()} Tier (${tokenMillions}M Tokens)`}
+        planName={`${recommendedPlan.charAt(0).toUpperCase()}${recommendedPlan.slice(1)} Tier (${tokenMillions}M Tokens)`}
         amountPkr={totalPkr}
         amountUsd={totalUsd}
         tokensAllocated={tokenMillions * 1_000_000}
