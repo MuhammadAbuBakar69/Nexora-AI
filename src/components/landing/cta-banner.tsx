@@ -1,64 +1,87 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Terminal, ShieldCheck, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { SITE_TEXT } from "@/content/site-text";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, Sparkles, Terminal } from "lucide-react";
 
 export function CtaBanner() {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !cardRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        cardRef.current,
+        { opacity: 0.92, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: cardRef.current,
+            start: "top 92%",
+            once: true,
+          },
+        }
+      );
+    }, cardRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="py-20 bg-[#F6F6F3] border-b border-[#E2E2DA] select-none font-sans relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#111111] text-white p-8 sm:p-14 relative border border-[#282828] font-mono overflow-hidden">
-          {/* Subtle Ambient Indigo Mesh Glow */}
-          <div className="absolute -top-[30%] -right-[20%] w-[550px] h-[550px] bg-indigo-600/10 opacity-30 filter blur-[100px] rounded-full pointer-events-none" />
+    <section className="py-20 sm:py-24 bg-white border-b border-slate-100 select-none font-sans">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          ref={cardRef}
+          className="relative rounded-3xl border border-slate-200/80 bg-[#FAFBFF] p-8 sm:p-14 text-center overflow-hidden shadow-[0_18px_55px_rgba(15,23,42,0.05)]"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[280px] rounded-full opacity-75"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(219,234,254,0.85) 0%, rgba(250,251,255,0) 70%)",
+            }}
+          />
 
-          {/* Corner Crosshairs */}
-          <span className="absolute top-2 left-3 text-xs text-[#666666] select-none">+</span>
-          <span className="absolute top-2 right-3 text-xs text-[#666666] select-none">+</span>
-          <span className="absolute bottom-2 left-3 text-xs text-[#666666] select-none">+</span>
-          <span className="absolute bottom-2 right-3 text-xs text-[#666666] select-none">+</span>
+          <div className="relative z-10 max-w-2xl mx-auto">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-3.5 py-1 text-xs font-medium text-slate-600 shadow-2xs mb-5">
+              <Sparkles className="w-3.5 h-3.5 text-sky-600" />
+              <span>{SITE_TEXT.ctaBanner.badge}</span>
+            </div>
 
-          {/* Top Telemetry Header */}
-          <div className="flex flex-wrap items-center justify-between text-[10px] tracking-widest text-[#888899] uppercase mb-6 pb-3 border-b border-[#282828]">
-            <span className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              DWG: CTA-INGRESS-01 // MESH READY
-            </span>
-            <span>SCALE: 1:1 • NODE: ANYCAST-GLOBAL</span>
-          </div>
-
-          <div className="max-w-3xl relative z-10">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-violet-300 bg-violet-950/60 px-2.5 py-1 border border-violet-800/60 mb-4 inline-block">
-              // UNIFIED CONTROL PLANE
-            </span>
-
-            <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-white mb-5 leading-[1.12]">
-              EXPERIENCE TOTAL GOVERNANCE OVER YOUR <span className="text-violet-400">AI INFRASTRUCTURE</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight mb-4">
+              {SITE_TEXT.ctaBanner.heading}
             </h2>
 
-            <p className="text-xs sm:text-sm text-[#AAAAAA] leading-relaxed mb-8 max-w-2xl font-sans">
-              Join engineering teams orchestrating multi-provider AI workloads with single-key governance, hard cost caps, Google Veo video inference, and real-time observability.
+            <p className="text-base font-medium text-slate-600 leading-[1.65] mb-8">
+              {SITE_TEXT.ctaBanner.subtitle}
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center gap-3">
-              <Button
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
                 href="/signup"
-                size="lg"
-                className="w-full sm:w-auto bg-white text-[#111111] hover:bg-[#EAEAEA] font-bold uppercase tracking-wider text-xs px-8 py-3.5 border border-white"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] hover:bg-slate-800 text-white text-sm font-semibold px-7 py-3 shadow-[0_10px_25px_-8px_rgba(15,23,42,0.35)] transition-all"
               >
-                <span>Provision Account</span>
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-              <Button
+                <span>{SITE_TEXT.ctaBanner.primaryCta}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
                 href="/dashboard"
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto bg-transparent text-white hover:bg-[#1A1A1A] font-bold uppercase tracking-wider text-xs px-7 py-3.5 border border-[#444444]"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-sm font-semibold px-7 py-3 shadow-xs transition-all"
               >
-                <Terminal className="w-4 h-4 mr-2 text-[#888888]" />
-                <span>Launch Gateway Console</span>
-              </Button>
+                <Terminal className="w-4 h-4 text-slate-500" />
+                <span>{SITE_TEXT.ctaBanner.secondaryCta}</span>
+              </Link>
             </div>
           </div>
         </div>

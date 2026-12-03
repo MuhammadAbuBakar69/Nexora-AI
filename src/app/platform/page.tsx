@@ -1,281 +1,265 @@
 "use client";
 
-import React, { useState } from "react";
-import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { animate } from "animejs";
 import {
   Cpu,
-  Layers,
-  Database,
   ShieldCheck,
+  Database,
+  Layers,
+  CheckCircle2,
   Zap,
-  Lock,
-  ArrowRight,
-  GitBranch,
-  Server,
-  Activity,
-  HardDrive,
-  KeyRound,
-  Check,
-  Terminal,
 } from "lucide-react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
+import { PageHero } from "@/components/landing/page-hero";
 import { ArchitectureFlowSection } from "@/components/landing/architecture-flow";
 import { EdgeTopologySection } from "@/components/landing/edge-topology";
-import { AnimatedSunsetMesh } from "@/components/ui/animated-sunset-mesh";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const PILLARS = [
+  {
+    id: "routing",
+    label: "Multi-Provider Routing",
+    icon: Cpu,
+    headline: "Deterministic routing with instant cross-cloud failover",
+    summary:
+      "Route traffic across Google Gemini, Anthropic Claude, and OpenAI using latency-aware Anycast weighting. When an upstream provider degrades, Nexora reroutes in under 12ms with zero dropped streams.",
+    metrics: [
+      { label: "Failover Switchover", value: "< 12 ms" },
+      { label: "Unified Endpoint", value: "/api/v1/chat/completions" },
+      { label: "Streaming Support", value: "SSE / HTTP/3" },
+    ],
+    bullets: [
+      "Automatic circuit-breaking on upstream 429 or 5xx spikes",
+      "Drop-in OpenAI SDK compatibility with zero client rewrites",
+      "Model alias mapping so you can upgrade weights without redeploys",
+    ],
+  },
+  {
+    id: "quotas",
+    label: "Tenant Token Quotas",
+    icon: Layers,
+    headline: "Hard budget caps and isolated RPM ceilings per key",
+    summary:
+      "Prevent runaway inference bills before they happen. Enforce exact monthly token allowances, per-minute rate ceilings, and automatic Safepay/SadaPay top-up triggers per customer workspace.",
+    metrics: [
+      { label: "Quota Check Overhead", value: "0.6 ms" },
+      { label: "Ceiling Granularity", value: "Per-Key / Per-Tenant" },
+      { label: "Currency Ledger", value: "USD & PKR" },
+    ],
+    bullets: [
+      "Atomic token debiting synced across all 32 edge regions",
+      "Real-time webhook alerts at 75%, 90%, and 100% consumption",
+      "Cryptographic key scoping restricted to approved model families",
+    ],
+  },
+  {
+    id: "caching",
+    label: "Semantic Vector Cache",
+    icon: Database,
+    headline: "Cut upstream token spend up to 40% with sub-5ms hits",
+    summary:
+      "Nexora computes lightweight prompt embeddings at the edge and resolves high-similarity queries directly from an encrypted, tenant-isolated vector store before invoking expensive models.",
+    metrics: [
+      { label: "Cache Hit Latency", value: "4.2 ms" },
+      { label: "Similarity Threshold", value: ">= 0.96 cosine" },
+      { label: "Avg Cost Reduction", value: "34% – 40%" },
+    ],
+    bullets: [
+      "Per-tenant encrypted namespace isolation with configurable TTLs",
+      "Deterministic bypass header for uncached realtime tool calls",
+      "Live cache hit ratio telemetry surfaced in the console",
+    ],
+  },
+  {
+    id: "storage",
+    label: "Zero-Data Retention",
+    icon: ShieldCheck,
+    headline: "Strict volatile memory streaming for sensitive workloads",
+    summary:
+      "Prompts and generated tokens never touch persistent disk storage. Metadata ledgers record only anonymized token counts and latency timings needed for billing and compliance audits.",
+    metrics: [
+      { label: "Payload Disk Storage", value: "0 bytes" },
+      { label: "Transport Security", value: "TLS 1.3 + PFS" },
+      { label: "Compliance Ready", value: "SOC2 & HIPAA" },
+    ],
+    bullets: [
+      "Volatile RAM-only request streaming from ingress to egress",
+      "PII redaction pipeline filters before upstream dispatch",
+      "Customer-managed key (CMEK) support for encrypted cache objects",
+    ],
+  },
+];
 
 export default function PlatformPage() {
-  const [activeTab, setActiveTab] = useState<"routing" | "quotas" | "caching" | "storage">("routing");
+  const [activeTab, setActiveTab] = useState("routing");
+  const panelRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".platform-reveal",
+        { opacity: 0.92, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 92%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !panelRef.current) return;
+
+    const anim = animate(panelRef.current, {
+      opacity: [0.45, 1],
+      translateY: [10, 0],
+      duration: 320,
+      ease: "outCubic",
+    });
+
+    return () => {
+      anim.revert();
+    };
+  }, [activeTab]);
+
+  const current = PILLARS.find((p) => p.id === activeTab) || PILLARS[0];
+  const ActiveIcon = current.icon;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F6F3] font-sans select-none">
+    <div className="min-h-screen flex flex-col bg-white font-sans text-slate-900">
       <Navbar />
 
-      <main className="flex-1 pt-24">
-        {/* CAD Blueprint Platform Hero */}
-        <section className="relative py-20 sm:py-28 overflow-hidden bg-[#F6F6F3] border-b border-[#E2E2DA]">
-          <div
-            className="absolute inset-0 pointer-events-none opacity-40 mix-blend-multiply z-[1]"
-            style={{
-              backgroundImage:
-                "radial-gradient(#111111 1px, transparent 1px), radial-gradient(#111111 1px, transparent 1px)",
-              backgroundSize: "24px 24px",
-              backgroundPosition: "0 0, 12px 12px",
-            }}
-          />
+      <main className="flex-1">
+        <PageHero
+          badge="Unified AI Gateway"
+          title="Smart routing & infrastructure built for scale"
+          subtitle="Deterministic multi-provider routing, edge quota enforcement, semantic vector caching, and Zero-Data Retention across 32 Anycast PoPs."
+          primaryCta={{ label: "Get started free", href: "/signup" }}
+          secondaryCta={{ label: "Open console", href: "/dashboard" }}
+        />
 
-          <span className="absolute top-4 left-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
-          <span className="absolute top-4 right-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
-          <span className="absolute bottom-4 left-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
-          <span className="absolute bottom-4 right-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
-
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center font-mono">
-            <div className="flex items-center justify-center gap-2 mb-6">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-violet-primary bg-violet-50 px-2.5 py-1 border border-violet-200">
-                DWG: SPEC-PLATFORM-01 // CORE MESH
-              </span>
+        {/* Core Platform Capabilities Interactive Section */}
+        <section
+          ref={sectionRef}
+          className="py-24 bg-white border-b border-slate-100"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="platform-reveal text-center max-w-2xl mx-auto mb-10">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3">
+                Explore the gateway core subsystems
+              </h2>
+              <p className="text-base text-slate-500 leading-relaxed">
+                Every request passes through four hardened infrastructure layers built for low latency and strict cost predictability.
+              </p>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-[#111111] mb-6 leading-[1.08]">
-              THE INTELLIGENT CONTROL PLANE FOR <span className="text-violet-primary">FRONTIER AI</span> WORKLOADS
-            </h1>
-
-            <p className="text-xs sm:text-sm text-[#444452] max-w-2xl mx-auto mb-8 leading-relaxed font-sans">
-              Explore the multi-layer infrastructure powering Nexora: sub-20ms edge termination, granular token quota governance, distributed semantic vector caching, and automated multi-cloud failover.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Button
-                href="/signup"
-                size="lg"
-                className="w-full sm:w-auto bg-[#111111] text-white hover:bg-black font-bold uppercase tracking-wider text-xs px-8 py-3.5 border border-[#111111]"
-              >
-                <span>Deploy Gateway Key</span>
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-              <Button
-                href="/developers"
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto bg-white text-[#111111] hover:bg-[#F2F2EE] font-bold uppercase tracking-wider text-xs px-7 py-3.5 border border-[#E2E2DA]"
-              >
-                <Terminal className="w-4 h-4 mr-2 text-[#777783]" />
-                <span>Developer Quickstart</span>
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        {/* Interactive Architecture Pillars Navigation */}
-        <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#E2E2DA]">
-          <div className="max-w-3xl mb-10 font-mono">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-violet-primary bg-violet-50 px-2.5 py-1 border border-violet-200">
-              ARCHITECTURE SPECIFICATIONS
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#111111] mt-4 mb-2">
-              FOUR CORE INFRASTRUCTURE PILLARS
-            </h2>
-            <p className="text-xs sm:text-sm text-[#555562] font-sans">
-              Select an architectural layer below to examine its internal mechanics, telemetry headers, and reliability guarantees.
-            </p>
-          </div>
-
-          {/* Pillar Tabs in CAD Style */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8 font-mono">
-            {[
-              { id: "routing", label: "Smart Routing & Failover", icon: GitBranch },
-              { id: "quotas", label: "Token Quota Engine", icon: Zap },
-              { id: "caching", label: "Semantic Vector Caching", icon: Database },
-              { id: "storage", label: "Encrypted Cloud Partitions", icon: HardDrive },
-            ].map((tab) => {
-              const Icon = tab.icon;
-              const isSelected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id as any)}
-                  className={`p-4 border transition-all text-left flex items-center gap-3 relative ${isSelected
-                    ? "bg-white border-[#111111] ring-1 ring-[#111111]"
-                    : "bg-[#F7F7F4] border-[#E2E2DA] hover:border-[#111111]"
+            {/* Pill Switcher */}
+            <div className="platform-reveal flex flex-wrap items-center justify-center gap-2 mb-10">
+              {PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                const isSelected = activeTab === pillar.id;
+                return (
+                  <button
+                    key={pillar.id}
+                    type="button"
+                    onClick={() => setActiveTab(pillar.id)}
+                    className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                      isSelected
+                        ? "bg-slate-900 text-white shadow-sm"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
                     }`}
-                >
-                  <Icon className={`w-4 h-4 shrink-0 ${isSelected ? "text-violet-primary" : "text-[#777783]"}`} />
-                  <span className="text-xs font-bold uppercase text-[#111111]">{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+                  >
+                    <Icon className="w-4 h-4" />
+                    <span>{pillar.label}</span>
+                  </button>
+                );
+              })}
+            </div>
 
-          {/* Tab Content Display */}
-          <div className="bg-white border border-[#E2E2DA] p-6 sm:p-10 relative font-mono">
-            <span className="absolute top-2 left-2 text-xs text-[#888892] select-none">+</span>
-            <span className="absolute top-2 right-2 text-xs text-[#888892] select-none">+</span>
-            <span className="absolute bottom-2 left-2 text-xs text-[#888892] select-none">+</span>
-            <span className="absolute bottom-2 right-2 text-xs text-[#888892] select-none">+</span>
-
-            {activeTab === "routing" && (
+            {/* Active Pillar Card */}
+            <div
+              ref={panelRef}
+              className="platform-reveal rounded-3xl bg-[#FAFBFF] border border-slate-200/80 p-6 sm:p-10 shadow-[0_18px_50px_rgba(15,23,42,0.05)]"
+            >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <span className="text-[10px] uppercase text-violet-primary font-bold">
-                    LAYER 01 // DYNAMIC PROXY ROUTER
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold uppercase text-[#111111]">
-                    Sub-second Multi-Provider Failover &amp; Load Balancing
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-700">
+                    <ActiveIcon className="w-3.5 h-3.5" />
+                    <span>{current.label}</span>
+                  </div>
+
+                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-snug">
+                    {current.headline}
                   </h3>
-                  <p className="text-xs text-[#555562] leading-relaxed font-sans">
-                    Nexora maintains persistent connection pools to Google Gemini, Google Veo, Anthropic, and OpenAI. If upstream providers throttle (HTTP 429) or return 500/503 errors, traffic cascades to your secondary configured fallback in under 12 milliseconds.
+
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {current.summary}
                   </p>
-                  <div className="space-y-2 pt-2 text-xs font-sans">
-                    <div className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span>Zero-code SDK provider switching via standard model identifiers</span>
+
+                  <ul className="space-y-3 pt-2">
+                    {current.bullets.map((bullet) => (
+                      <li
+                        key={bullet}
+                        className="flex items-start gap-2.5 text-sm text-slate-700"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="lg:col-span-5 grid grid-cols-1 gap-3.5">
+                  {current.metrics.map((metric) => (
+                    <div
+                      key={metric.label}
+                      className="rounded-2xl bg-white border border-slate-200/75 p-5 flex items-center justify-between shadow-2xs"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                          <Zap className="w-4 h-4" />
+                        </div>
+                        <span className="text-xs font-medium text-slate-500">
+                          {metric.label}
+                        </span>
+                      </div>
+                      <span className="text-sm font-bold font-mono text-slate-900">
+                        {metric.value}
+                      </span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span>Standardized OpenAI-compatible payload transformation across all providers</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                      <span>Circuit breakers isolate flaky endpoints without crashing client microservices</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-5 bg-[#111111] p-5 text-white font-mono text-xs border border-[#333333] space-y-3">
-                  <div className="text-[10px] text-[#888899] pb-2 border-b border-[#282828] flex justify-between">
-                    <span>CIRCUIT BREAKER STATE</span>
-                    <span className="text-emerald-400 font-bold">STATUS: ACTIVE</span>
-                  </div>
-                  <pre className="text-[11px] text-[#DDDDDD] overflow-x-auto leading-relaxed">
-                    {`{
-  "route": "google/gemini-2.5-flash",
-  "circuit_breaker": "CLOSED",
-  "upstream_latency_p95": "18ms",
-  "concurrency_limit": 2500,
-  "fallback_model": "anthropic/claude-3-5-sonnet"
-}`}
-                  </pre>
+                  ))}
                 </div>
               </div>
-            )}
-
-            {activeTab === "quotas" && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <span className="text-[10px] uppercase text-violet-primary font-bold">
-                    LAYER 02 // VOLATILE MEMORY LEDGER
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold uppercase text-[#111111]">
-                    Sub-millisecond Token Accounting &amp; Quota Ceilings
-                  </h3>
-                  <p className="text-xs text-[#555562] leading-relaxed font-sans">
-                    Every incoming prompt is tokenized and debited against the organization’s in-memory volatile quota buffer in sub-0.8ms. Hard ceiling limits enforce zero overdrafts by returning standard HTTP 429 status codes.
-                  </p>
-                </div>
-                <div className="lg:col-span-5 bg-[#111111] p-5 text-white font-mono text-xs border border-[#333333] space-y-3">
-                  <div className="text-[10px] text-[#888899] pb-2 border-b border-[#282828] flex justify-between">
-                    <span>LEDGER EVALUATION</span>
-                    <span className="text-emerald-400 font-bold">200 AUTHORIZED</span>
-                  </div>
-                  <pre className="text-[11px] text-[#DDDDDD] overflow-x-auto leading-relaxed">
-                    {`{
-  "tenant_id": "org_enterprise_primary",
-  "allocated_quota": 75000000,
-  "consumed_tokens": 32410800,
-  "overdraft_protection": "STRICT_HARD_CEILING"
-}`}
-                  </pre>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "caching" && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <span className="text-[10px] uppercase text-violet-primary font-bold">
-                    LAYER 03 // VECTOR CACHE
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold uppercase text-[#111111]">
-                    Sub-5ms Semantic Vector Prompt Caching
-                  </h3>
-                  <p className="text-xs text-[#555562] leading-relaxed font-sans">
-                    Identical or high-similarity prompts (cosine similarity ≥ 0.96) return cached completions from your encrypted tenant partition, reducing external API token charges by up to 40%.
-                  </p>
-                </div>
-                <div className="lg:col-span-5 bg-[#111111] p-5 text-white font-mono text-xs border border-[#333333] space-y-3">
-                  <div className="text-[10px] text-[#888899] pb-2 border-b border-[#282828] flex justify-between">
-                    <span>VECTOR INDEX EVALUATION</span>
-                    <span className="text-violet-400 font-bold">CACHE HIT (0.984)</span>
-                  </div>
-                  <pre className="text-[11px] text-[#DDDDDD] overflow-x-auto leading-relaxed">
-                    {`{
-  "cache_status": "HIT",
-  "cosine_similarity": 0.984,
-  "latency_saved": "320ms",
-  "cost_saved": "100%"
-}`}
-                  </pre>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "storage" && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <span className="text-[10px] uppercase text-violet-primary font-bold">
-                    LAYER 04 // STORAGE VAULTS
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold uppercase text-[#111111]">
-                    Hardware KMS Encrypted Vector Partitions
-                  </h3>
-                  <p className="text-xs text-[#555562] leading-relaxed font-sans">
-                    Vector caches and telemetry partitions are isolated per tenant with hardware AES-256-GCM encryption. CMEK customer-managed keys available for enterprise compliance.
-                  </p>
-                </div>
-                <div className="lg:col-span-5 bg-[#111111] p-5 text-white font-mono text-xs border border-[#333333] space-y-3">
-                  <div className="text-[10px] text-[#888899] pb-2 border-b border-[#282828] flex justify-between">
-                    <span>VAULT SECURITY</span>
-                    <span className="text-emerald-400 font-bold">AES-256-GCM</span>
-                  </div>
-                  <pre className="text-[11px] text-[#DDDDDD] overflow-x-auto leading-relaxed">
-                    {`{
-  "vault_id": "vlt_tenant_sec_01",
-  "cipher": "AES-256-GCM",
-  "key_derivation": "PBKDF2_SHA256",
-  "isolation_mode": "TENANT_SEPARATE"
-}`}
-                  </pre>
-                </div>
-              </div>
-            )}
+            </div>
           </div>
         </section>
 
-        {/* In-depth Request Lifecycle Flow */}
         <ArchitectureFlowSection />
-
-        {/* Global Edge Topology */}
         <EdgeTopologySection />
       </main>
 

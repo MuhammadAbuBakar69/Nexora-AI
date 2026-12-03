@@ -1,166 +1,212 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { Globe2, Server, Shield, Zap, Activity, Cpu } from "lucide-react";
-import { AnimatedSunsetMesh } from "@/components/ui/animated-sunset-mesh";
-import { GsapHeadline } from "@/components/animations/gsap-animator";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { animate } from "animejs";
+import { CheckCircle2, Globe2, Activity } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const REGIONS = [
+  {
+    id: "iad",
+    name: "US-East (Virginia)",
+    code: "iad-edge-01",
+    latency: "14 ms",
+    health: "Optimal",
+    throughput: "14.2k req/s",
+    providers: ["Google", "Anthropic", "OpenAI"],
+    uptime: "99.99%",
+  },
+  {
+    id: "pdx",
+    name: "US-West (Oregon)",
+    code: "pdx-edge-02",
+    latency: "18 ms",
+    health: "Optimal",
+    throughput: "9.8k req/s",
+    providers: ["Google", "OpenAI"],
+    uptime: "99.99%",
+  },
+  {
+    id: "fra",
+    name: "EU-Central (Frankfurt)",
+    code: "fra-edge-01",
+    latency: "19 ms",
+    health: "Optimal",
+    throughput: "12.5k req/s",
+    providers: ["Google", "Anthropic", "OpenAI"],
+    uptime: "99.99%",
+  },
+  {
+    id: "sin",
+    name: "AP-East (Singapore)",
+    code: "sin-edge-01",
+    latency: "24 ms",
+    health: "Optimal",
+    throughput: "7.6k req/s",
+    providers: ["Google", "OpenAI"],
+    uptime: "99.99%",
+  },
+];
 
 export function EdgeTopologySection() {
   const [selectedRegion, setSelectedRegion] = useState("iad");
+  const sectionRef = useRef<HTMLElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
 
-  const regions = [
-    {
-      id: "iad",
-      name: "US-East (Virginia)",
-      code: "iad-edge-01",
-      latency: "14 ms",
-      health: "OPTIMAL",
-      throughput: "14.2k req/s",
-      providers: ["Google", "Anthropic", "OpenAI"],
-      uptime: "99.99%",
-    },
-    {
-      id: "pdx",
-      name: "US-West (Oregon)",
-      code: "pdx-edge-02",
-      latency: "18 ms",
-      health: "OPTIMAL",
-      throughput: "9.8k req/s",
-      providers: ["Google", "OpenAI"],
-      uptime: "99.99%",
-    },
-    {
-      id: "fra",
-      name: "EU-Central (Frankfurt)",
-      code: "fra-edge-01",
-      latency: "19 ms",
-      health: "OPTIMAL",
-      throughput: "12.5k req/s",
-      providers: ["Google", "Anthropic", "OpenAI"],
-      uptime: "99.99%",
-    },
-    {
-      id: "sin",
-      name: "AP-East (Singapore)",
-      code: "sin-edge-01",
-      latency: "24 ms",
-      health: "OPTIMAL",
-      throughput: "7.6k req/s",
-      providers: ["Google", "OpenAI"],
-      uptime: "99.99%",
-    },
-  ];
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !sectionRef.current) return;
 
-  const active = regions.find((r) => r.id === selectedRegion) || regions[0];
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".topology-region-card",
+        { opacity: 0.92, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 92%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !boardRef.current) return;
+
+    const anim = animate(boardRef.current, {
+      opacity: [0.45, 1],
+      translateY: [8, 0],
+      duration: 320,
+      ease: "outCubic",
+    });
+
+    return () => {
+      anim.revert();
+    };
+  }, [selectedRegion]);
+
+  const active = REGIONS.find((r) => r.id === selectedRegion) || REGIONS[0];
 
   return (
-    <section className="py-20 bg-[#F6F6F3] border-b border-[#E2E2DA] select-none font-sans relative overflow-hidden">
-      {/* Subtle Ambient Sunset Glow */}
-      <AnimatedSunsetMesh intensity="subtle" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* CAD Blueprint Header */}
-        <div className="flex flex-wrap items-center justify-between text-[10px] font-mono tracking-widest text-[#777783] uppercase mb-8 pb-2 border-b border-[#E2E2DA]">
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            // TOPOLOGY SPECIFICATION: ANYCAST GLOBAL INGRESS RADAR
-          </span>
-          <span>MESH NODES: 32 ACTIVE EDGE PoPs</span>
-        </div>
-
-        <div className="max-w-3xl mb-12">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-violet-primary bg-violet-50 px-2.5 py-1 border border-violet-200 inline-block mb-3">
-            DISTRIBUTED EDGE TOPOLOGY
-          </span>
-          <GsapHeadline
-            text="SUB-20MS INFERENCE ROUTING ACROSS"
-            highlight="32 GLOBAL PoPs"
-            className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#111111] font-mono leading-[1.12] mb-3"
-          />
-          <p className="text-xs sm:text-sm text-[#555562] font-mono leading-relaxed">
-            Requests hit the nearest physical Anycast node via BGP Anycast routing, minimizing time-to-first-token (TTFT) and providing resilient zero-packet-drop failover.
+    <section
+      ref={sectionRef}
+      className="py-24 bg-white border-b border-slate-100 select-none relative overflow-hidden"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-2xl mb-14">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-xs font-medium text-sky-700 mb-4">
+            <Globe2 className="w-3.5 h-3.5" />
+            <span>32 Global Edge PoPs</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-slate-900 leading-[1.12] mb-4">
+            Sub-20ms inference routing across global points of presence
+          </h2>
+          <p className="text-base font-medium text-slate-600 leading-[1.65]">
+            Requests hit the nearest physical Anycast node via BGP Anycast routing, minimizing time-to-first-token (TTFT) with resilient zero-packet-drop failover.
           </p>
         </div>
 
         {/* Region Selector Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6 font-mono">
-          {regions.map((reg) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          {REGIONS.map((reg) => {
             const isSelected = selectedRegion === reg.id;
             return (
-              <motion.button
+              <button
                 key={reg.id}
+                type="button"
                 onClick={() => setSelectedRegion(reg.id)}
-                whileHover={{ y: -4 }}
-                transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                className={`p-5 text-left border relative transition-all ${
+                className={`topology-region-card p-5 text-left rounded-2xl border transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-white border-[#111111] ring-1 ring-[#111111] shadow-sm"
-                    : "bg-[#F7F7F4]/90 hover:bg-white border-[#E2E2DA] hover:border-[#111111]"
+                    ? "bg-[#FAFBFF] border-sky-300 shadow-[0_12px_36px_rgba(14,165,233,0.12)] ring-1 ring-sky-200"
+                    : "bg-white hover:bg-[#FAFBFF] border-slate-200/80 hover:border-slate-300 hover:-translate-y-0.5"
                 }`}
               >
-                <span className="absolute top-1.5 left-2 text-xs text-[#888892] select-none">+</span>
-                <span className="absolute top-1.5 right-2 text-xs text-[#888892] select-none">+</span>
-
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] text-[#777783] uppercase tracking-wider">{reg.code}</span>
-                  <span className={`w-2 h-2 rounded-full ${isSelected ? "bg-emerald-500 animate-ping" : "bg-emerald-500"}`} />
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-mono text-slate-400">{reg.code}</span>
+                  <span className="relative flex h-2.5 w-2.5">
+                    {isSelected && (
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    )}
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                  </span>
                 </div>
 
-                <div className="text-sm font-bold text-[#111111] uppercase mb-1">
+                <div className="text-sm font-semibold text-slate-900 mb-2">
                   {reg.name}
                 </div>
 
-                <div className="flex items-baseline gap-1 mt-2">
-                  <span className="text-xl font-extrabold text-[#111111]">{reg.latency}</span>
-                  <span className="text-[10px] text-[#777783]">TTFT</span>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-2xl font-bold text-slate-900 tracking-tight">
+                    {reg.latency}
+                  </span>
+                  <span className="text-xs font-medium text-slate-400">TTFT</span>
                 </div>
-              </motion.button>
+              </button>
             );
           })}
         </div>
 
-        {/* Selected Region Telemetry Board */}
-        <div className="bg-white/95 backdrop-blur-xs border border-[#E2E2DA] p-6 sm:p-8 relative shadow-sm">
-          <span className="absolute top-2 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-          <span className="absolute top-2 right-2 font-mono text-xs text-[#888892] select-none">+</span>
-          <span className="absolute bottom-2 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-          <span className="absolute bottom-2 right-2 font-mono text-xs text-[#888892] select-none">+</span>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 font-mono">
-            <div className="md:col-span-5 space-y-4">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-xs font-bold text-[#111111] uppercase">{active.name}</span>
-                <span className="text-xs text-[#777783]">({active.code})</span>
+        {/* Selected Region Telemetry Card */}
+        <div
+          ref={boardRef}
+          className="bg-[#FAFBFF] rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-[0_18px_50px_rgba(15,23,42,0.05)]"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-5 space-y-5">
+              <div className="flex items-center gap-2.5">
+                <Activity className="w-4 h-4 text-emerald-600" />
+                <span className="text-base font-bold text-slate-900">{active.name}</span>
+                <span className="text-xs font-mono text-slate-400">({active.code})</span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 bg-[#F7F7F4] border border-[#E2E2DA]">
-                  <span className="text-[10px] text-[#777783] uppercase block">HEALTH STATUS</span>
-                  <span className="font-bold text-emerald-700 text-sm mt-0.5 block">{active.health}</span>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-4 rounded-2xl bg-white border border-slate-200/70">
+                  <span className="text-xs text-slate-400 font-medium block">Health Status</span>
+                  <span className="font-bold text-emerald-700 text-base mt-1 block">
+                    {active.health}
+                  </span>
                 </div>
-                <div className="p-3 bg-[#F7F7F4] border border-[#E2E2DA]">
-                  <span className="text-[10px] text-[#777783] uppercase block">THROUGHPUT</span>
-                  <span className="font-bold text-[#111111] text-sm mt-0.5 block">{active.throughput}</span>
+                <div className="p-4 rounded-2xl bg-white border border-slate-200/70">
+                  <span className="text-xs text-slate-400 font-medium block">Throughput</span>
+                  <span className="font-bold text-slate-900 text-base mt-1 block">
+                    {active.throughput}
+                  </span>
                 </div>
               </div>
 
-              <p className="text-xs text-[#555562] font-sans leading-relaxed">
+              <p className="text-sm text-slate-500 leading-relaxed">
                 Hardware-accelerated edge routing node with local vector caching and zero-copy packet proxying directly into Google Cloud, AWS, and Cloudflare interconnects.
               </p>
             </div>
 
-            <div className="md:col-span-7 flex flex-col justify-between">
+            <div className="md:col-span-7 flex flex-col justify-between bg-white rounded-2xl border border-slate-200/70 p-6 space-y-6">
               <div className="space-y-3">
-                <span className="text-[10px] uppercase font-bold text-[#777783] tracking-wider block">
-                  SUPPORTED UPSTREAM MESH PROVIDERS
+                <span className="text-xs font-semibold text-slate-500 block">
+                  Supported Upstream Mesh Providers
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {active.providers.map((p) => (
                     <span
                       key={p}
-                      className="px-3 py-1 bg-[#F7F7F4] border border-[#E2E2DA] text-xs font-bold text-[#111111]"
+                      className="px-3.5 py-1.5 rounded-full bg-[#FAFBFF] border border-slate-200 text-xs font-semibold text-slate-700"
                     >
                       {p} Direct Interconnect
                     </span>
@@ -168,10 +214,11 @@ export function EdgeTopologySection() {
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#E2E2DA] flex items-center justify-between text-xs">
-                <span className="text-[#777783]">FINANCIAL SLA:</span>
-                <span className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 border border-emerald-300">
-                  {active.uptime} BACKED
+              <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
+                <span className="text-slate-500 font-medium">Financial SLA Guarantee</span>
+                <span className="inline-flex items-center gap-1.5 text-emerald-700 font-semibold bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 text-xs">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  {active.uptime} Backed
                 </span>
               </div>
             </div>

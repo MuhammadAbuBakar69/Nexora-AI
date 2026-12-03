@@ -49,75 +49,65 @@ export default function TokenUsagePage() {
   const remainingTokens = Math.max(0, allocatedTokens - consumedTokens);
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-[#F6F6F3] font-sans">
+    <div className="flex-1 flex flex-col h-full overflow-hidden bg-[#F7F7F8] font-sans">
       <DashboardHeader
-        title="Token Telemetry &amp; Quota Governance"
-        subtitle="Gateway token consumption metrics, prompt/completion splits, and quota guardrails"
+        title="Token Usage &amp; Quotas"
+        subtitle="Gateway token consumption metrics, splits, and quota guardrails"
       />
 
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6">
-        {/* CAD Telemetry Marker */}
-        <div className="flex items-center justify-between text-[10px] font-mono tracking-widest text-[#777783] uppercase px-1">
-          <span>// TELEMETRY: REAL-TIME TOKEN MESH</span>
-          <span>GATEWAY QUOTA BUFFER: ZERO-OVERDRAFT</span>
-        </div>
-
-        {/* 4 Core Stat Cards in CAD Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-5 bg-white border border-[#E2E2DA] flex flex-col justify-between relative">
-            <span className="absolute top-1.5 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-            <div className="flex items-center justify-between text-[#777783] text-xs font-mono uppercase mb-3">
+      <div className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 pb-8 space-y-5">
+        {/* 4 Core Stat Strip */}
+        <div className="rounded-2xl bg-white p-6 border border-slate-100 shadow-[0_2px_12px_rgba(15,23,42,0.03)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-slate-100">
+          <div className="lg:pr-6">
+            <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
               <span>Total Quota</span>
-              <Coins className="w-4 h-4 text-violet-primary" />
+              <Coins className="w-4 h-4 text-[#E35D3E]" />
             </div>
-            <div className="text-2xl font-mono font-extrabold text-[#111111]">
+            <div className="text-2xl font-semibold text-[#111111]">
               {allocatedTokens > 0 ? `${(allocatedTokens / 1_000_000).toFixed(1)}M` : "0.0M"}
             </div>
-            <p className="text-[11px] text-[#777783] font-mono mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               {allocatedTokens > 0 ? "Allocated monthly allowance" : "Awaiting quota grant"}
             </p>
           </div>
 
-          <div className="p-5 bg-white border border-[#E2E2DA] flex flex-col justify-between relative">
-            <span className="absolute top-1.5 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-            <div className="flex items-center justify-between text-[#777783] text-xs font-mono uppercase mb-3">
+          <div className="lg:px-6">
+            <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
               <span>Tokens Consumed</span>
-              <Activity className="w-4 h-4 text-indigo-600" />
+              <Activity className="w-4 h-4 text-sky-600" />
             </div>
-            <div className="text-2xl font-mono font-extrabold text-[#111111]">
+            <div className="text-2xl font-semibold text-[#111111]">
               {consumedTokens > 0 ? `${(consumedTokens / 1_000_000).toFixed(1)}M` : "0.0M"}
             </div>
-            <p className="text-[11px] text-[#777783] font-mono mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               {allocatedTokens > 0
                 ? `${((consumedTokens / allocatedTokens) * 100).toFixed(1)}% of allowance`
                 : "Awaiting gateway traffic"}
             </p>
           </div>
 
-          <div className="p-5 bg-white border border-[#E2E2DA] flex flex-col justify-between relative">
-            <span className="absolute top-1.5 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-            <div className="flex items-center justify-between text-[#777783] text-xs font-mono uppercase mb-3">
+          <div className="lg:px-6">
+            <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
               <span>Remaining Balance</span>
               <Zap className="w-4 h-4 text-emerald-600" />
             </div>
-            <div className="text-2xl font-mono font-extrabold text-emerald-700">
+            <div className="text-2xl font-semibold text-emerald-600">
               {remainingTokens > 0 ? `${(remainingTokens / 1_000_000).toFixed(1)}M` : "0.0M"}
             </div>
-            <p className="text-[11px] text-[#777783] font-mono mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Safe operating threshold
             </p>
           </div>
 
-          <div className="p-5 bg-white border border-[#E2E2DA] flex flex-col justify-between relative">
-            <span className="absolute top-1.5 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-            <div className="flex items-center justify-between text-[#777783] text-xs font-mono uppercase mb-3">
+          <div className="lg:pl-6">
+            <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
               <span>Estimated Cost</span>
-              <Coins className="w-4 h-4 text-amber-600" />
+              <Coins className="w-4 h-4 text-amber-500" />
             </div>
-            <div className="text-2xl font-mono font-extrabold text-[#111111]">
+            <div className="text-2xl font-semibold text-[#111111]">
               $0.00
             </div>
-            <p className="text-[11px] text-[#777783] font-mono mt-1">
+            <p className="text-xs text-slate-400 mt-1">
               Current billing cycle total
             </p>
           </div>
@@ -125,47 +115,48 @@ export default function TokenUsagePage() {
 
         {/* Dynamic Telemetry State or Production Zero-State */}
         {allocatedTokens === 0 ? (
-          <div className="bg-white border border-[#E2E2DA] p-8 text-center flex flex-col items-center justify-center relative">
-            <span className="absolute top-2 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-            <span className="absolute top-2 right-2 font-mono text-xs text-[#888892] select-none">+</span>
-            <div className="w-12 h-12 bg-[#F6F6F3] border border-[#E2E2DA] flex items-center justify-center text-[#777783] mb-3">
-              <Coins className="w-6 h-6 text-[#888892]" />
+          <div className="rounded-2xl bg-white border border-slate-100 shadow-[0_2px_12px_rgba(15,23,42,0.03)] p-10 text-center flex flex-col items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-[#F7F7FA] flex items-center justify-center text-slate-400 mb-3">
+              <Coins className="w-5 h-5" />
             </div>
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#111111]">
+            <h3 className="text-sm font-semibold text-[#111111]">
               No Active Token Quota Assigned
             </h3>
-            <p className="text-xs text-[#777783] max-w-md mt-1 mb-5 leading-relaxed font-mono">
-              Your workspace currently does not have an active token allocation. Use our Commercial Quota Calculator on the Overview page or Billing tab to calculate your monthly requirements and submit an allocation request.
+            <p className="text-xs text-slate-500 max-w-md mt-1 mb-5 leading-relaxed">
+              Your workspace currently does not have an active token allocation. Use our Commercial Quota Calculator on the Overview page or Billing tab to request capacity.
             </p>
-            <Button href="/dashboard" size="sm" className="gap-2 text-xs font-mono font-bold uppercase tracking-wider">
+            <Link
+              href="/dashboard"
+              className="inline-flex items-center gap-2 rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white text-xs font-semibold px-5 py-2.5 transition-colors"
+            >
               <Sparkles className="w-3.5 h-3.5" />
-              Configure Quota &amp; Calculate Pricing
-            </Button>
+              <span>Configure Quota &amp; Calculate Pricing</span>
+            </Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 bg-white border border-[#E2E2DA] flex items-center justify-between">
+            <div className="p-5 rounded-2xl bg-white border border-slate-100 shadow-[0_2px_12px_rgba(15,23,42,0.03)] flex items-center justify-between">
               <div>
-                <span className="text-xs font-mono font-bold uppercase text-[#777783]">
+                <span className="text-xs font-medium text-slate-400">
                   Input Prompt Tokens
                 </span>
-                <div className="text-2xl font-mono font-bold text-[#111111] mt-1">0</div>
-                <p className="text-[11px] font-mono text-[#777783] mt-0.5">Prompt ingestion tokens</p>
+                <div className="text-2xl font-semibold text-[#111111] mt-1">0</div>
+                <p className="text-xs text-slate-400 mt-0.5">Prompt ingestion tokens</p>
               </div>
-              <div className="w-9 h-9 bg-[#F7F7F4] border border-[#E2E2DA] flex items-center justify-center font-mono font-bold text-xs">
+              <div className="w-10 h-10 rounded-full bg-[#F7F7FA] flex items-center justify-center font-mono font-bold text-xs text-slate-700">
                 IN
               </div>
             </div>
 
-            <div className="p-5 bg-white border border-[#E2E2DA] flex items-center justify-between">
+            <div className="p-5 rounded-2xl bg-white border border-slate-100 shadow-[0_2px_12px_rgba(15,23,42,0.03)] flex items-center justify-between">
               <div>
-                <span className="text-xs font-mono font-bold uppercase text-[#777783]">
+                <span className="text-xs font-medium text-slate-400">
                   Output Completion Tokens
                 </span>
-                <div className="text-2xl font-mono font-bold text-[#111111] mt-1">0</div>
-                <p className="text-[11px] font-mono text-[#777783] mt-0.5">Generated model tokens</p>
+                <div className="text-2xl font-semibold text-[#111111] mt-1">0</div>
+                <p className="text-xs text-slate-400 mt-0.5">Generated model tokens</p>
               </div>
-              <div className="w-9 h-9 bg-[#F7F7F4] border border-[#E2E2DA] flex items-center justify-center font-mono font-bold text-xs">
+              <div className="w-10 h-10 rounded-full bg-[#F7F7FA] flex items-center justify-center font-mono font-bold text-xs text-slate-700">
                 OUT
               </div>
             </div>
@@ -173,25 +164,22 @@ export default function TokenUsagePage() {
         )}
 
         {/* Quota Ceiling Guardrails Card */}
-        <div className="bg-white border border-[#E2E2DA] p-6 relative">
-          <span className="absolute top-2 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-          <span className="absolute top-2 right-2 font-mono text-xs text-[#888892] select-none">+</span>
-
+        <div className="rounded-2xl bg-white border border-slate-100 shadow-[0_2px_12px_rgba(15,23,42,0.03)] p-6">
           <div className="flex items-center gap-2 mb-2">
-            <ShieldAlert className="w-4 h-4 text-violet-primary" />
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#111111]">
+            <ShieldAlert className="w-4 h-4 text-[#E35D3E]" />
+            <h3 className="text-sm font-semibold text-[#111111]">
               Gateway Quota Guardrails
             </h3>
           </div>
-          <p className="text-xs font-mono text-[#777783] mb-5">
+          <p className="text-xs text-slate-500 mb-5">
             Configure automated notifications and strict gateway rate limits to prevent unexpected overruns.
           </p>
 
           <div className="space-y-4 max-w-lg">
             <div>
-              <div className="flex justify-between text-xs font-mono mb-1.5">
-                <span className="text-[#777783]">Soft Warning Alert Threshold</span>
-                <span className="font-bold text-[#111111]">{softWarningPercent}%</span>
+              <div className="flex justify-between text-xs mb-1.5">
+                <span className="text-slate-500">Soft Warning Alert Threshold</span>
+                <span className="font-semibold text-[#111111]">{softWarningPercent}%</span>
               </div>
               <input
                 type="range"
@@ -200,27 +188,27 @@ export default function TokenUsagePage() {
                 step="5"
                 value={softWarningPercent}
                 onChange={(e) => setSoftWarningPercent(Number(e.target.value))}
-                className="w-full accent-[#111111]"
+                className="w-full accent-[#E35D3E]"
               />
-              <p className="text-[10px] font-mono text-[#777783] mt-1">
-                Dispatches high-priority webhook notification when quota reaches {softWarningPercent}%.
+              <p className="text-[11px] text-slate-400 mt-1">
+                Dispatches notification when quota reaches {softWarningPercent}%.
               </p>
             </div>
 
-            <div className="p-3 bg-[#F7F7F4] border border-[#E2E2DA] text-xs font-mono space-y-1">
-              <div className="font-bold text-[#111111]">Hard Ceiling: ACTIVE (Zero Overdraft)</div>
-              <p className="text-[11px] text-[#777783]">
+            <div className="p-3.5 rounded-xl bg-[#F7F7FA] text-xs space-y-1">
+              <div className="font-semibold text-[#111111]">Hard Ceiling: Active (Zero Overdraft)</div>
+              <p className="text-xs text-slate-500">
                 Requests arriving after 100% quota consumption return HTTP 429 Too Many Requests to ensure no unauthorized compute charges occur.
               </p>
             </div>
 
-            <Button
-              size="sm"
+            <button
+              type="button"
               onClick={handleSaveAlerts}
-              className="text-xs font-mono font-bold uppercase tracking-wider"
+              className="rounded-full bg-[#111111] hover:bg-slate-800 text-white text-xs font-semibold px-5 py-2.5 transition-colors cursor-pointer"
             >
               {alertSaved ? "Guardrails Saved ✓" : "Save Preferences"}
-            </Button>
+            </button>
           </div>
         </div>
       </div>

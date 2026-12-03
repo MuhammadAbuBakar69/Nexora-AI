@@ -37,9 +37,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["'Plus Jakarta Sans'", "Inter", "var(--font-sans)", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
-        heritage: ["TheHeritageLegacy", "var(--font-display)", "serif", "system-ui", "sans-serif"],
-        display: ["TheHeritageLegacy", "var(--font-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "'Inter'", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        mono: ["var(--font-mono)", "'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        heritage: ["var(--font-sans)", "'Inter'", "system-ui", "sans-serif"],
+        display: ["var(--font-sans)", "'Inter'", "system-ui", "sans-serif"],
       },
       boxShadow: {
         'subtle': '0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.02)',

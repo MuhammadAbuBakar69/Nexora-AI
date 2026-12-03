@@ -22,7 +22,11 @@ function ConsoleShellContent({
   // Markup mirrors the original per-area layouts exactly; only the sidebar and
   // drawer treatment differ between the customer and admin consoles.
   return (
-    <div className="flex h-screen bg-[#F6F6F3] overflow-hidden font-sans">
+    <div
+      className={`flex h-screen overflow-hidden font-sans ${
+        isAdmin ? "bg-[#F6F6F3]" : "bg-[#F7F7F8]"
+      }`}
+    >
       {/* Desktop Persistent Sidebar */}
       <div className="hidden lg:block shrink-0 h-full">
         {isAdmin ? <AdminSidebar /> : <DashboardSidebar />}
@@ -33,7 +37,7 @@ function ConsoleShellContent({
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
             className={`fixed inset-0 backdrop-blur-sm transition-opacity ${
-              isAdmin ? "bg-[#100E20]/60" : "bg-[#100E20]/40"
+              isAdmin ? "bg-[#100E20]/60" : "bg-slate-900/25"
             }`}
             onClick={closeMobileSidebar}
           />

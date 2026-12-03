@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { ensureUserOrganization } from "@/lib/supabase/workspace";
 import { inferPlanTier, PLAN_CATALOG } from "@/lib/payments";
 
 export async function POST(request: Request) {
@@ -41,18 +42,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid PKR amount." }, { status: 400 });
     }
 
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("organization_id")
-      .eq("id", user.id)
-      .maybeSingle();
+    const { organizationId, error: workspaceError } = await ensureUserOrganization(
+      user,
+      supabase
+    );
 
-    if (!profile?.organization_id) {
+    if (workspaceError || !organizationId) {
       return NextResponse.json(
-        { error: "Workspace organization not found for your account." },
+        { error: workspaceError || "Workspace organization not found for your account." },
         { status: 400 }
       );
     }
+
+    const profile = { organization_id: organizationId };
 
     const trackerId = `SP-${Date.now().toString(36).toUpperCase()}-${crypto
       .randomBytes(3)

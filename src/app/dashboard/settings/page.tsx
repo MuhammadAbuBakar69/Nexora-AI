@@ -170,154 +170,150 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden bg-[#F6F6F3] font-sans">
+    <div className="flex-1 flex flex-col h-full overflow-hidden bg-[#F7F7F8] font-sans">
       <DashboardHeader
-        title="Workspace Configuration &amp; Security"
+        title="Workspace Settings"
         subtitle="Manage workspace credentials, organization profile, and notification rules"
       />
 
-      <div className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 max-w-5xl">
-        {/* CAD Telemetry Marker */}
-        <div className="flex items-center justify-between text-[10px] font-mono tracking-widest text-[#777783] uppercase px-1">
-          <span>// WORKSPACE SETTINGS • DWG: CFG-ORG-01</span>
-          <span>SECURITY POLICY: ENFORCED</span>
-        </div>
-
+      <div className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 pb-8 space-y-5 max-w-5xl">
         {/* Profile Card */}
-        <div className="bg-white border border-[#E2E2DA] p-6 space-y-6 relative">
-          <span className="absolute top-2 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-          <span className="absolute top-2 right-2 font-mono text-xs text-[#888892] select-none">+</span>
-
-          <div className="pb-4 border-b border-[#E2E2DA] flex items-center justify-between">
+        <div className="rounded-2xl bg-white border border-slate-100 shadow-[0_2px_12px_rgba(15,23,42,0.03)] p-6 space-y-6">
+          <div className="pb-4 border-b border-slate-100 flex items-center justify-between">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#111111] font-mono">
+              <h3 className="text-sm font-semibold text-[#111111]">
                 Organization Profile
               </h3>
-              <p className="text-[11px] font-mono text-[#777783] mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Verified entity identification and administrative contact
               </p>
             </div>
-            <span className="text-[10px] font-mono bg-[#F7F7F4] border border-[#E2E2DA] px-2 py-0.5 text-[#555562]">
-              TENANT ID: AUTONOMOUS
+            <span className="text-[11px] font-mono rounded-full bg-[#F7F7FA] px-3 py-1 text-slate-600">
+              Tenant Active
             </span>
           </div>
 
           <form onSubmit={handleSaveProfile} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-mono font-bold uppercase text-[#111111] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Full Name
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-[#777783] absolute left-3 top-2.5" />
+                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-[#F7F7F4] border border-[#E2E2DA] focus:border-[#111111] focus:outline-none font-mono text-[#111111]"
+                    className="w-full pl-10 pr-3.5 py-2 text-xs rounded-xl bg-[#F7F7FA] border border-slate-200/80 focus:border-[#E35D3E] focus:outline-none text-[#111111]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-bold uppercase text-[#111111] mb-1">
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                   Organization / Entity
                 </label>
                 <div className="relative">
-                  <Building className="w-4 h-4 text-[#777783] absolute left-3 top-2.5" />
+                  <Building className="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
                   <input
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     required
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-[#F7F7F4] border border-[#E2E2DA] focus:border-[#111111] focus:outline-none font-mono text-[#111111]"
+                    className="w-full pl-10 pr-3.5 py-2 text-xs rounded-xl bg-[#F7F7FA] border border-slate-200/80 focus:border-[#E35D3E] focus:outline-none text-[#111111]"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono font-bold uppercase text-[#111111] mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Primary Notification Email
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#777783] absolute left-3 top-2.5" />
+                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
                 <input
                   type="email"
                   value={email}
                   readOnly
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#EAEAE4] border border-[#E2E2DA] font-mono text-[#555562] cursor-not-allowed"
+                  className="w-full pl-10 pr-3.5 py-2 text-xs rounded-xl bg-slate-100 border border-slate-200/70 text-slate-500 cursor-not-allowed"
                 />
               </div>
-              <p className="text-[10px] font-mono text-[#777783] mt-1">
+              <p className="text-[11px] text-slate-400 mt-1">
                 Linked to your Supabase authentication identity.
               </p>
             </div>
 
             {profileError && (
-              <div className="p-3 bg-rose-50 border border-rose-200 text-xs font-mono text-rose-700">
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
                 {profileError}
               </div>
             )}
 
             <div className="flex justify-end pt-2">
-              <Button type="submit" size="sm" isLoading={isSavingProfile} className="text-xs font-mono font-bold uppercase tracking-wider">
-                {saved ? "Saved Changes ✓" : "Update Profile"}
-              </Button>
+              <button
+                type="submit"
+                disabled={isSavingProfile}
+                className="rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white text-xs font-semibold px-5 py-2.5 transition-colors disabled:opacity-50 cursor-pointer"
+              >
+                {isSavingProfile
+                  ? "Saving..."
+                  : saved
+                  ? "Saved Changes ✓"
+                  : "Update Profile"}
+              </button>
             </div>
           </form>
         </div>
 
         {/* Security & Credentials */}
-        <div className="bg-white border border-[#E2E2DA] p-6 space-y-6 relative">
-          <span className="absolute top-2 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-          <span className="absolute top-2 right-2 font-mono text-xs text-[#888892] select-none">+</span>
-
-          <div className="pb-4 border-b border-[#E2E2DA]">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#111111] font-mono">
+        <div className="rounded-2xl bg-white border border-slate-100 shadow-[0_2px_12px_rgba(15,23,42,0.03)] p-6 space-y-6">
+          <div className="pb-4 border-b border-slate-100">
+            <h3 className="text-sm font-semibold text-[#111111]">
               Security &amp; Edge Access Control
             </h3>
-            <p className="text-[11px] font-mono text-[#777783] mt-0.5">
-              Strict authentication boundaries and credential revocation rules
+            <p className="text-xs text-slate-400 mt-0.5">
+              Strict authentication boundaries and credential rotation rules
             </p>
           </div>
 
           <form onSubmit={handleUpdatePassword} className="space-y-4 max-w-md">
             {passwordError && (
-              <div className="p-3 bg-rose-50 border border-rose-200 text-xs font-mono text-rose-700">
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
                 {passwordError}
               </div>
             )}
             {passwordSuccess && (
-              <div className="p-3 bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-700">
+              <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
                 {passwordSuccess}
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-mono font-bold uppercase text-[#111111] mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Current Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#777783] absolute left-3 top-2.5" />
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
                 <input
                   type="password"
                   placeholder="••••••••••••"
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   required
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#F7F7F4] border border-[#E2E2DA] focus:border-[#111111] focus:outline-none font-mono"
+                  className="w-full pl-10 pr-3.5 py-2 text-xs rounded-xl bg-[#F7F7FA] border border-slate-200/80 focus:border-[#E35D3E] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono font-bold uppercase text-[#111111] mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 New Secure Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#777783] absolute left-3 top-2.5" />
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
                 <input
                   type="password"
                   placeholder="Minimum 8 characters"
@@ -325,17 +321,17 @@ export default function SettingsPage() {
                   onChange={(e) => setNewPassword(e.target.value)}
                   required
                   minLength={8}
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#F7F7F4] border border-[#E2E2DA] focus:border-[#111111] focus:outline-none font-mono"
+                  className="w-full pl-10 pr-3.5 py-2 text-xs rounded-xl bg-[#F7F7FA] border border-slate-200/80 focus:border-[#E35D3E] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono font-bold uppercase text-[#111111] mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
                 Confirm New Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#777783] absolute left-3 top-2.5" />
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
                 <input
                   type="password"
                   placeholder="Re-enter new password"
@@ -343,74 +339,69 @@ export default function SettingsPage() {
                   onChange={(e) => setConfirmNewPassword(e.target.value)}
                   required
                   minLength={8}
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#F7F7F4] border border-[#E2E2DA] focus:border-[#111111] focus:outline-none font-mono"
+                  className="w-full pl-10 pr-3.5 py-2 text-xs rounded-xl bg-[#F7F7FA] border border-slate-200/80 focus:border-[#E35D3E] focus:outline-none"
                 />
               </div>
             </div>
 
-            <Button
+            <button
               type="submit"
-              size="sm"
-              variant="outline"
-              isLoading={isUpdatingPassword}
-              className="text-xs font-mono font-bold uppercase border-[#E2E2DA]"
+              disabled={isUpdatingPassword}
+              className="rounded-full bg-[#111111] hover:bg-slate-800 text-white text-xs font-semibold px-5 py-2.5 transition-colors disabled:opacity-50 cursor-pointer"
             >
-              Update Password
-            </Button>
+              {isUpdatingPassword ? "Updating..." : "Update Password"}
+            </button>
           </form>
         </div>
 
         {/* Notification Preferences */}
-        <div className="bg-white border border-[#E2E2DA] p-6 space-y-4 relative">
-          <span className="absolute top-2 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-          <span className="absolute top-2 right-2 font-mono text-xs text-[#888892] select-none">+</span>
-
-          <div className="pb-4 border-b border-[#E2E2DA]">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#111111] font-mono">
+        <div className="rounded-2xl bg-white border border-slate-100 shadow-[0_2px_12px_rgba(15,23,42,0.03)] p-6 space-y-4">
+          <div className="pb-4 border-b border-slate-100">
+            <h3 className="text-sm font-semibold text-[#111111]">
               Quota Notification Channels
             </h3>
-            <p className="text-[11px] font-mono text-[#777783] mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               Automated alerts when token consumption or request velocity approaches limits
             </p>
           </div>
 
-          <div className="space-y-3 text-xs font-mono">
-            <label className="flex items-center justify-between p-3 bg-[#F7F7F4] border border-[#E2E2DA] cursor-pointer">
+          <div className="space-y-3 text-xs">
+            <label className="flex items-center justify-between p-4 rounded-xl bg-[#F7F7FA] cursor-pointer">
               <div>
-                <p className="font-bold text-[#111111]">Token Quota Ceilings (80% Alert)</p>
-                <p className="text-[#777783] text-[10px]">Instant webhook &amp; email dispatch upon 80% quota consumption</p>
+                <p className="font-semibold text-[#111111]">Token Quota Ceilings (80% Alert)</p>
+                <p className="text-slate-400 text-[11px]">Instant webhook &amp; email dispatch upon 80% quota consumption</p>
               </div>
               <input
                 type="checkbox"
                 checked={emailAlerts}
                 onChange={(e) => setEmailAlerts(e.target.checked)}
-                className="accent-[#111111]"
+                className="accent-[#E35D3E]"
               />
             </label>
 
-            <label className="flex items-center justify-between p-3 bg-[#F7F7F4] border border-[#E2E2DA] cursor-pointer">
+            <label className="flex items-center justify-between p-4 rounded-xl bg-[#F7F7FA] cursor-pointer">
               <div>
-                <p className="font-bold text-[#111111]">Security &amp; API Key Lifecycle Events</p>
-                <p className="text-[#777783] text-[10px]">Real-time notification on key creation, rotation, or revocation</p>
+                <p className="font-semibold text-[#111111]">Security &amp; API Key Lifecycle Events</p>
+                <p className="text-slate-400 text-[11px]">Real-time notification on key creation, rotation, or revocation</p>
               </div>
               <input
                 type="checkbox"
                 checked={securityAlerts}
                 onChange={(e) => setSecurityAlerts(e.target.checked)}
-                className="accent-[#111111]"
+                className="accent-[#E35D3E]"
               />
             </label>
 
-            <label className="flex items-center justify-between p-3 bg-[#F7F7F4] border border-[#E2E2DA] cursor-pointer">
+            <label className="flex items-center justify-between p-4 rounded-xl bg-[#F7F7FA] cursor-pointer">
               <div>
-                <p className="font-bold text-[#111111]">Weekly Gateway Telemetry Digest</p>
-                <p className="text-[#777783] text-[10px]">Aggregated report of token throughput across all active models</p>
+                <p className="font-semibold text-[#111111]">Weekly Gateway Telemetry Digest</p>
+                <p className="text-slate-400 text-[11px]">Aggregated report of token throughput across all active models</p>
               </div>
               <input
                 type="checkbox"
                 checked={weeklyDigest}
                 onChange={(e) => setWeeklyDigest(e.target.checked)}
-                className="accent-[#111111]"
+                className="accent-[#E35D3E]"
               />
             </label>
           </div>

@@ -1,375 +1,529 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import gsap from "gsap";
+import { animate, stagger } from "animejs";
 import {
   ArrowRight,
-  Terminal,
-  Shield,
-  Zap,
-  Cpu,
-  Sparkles,
-  Activity,
-  Check,
+  CheckCircle2,
   Pause,
   Play,
-  RotateCw,
-  Copy,
-  Lock,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Terminal,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { AnimatedSunsetMesh } from "@/components/ui/animated-sunset-mesh";
+import { ClientOrbitalField } from "@/components/animations/client-orbital-field";
+import TechText from "@/components/ui/tech-text";
+import { SITE_TEXT } from "@/content/site-text";
+
+interface OrbitNode {
+  id: string;
+  label: string;
+  color: string;
+  bg: string;
+  positionClass: string;
+  glyph: React.ReactNode;
+}
+
+const ORBIT_NODES: OrbitNode[] = [
+  {
+    id: "gemini",
+    label: "Google Gemini",
+    color: "#2563EB",
+    bg: "#EFF6FF",
+    positionClass: "top-[8%] left-[4%] xl:left-[8%]",
+    glyph: (
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
+        <path
+          d="M12 2C12.8 7.6 16.4 11.2 22 12C16.4 12.8 12.8 16.4 12 22C11.2 16.4 7.6 12.8 2 12C7.6 11.2 11.2 7.6 12 2Z"
+          fill="url(#gemGrad)"
+        />
+        <defs>
+          <linearGradient id="gemGrad" x1="2" y1="2" x2="22" y2="22">
+            <stop stopColor="#38BDF8" />
+            <stop offset="1" stopColor="#0284C7" />
+          </linearGradient>
+        </defs>
+      </svg>
+    ),
+  },
+  {
+    id: "openai",
+    label: "OpenAI GPT-4o",
+    color: "#111111",
+    bg: "#F8FAFC",
+    positionClass: "top-[34%] left-[2%] xl:left-[4%]",
+    glyph: (
+      <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#111111]" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <circle cx="12" cy="12" r="7" />
+        <path d="M12 5v14M5 12h14M7.2 7.2l9.6 9.6M16.8 7.2l-9.6 9.6" />
+      </svg>
+    ),
+  },
+  {
+    id: "meta",
+    label: "Llama Mesh",
+    color: "#0284C7",
+    bg: "#F0F9FF",
+    positionClass: "top-[53%] left-[6%] xl:left-[11%]",
+    glyph: (
+      <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#0284C7]" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="M4.5 14.5C4.5 11 7 8 9.5 8c2 0 3.2 2.2 5 5.2C16.1 15.8 17 17 18.5 17 20 17 21 15.6 21 13.8c0-2.6-2.2-5.8-4.5-5.8-2 0-3.2 2.2-5 5.2C9.9 15.8 9 17 7.5 17 5.8 17 4.5 15.8 4.5 14.5Z" />
+      </svg>
+    ),
+  },
+  {
+    id: "supabase",
+    label: "Supabase RLS",
+    color: "#059669",
+    bg: "#ECFDF5",
+    positionClass: "bottom-[16%] left-[5%] sm:left-[8%]",
+    glyph: (
+      <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#10B981]" fill="currentColor">
+        <path d="M13.3 21.3c-.5.7-1.6.3-1.6-.5v-7.5h7.6c1 0 1.5 1.1.9 1.9l-6.9 6.1ZM10.7 2.7c.5-.7 1.6-.3 1.6.5v7.5H4.7c-1 0-1.5-1.1-.9-1.9l6.9-6.1Z" />
+      </svg>
+    ),
+  },
+  {
+    id: "veo",
+    label: "Google Veo",
+    color: "#D97706",
+    bg: "#FFFBEB",
+    positionClass: "bottom-[14%] left-[24%] sm:left-[26%]",
+    glyph: (
+      <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#F59E0B]" fill="currentColor">
+        <path d="M4 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm15 2.5 3.2-1.8a.6.6 0 0 1 .8.5v9.6a.6.6 0 0 1-.8.5L19 15.5v-7Z" />
+      </svg>
+    ),
+  },
+  {
+    id: "anthropic",
+    label: "Claude 3.5",
+    color: "#EA580C",
+    bg: "#FFF7ED",
+    positionClass: "top-[8%] right-[4%] xl:right-[8%]",
+    glyph: (
+      <svg viewBox="0 0 24 24" className="w-5 h-5 text-[#EA580C]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" />
+      </svg>
+    ),
+  },
+  {
+    id: "aws",
+    label: "Edge Anycast",
+    color: "#0F172A",
+    bg: "#F8FAFC",
+    positionClass: "top-[34%] right-[2%] xl:right-[4%]",
+    glyph: (
+      <span className="text-[11px] font-extrabold tracking-tight text-[#0F172A]">EDGE</span>
+    ),
+  },
+  {
+    id: "sadapay",
+    label: "SadaPay / Raast",
+    color: "#02AAB0",
+    bg: "#ECFEFF",
+    positionClass: "top-[53%] right-[6%] xl:right-[11%]",
+    glyph: (
+      <span className="text-[11px] font-extrabold tracking-tight text-[#02AAB0]">PKR</span>
+    ),
+  },
+  {
+    id: "safepay",
+    label: "Safepay 3DS",
+    color: "#0284C7",
+    bg: "#F0F9FF",
+    positionClass: "bottom-[16%] right-[5%] sm:right-[8%]",
+    glyph: (
+      <ShieldCheck className="w-5 h-5 text-[#0284C7]" />
+    ),
+  },
+  {
+    id: "vercel",
+    label: "Edge Runtime",
+    color: "#111111",
+    bg: "#F8FAFC",
+    positionClass: "bottom-[14%] right-[24%] sm:right-[26%]",
+    glyph: (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 text-[#111111]" fill="currentColor">
+        <path d="M12 3L22 20H2L12 3Z" />
+      </svg>
+    ),
+  },
+];
+
+const ACTIVITY_EVENTS = [
+  {
+    id: "evt-1",
+    avatarBg: "bg-sky-600",
+    initials: "GX",
+    title: "Gemini 3.8 Flash routed to US-WEST-01",
+    subtitle: "18ms latency • 1,420 tokens • 200 OK",
+    badge: "LIVE",
+  },
+  {
+    id: "evt-2",
+    avatarBg: "bg-[#02AAB0]",
+    initials: "SP",
+    title: "Safepay & SadaPay quota activated",
+    subtitle: "75,000,000 tokens • Growth Tier • PKR",
+    badge: "PAID",
+  },
+  {
+    id: "evt-3",
+    avatarBg: "bg-[#0F172A]",
+    initials: "NX",
+    title: "Scoped key nx_live_98b4... provisioned",
+    subtitle: "SHA-256 salted • 2,500 RPM guardrail",
+    badge: "RLS",
+  },
+  {
+    id: "evt-4",
+    avatarBg: "bg-emerald-600",
+    initials: "AI",
+    title: "OpenAI GPT-4o failover mesh verified",
+    subtitle: "0.00% packet drop across 32 edge PoPs",
+    badge: "99.99%",
+  },
+];
+
+const TRUSTED_BRANDS = [
+  "Google Cloud",
+  "OpenAI",
+  "Anthropic",
+  "Supabase",
+  "Vercel",
+  "Safepay",
+  "SadaPay",
+  "PayFast",
+  "Raast",
+];
 
 export function Hero() {
-  const [activeRequestCount, setActiveRequestCount] = useState(142850);
-  const [livePing, setLivePing] = useState(18);
-  const [activeTerminalTab, setActiveTerminalTab] = useState<"stream" | "audit" | "mesh">("stream");
-  const [isLiveStreaming, setIsLiveStreaming] = useState(true);
+  const heroRef = useRef<HTMLElement>(null);
+  const stackRef = useRef<HTMLDivElement>(null);
+  const [isPaused, setIsPaused] = useState(false);
+  const [activeOffset, setActiveOffset] = useState(0);
 
-  // Live real-time streaming telemetry generator
-  const [streamLogs, setStreamLogs] = useState([
-    {
-      id: "log-1",
-      method: "POST",
-      endpoint: "/v1/chat/completions",
-      target: "google/gemini-2.5-flash",
-      tokens: 1420,
-      latency: 18,
-      status: "200 OK",
-      pop: "US-WEST-01",
-      time: "15:02:14.082",
-    },
-    {
-      id: "log-2",
-      method: "POST",
-      endpoint: "/v1/video/generations",
-      target: "google/veo-video-2",
-      tokens: 85,
-      duration: "12.0s",
-      latency: 42,
-      status: "200 OK",
-      pop: "US-EAST-02",
-      time: "15:02:13.891",
-    },
-    {
-      id: "log-3",
-      method: "POST",
-      endpoint: "/v1/chat/completions",
-      target: "anthropic/claude-3-5-sonnet",
-      tokens: 3890,
-      latency: 34,
-      status: "200 OK",
-      pop: "EU-CENTRAL-01",
-      time: "15:02:13.620",
-    },
-    {
-      id: "log-4",
-      method: "POST",
-      endpoint: "/v1/embeddings",
-      target: "openai/text-embedding-3-large",
-      tokens: 512,
-      latency: 12,
-      status: "200 OK",
-      pop: "AP-EAST-01",
-      time: "15:02:13.245",
-    },
-  ]);
-
+  // GSAP hero typography + orbital node entrance
   useEffect(() => {
-    if (!isLiveStreaming) return;
+    if (!heroRef.current || typeof window === "undefined") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
 
-    const interval = setInterval(() => {
-      setActiveRequestCount((prev) => prev + Math.floor(Math.random() * 6) + 2);
-      setLivePing((prev) => Math.min(22, Math.max(15, prev + (Math.random() > 0.5 ? 1 : -1))));
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".hero-gsap-stagger",
+        { opacity: 0.92, y: 14 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          stagger: 0.07,
+          ease: "power3.out",
+          clearProps: "all",
+        }
+      );
 
-      // Add fresh log entry dynamically
-      const targets = [
-        { ep: "/v1/chat/completions", target: "google/gemini-2.5-flash", baseTokens: 1840, baseLat: 17, pop: "US-WEST-01" },
-        { ep: "/v1/video/generations", target: "google/veo-video-2", baseTokens: 120, duration: "16.0s", baseLat: 46, pop: "US-EAST-01" },
-        { ep: "/v1/chat/completions", target: "anthropic/claude-3-5-sonnet", baseTokens: 2950, baseLat: 32, pop: "EU-CENTRAL-01" },
-        { ep: "/v1/chat/completions", target: "openai/gpt-4o", baseTokens: 2100, baseLat: 26, pop: "AP-EAST-01" },
-      ];
-      const randomT = targets[Math.floor(Math.random() * targets.length)];
-      const now = new Date();
-      const timeStr = `${now.toTimeString().split(" ")[0]}.${Math.floor(now.getMilliseconds()).toString().padStart(3, "0")}`;
+      gsap.fromTo(
+        ".hero-orbit-node",
+        { opacity: 0.9, scale: 0.88 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.6,
+          stagger: 0.045,
+          ease: "back.out(1.4)",
+          clearProps: "all",
+        }
+      );
 
-      const newLog = {
-        id: `log-${Date.now()}`,
-        method: "POST",
-        endpoint: randomT.ep,
-        target: randomT.target,
-        tokens: randomT.baseTokens + Math.floor(Math.random() * 300),
-        duration: randomT.duration,
-        latency: randomT.baseLat + (Math.random() > 0.5 ? 1 : -1),
-        status: "200 OK",
-        pop: randomT.pop,
-        time: timeStr,
-      };
+      gsap.to(".hero-orbit-ring", {
+        rotation: 360,
+        duration: 95,
+        repeat: -1,
+        ease: "none",
+        transformOrigin: "50% 50%",
+      });
+    }, heroRef);
 
-      setStreamLogs((prev) => [newLog, ...prev.slice(0, 4)]);
-    }, 2800);
+    return () => ctx.revert();
+  }, []);
 
-    return () => clearInterval(interval);
-  }, [isLiveStreaming]);
+  // Anime.js stacked card deck choreography
+  useEffect(() => {
+    if (!stackRef.current || typeof window === "undefined") return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+
+    const cards = stackRef.current.querySelectorAll(".anime-stack-card");
+    if (!cards.length) return;
+
+    const anim = animate(cards, {
+      translateY: [14, 0],
+      opacity: [0.35, 1],
+      scale: [0.96, 1],
+      delay: stagger(80),
+      duration: 520,
+      ease: "outExpo",
+    });
+
+    return () => {
+      anim.revert();
+    };
+  }, [activeOffset]);
+
+  // Auto-cycle stacked event deck unless paused or reduced-motion
+  useEffect(() => {
+    if (isPaused || typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(() => {
+      setActiveOffset((prev) => (prev + 1) % ACTIVITY_EVENTS.length);
+    }, 3800);
+
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
+
+  const orderedEvents = [0, 1, 2].map(
+    (idx) => ACTIVITY_EVENTS[(activeOffset + idx) % ACTIVITY_EVENTS.length]
+  );
 
   return (
-    <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-32 overflow-hidden bg-[#F6F6F3] select-none border-b border-[#E2E2DA]">
-      {/* Millimeter CAD Graph Paper Texture */}
+    <section
+      ref={heroRef}
+      className="relative pt-28 pb-16 sm:pt-36 sm:pb-20 overflow-hidden bg-white border-b border-slate-200/80"
+    >
+      {/* Soft top sky-blue gradient + interactive Three.js neural field */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-40 mix-blend-multiply z-[1]"
-        style={{
-          backgroundImage:
-            "radial-gradient(#111111 1px, transparent 1px), radial-gradient(#111111 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-          backgroundPosition: "0 0, 12px 12px",
-        }}
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_12%,rgba(219,234,254,0.65)_0%,rgba(248,250,255,0.4)_50%,#ffffff_100%)] pointer-events-none"
+      />
+      <ClientOrbitalField
+        paused={isPaused}
+        className="absolute inset-0 w-full h-full opacity-90"
       />
 
-      {/* 4 Corner Crosshairs */}
-      <span className="absolute top-4 left-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
-      <span className="absolute top-4 right-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
-      <span className="absolute bottom-4 left-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
-      <span className="absolute bottom-4 right-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
+      {/* Concentric SVG orbital rings matching the reference */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+      >
+        <svg
+          viewBox="0 0 1200 720"
+          className="w-[1200px] max-w-none h-[720px] opacity-80"
+          fill="none"
+        >
+          {[190, 290, 390, 495, 595].map((r, i) => (
+            <circle
+              key={r}
+              cx="600"
+              cy="340"
+              r={r}
+              stroke={i % 2 === 0 ? "#E5E7EB" : "#E2E8F0"}
+              strokeWidth="1"
+            />
+          ))}
+          <g className="hero-orbit-ring">
+            <path
+              d="M 600 50 A 290 290 0 0 1 852 195"
+              stroke="#60A5FA"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              opacity="0.7"
+            />
+            <path
+              d="M 310 340 A 290 290 0 0 1 392 135"
+              stroke="#38BDF8"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              opacity="0.65"
+            />
+            <path
+              d="M 990 340 A 390 390 0 0 1 875 615"
+              stroke="#3B82F6"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              opacity="0.55"
+            />
+          </g>
+        </svg>
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Top Architectural Telemetry Bar */}
-        <div className="flex flex-wrap items-center justify-between text-[10px] sm:text-[11px] font-mono tracking-widest text-[#777783] uppercase mb-8 pb-3 border-b border-[#E2E2DA]">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span className="text-[#111111] font-bold">ANYCAST EDGE ROUTER v2.4</span>
-            <span className="text-[#777783] hidden sm:inline">// NODE: US-WEST-01</span>
+      {/* Floating orbital integration & model pods on large viewports */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block pointer-events-none absolute inset-0 max-w-7xl mx-auto"
+      >
+        {ORBIT_NODES.map((node) => (
+          <div
+            key={node.id}
+            className={`hero-orbit-node absolute ${node.positionClass} w-12 h-12 rounded-full bg-white border border-slate-200/90 shadow-[0_10px_28px_-8px_rgba(15,23,42,0.14)] flex items-center justify-center transition-transform duration-300`}
+            title={node.label}
+          >
+            <div
+              className="w-9 h-9 rounded-full flex items-center justify-center"
+              style={{ backgroundColor: node.bg }}
+            >
+              {node.glyph}
+            </div>
           </div>
-          <div className="hidden md:flex items-center gap-4 text-[#777783]">
-            <span>LAT: 37.7749° N, LONG: 122.4194° W</span>
-            <span>•</span>
-            <span className="text-[#111111] font-bold">PROJECTION: VECTOR AXIS</span>
-          </div>
-          <div className="text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 border border-emerald-300">
-            STATUS: 99.99% UPSTREAM MESH
-          </div>
+        ))}
+      </div>
+
+      {/* Center Hero Copy & Stacked Activity Cards */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        {/* Trust Ratings Row */}
+        <div className="hero-gsap-stagger inline-flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-medium text-slate-600 mb-3 bg-white/85 backdrop-blur-sm border border-slate-200/80 rounded-full px-4 py-1.5 shadow-xs">
+          <span className="inline-flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-sky-600" />
+            <strong className="text-slate-900">{SITE_TEXT.hero.ratingScore}</strong>
+            <span>{SITE_TEXT.hero.ratingLabel}</span>
+          </span>
+          <span className="text-slate-300">|</span>
+          <span className="inline-flex items-center gap-1.5">
+            <Star className="w-3.5 h-3.5 text-emerald-500 fill-emerald-500" />
+            <strong className="text-slate-900">{SITE_TEXT.hero.uptimeScore}</strong>
+            <span>{SITE_TEXT.hero.uptimeLabel}</span>
+          </span>
         </div>
 
-        {/* Editorial Architectural Headline */}
-        <div className="max-w-4xl text-left sm:text-center sm:mx-auto mb-8">
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#111111] uppercase leading-[1.08] font-mono mb-6">
-            AN INTELLIGENT <span className="text-violet-primary">AI GATEWAY</span> THAT POWERS YOUR CLOUD INFRASTRUCTURE
-          </h1>
-
-          <div className="flex flex-wrap items-center sm:justify-center gap-4 text-xs font-mono text-[#555562] mb-6">
-            <span className="px-2.5 py-1 bg-white/95 backdrop-blur-xs border border-[#E2E2DA] font-bold text-[#111111] shadow-xs">
-              // ENTERPRISE AI INFERENCE
-            </span>
-            <span className="px-2.5 py-1 bg-white/95 backdrop-blur-xs border border-[#E2E2DA] text-emerald-700 font-bold shadow-xs">
-              ◎ SOC2 / HIPAA READY
-            </span>
-            <span className="px-2.5 py-1 bg-white/95 backdrop-blur-xs border border-[#E2E2DA] text-violet-primary font-bold shadow-xs">
-              ⚡ ZERO-DATA RETENTION
-            </span>
-          </div>
-
-          <p className="text-sm sm:text-base text-[#444452] leading-relaxed max-w-2xl sm:mx-auto font-sans mb-8">
-            Access frontier AI APIs (Gemini 2.5, Google Veo, Claude 3.5, GPT-4o), manage customer token quotas, and govern your cloud infrastructure through one unified, developer-first gateway.
-          </p>
-
-          {/* Action Buttons in CAD Blueprint Style */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 font-mono">
-            <Button
-              href="/signup"
-              size="lg"
-              className="w-full sm:w-auto bg-[#111111] text-white hover:bg-black font-bold uppercase tracking-wider text-xs px-8 py-3.5 border border-[#111111] shadow-sm"
-            >
-              <span>Get Started Free</span>
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-            <Button
-              href="/dashboard"
-              variant="outline"
-              size="lg"
-              className="w-full sm:w-auto bg-white/95 backdrop-blur-xs text-[#111111] hover:bg-[#F2F2EE] font-bold uppercase tracking-wider text-xs px-7 py-3.5 border border-[#E2E2DA]"
-            >
-              <Terminal className="w-4 h-4 mr-2 text-[#777783]" />
-              <span>Explore Gateway Console</span>
-            </Button>
-          </div>
+        {/* Main Display Headline rendered with interactive React Bits TechText */}
+        <h1 className="sr-only">
+          {SITE_TEXT.hero.headline.replace(/\n/g, " ")}
+        </h1>
+        <div
+          aria-hidden="true"
+          className="hero-gsap-stagger font-sans text-[#0F172A] mb-3 w-full h-[145px] sm:h-[205px] md:h-[238px] lg:h-[260px] relative"
+        >
+          <TechText
+            text={SITE_TEXT.hero.headline}
+            fontWeight={800}
+            fontSize={76}
+            letterSpacing={-0.035}
+            color="#0F172A"
+            accentColor="#0284C7"
+            reveal="letter"
+            dashLength={4}
+            dashGap={2}
+            strokeWidth={1.5}
+            specks={15}
+            selection
+            labels
+            draggable
+            bounce={0.4}
+            clickKick
+            intro="none"
+            introDuration={2}
+            guides={false}
+            sweep
+            speed={0.9}
+            ariaHidden
+          />
         </div>
 
-        {/* ========================================================================= */}
-        {/* HYPER-PROFESSIONAL CAD TELEMETRY TERMINAL & LIVE INFERENCE HUD            */}
-        {/* ========================================================================= */}
-        <div className="mt-12 max-w-4xl mx-auto rounded-none border border-[#22222E] bg-[#0E0E14] text-[#E0E0EA] shadow-2xl relative font-mono overflow-hidden">
-          {/* 4 Corner Crosshairs */}
-          <span className="absolute top-2 left-2 text-xs text-[#555566] select-none z-20">+</span>
-          <span className="absolute top-2 right-2 text-xs text-[#555566] select-none z-20">+</span>
-          <span className="absolute bottom-2 left-2 text-xs text-[#555566] select-none z-20">+</span>
-          <span className="absolute bottom-2 right-2 text-xs text-[#555566] select-none z-20">+</span>
+        <p className="hero-gsap-stagger text-base sm:text-lg font-medium text-slate-600 max-w-2xl mx-auto leading-[1.65] mb-8">
+          {SITE_TEXT.hero.subtitle}
+        </p>
 
-          {/* Terminal Window Chrome Header */}
-          <div className="px-4 py-3 bg-[#15151F] border-b border-[#252535] flex flex-wrap items-center justify-between gap-3 text-xs">
-            {/* macOS / Unix Style Precision Dots */}
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E] inline-block" />
-              <span className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123] inline-block" />
-              <span className="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29] inline-block" />
-              <span className="text-[11px] text-[#888899] font-mono ml-2 hidden sm:inline">
-                nx-edge-router@us-west-01:~ // live-telemetry-hud.sh
-              </span>
-            </div>
+        {/* Pill CTA Buttons */}
+        <div className="hero-gsap-stagger flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
+          <Link
+            href="/signup"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] hover:bg-slate-800 text-white text-sm font-semibold px-6 py-3 shadow-[0_10px_25px_-8px_rgba(15,23,42,0.45)] transition-all"
+          >
+            <span>{SITE_TEXT.hero.primaryCta}</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/dashboard"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-sm font-semibold px-6 py-3 shadow-xs transition-all"
+          >
+            <Terminal className="w-4 h-4 text-slate-500" />
+            <span>{SITE_TEXT.hero.secondaryCta}</span>
+          </Link>
+        </div>
 
-            {/* Interactive Live Stream Tabs */}
-            <div className="flex items-center gap-1 bg-[#0E0E14] p-1 border border-[#222230]">
-              <button
-                type="button"
-                onClick={() => setActiveTerminalTab("stream")}
-                className={`px-2.5 py-1 text-[10px] uppercase font-bold transition-all ${activeTerminalTab === "stream"
-                  ? "bg-[#252535] text-white shadow-xs"
-                  : "text-[#888899] hover:text-white"
-                  }`}
-              >
-                Live Proxy Stream
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTerminalTab("audit")}
-                className={`px-2.5 py-1 text-[10px] uppercase font-bold transition-all ${activeTerminalTab === "audit"
-                  ? "bg-[#252535] text-white shadow-xs"
-                  : "text-[#888899] hover:text-white"
-                  }`}
-              >
-                KMS Hash Ledger
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTerminalTab("mesh")}
-                className={`px-2.5 py-1 text-[10px] uppercase font-bold transition-all ${activeTerminalTab === "mesh"
-                  ? "bg-[#252535] text-white shadow-xs"
-                  : "text-[#888899] hover:text-white"
-                  }`}
-              >
-                PoP Mesh Status
-              </button>
-            </div>
+        {/* Stacked Notification Deck over Soft Sky-Blue Halo */}
+        <div className="hero-gsap-stagger relative max-w-md mx-auto">
+          <div
+            aria-hidden="true"
+            className="absolute -inset-6 rounded-full bg-[radial-gradient(circle,rgba(147,197,253,0.45)_0%,rgba(224,231,255,0.25)_45%,transparent_72%)] blur-xl pointer-events-none"
+          />
 
-            {/* Live Play / Pause Controls & TTFT */}
-            <div className="flex items-center gap-3 text-[11px]">
-              <span className="text-[#888899]">
-                RTT: <strong className="text-white">{livePing}ms</strong>
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsLiveStreaming(!isLiveStreaming)}
-                className="p-1 bg-[#1A1A26] border border-[#2B2B3D] text-[#AAAAAA] hover:text-white transition-colors"
-                title={isLiveStreaming ? "Pause Live Feed" : "Resume Live Feed"}
+          <div ref={stackRef} className="relative space-y-2.5">
+            {orderedEvents.map((evt, index) => (
+              <div
+                key={evt.id}
+                className={`anime-stack-card mx-auto flex items-center justify-between gap-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 px-4 py-3 text-left shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)] transition-opacity ${
+                  index === 0
+                    ? "w-full"
+                    : index === 1
+                    ? "w-[93%] opacity-95"
+                    : "w-[85%] opacity-80"
+                }`}
               >
-                {isLiveStreaming ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 text-[#27C93F]" />}
-              </button>
-            </div>
+                <div className="flex items-center gap-3 min-w-0">
+                  <div
+                    className={`w-9 h-9 rounded-full ${evt.avatarBg} text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-xs`}
+                  >
+                    {evt.initials}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs sm:text-[13px] font-semibold text-slate-900 truncate">
+                      {evt.title}
+                    </p>
+                    <p className="text-[11px] text-slate-500 truncate">
+                      {evt.subtitle}
+                    </p>
+                  </div>
+                </div>
+                <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                  {evt.badge}
+                </span>
+              </div>
+            ))}
           </div>
 
-          {/* Terminal Content Views */}
-          <div className="p-5 min-h-[220px]">
-            {activeTerminalTab === "stream" && (
-              <div className="space-y-2.5">
-                <AnimatePresence initial={false}>
-                  {streamLogs.map((log) => (
-                    <motion.div
-                      key={log.id}
-                      initial={{ opacity: 0, x: -12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: 12 }}
-                      transition={{ duration: 0.22 }}
-                      className="p-2.5 bg-[#14141E] border border-[#222232] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs hover:border-[#38384E] transition-colors"
-                    >
-                      <div className="flex items-center gap-2.5 flex-wrap">
-                        <span className="text-[10px] text-[#666677] font-mono">{log.time}</span>
-                        <span className="text-emerald-400 font-bold font-mono">{log.method}</span>
-                        <span className="text-white font-bold">{log.endpoint}</span>
-                        <span className="text-violet-300 font-mono text-[11px]">→ {log.target}</span>
-                      </div>
-
-                      <div className="flex items-center gap-2.5 text-[11px] text-[#888899]">
-                        <span className="text-[#BBBBCC]">{log.pop}</span>
-                        <span>•</span>
-                        <span>{log.duration ? log.duration : `${log.tokens} TOKENS`}</span>
-                        <span>•</span>
-                        <span className="text-emerald-400 font-bold">{log.latency}ms</span>
-                        <span className="text-emerald-300 font-bold bg-emerald-950/80 px-1.5 py-0.5 border border-emerald-800 text-[10px]">
-                          {log.status}
-                        </span>
-                      </div>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-
-                {/* Prompt Cursor */}
-                <div className="pt-2 flex items-center gap-2 text-[11px] text-[#777788]">
-                  <span className="text-emerald-400 font-bold">nx-gateway:~$</span>
-                  <span>listening on Anycast BGP interface (TLS 1.3 0-RTT)...</span>
-                  <span className="w-2 h-3.5 bg-emerald-400 animate-pulse inline-block" />
-                </div>
-              </div>
-            )}
-
-            {activeTerminalTab === "audit" && (
-              <div className="space-y-2 text-xs">
-                <div className="p-3 bg-[#14141E] border border-[#222232] space-y-1.5">
-                  <div className="flex items-center justify-between text-[#888899] text-[10px]">
-                    <span>EPOCH HASH: 0x98f12a...77b</span>
-                    <span className="text-emerald-400 font-bold">VERIFIED IMMUTABLE</span>
-                  </div>
-                  <p className="text-[11px] text-[#CCCCCC]">
-                    Session payloads scrubbed across 32 volatile memory enclaves upon TCP FIN packet. Zero disk write verification score: 100%.
-                  </p>
-                </div>
-                <div className="p-3 bg-[#14141E] border border-[#222232] space-y-1.5">
-                  <div className="flex items-center justify-between text-[#888899] text-[10px]">
-                    <span>KMS KEY ROTATION: HOURLY</span>
-                    <span className="text-emerald-400 font-bold">NEXT IN 24M</span>
-                  </div>
-                  <p className="text-[11px] text-[#CCCCCC]">
-                    AES-256 GCM hardware encryption with automatic HSM master rotation and SOC2 Type II cryptographic nonces.
-                  </p>
-                </div>
-              </div>
-            )}
-
-            {activeTerminalTab === "mesh" && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                {[
-                  { pop: "US-WEST-01 (San Francisco)", rtt: "18ms", status: "OPTIMAL", load: "34%" },
-                  { pop: "US-EAST-02 (Virginia)", rtt: "14ms", status: "OPTIMAL", load: "42%" },
-                  { pop: "EU-CENTRAL-01 (Frankfurt)", rtt: "19ms", status: "OPTIMAL", load: "28%" },
-                  { pop: "AP-EAST-01 (Tokyo)", rtt: "16ms", status: "OPTIMAL", load: "39%" },
-                ].map((node, i) => (
-                  <div key={i} className="p-3 bg-[#14141E] border border-[#222232] flex items-center justify-between">
-                    <div>
-                      <span className="text-white font-bold block">{node.pop}</span>
-                      <span className="text-[10px] text-[#777788]">Load Factor: {node.load}</span>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-emerald-400 font-bold block">{node.rtt}</span>
-                      <span className="text-[9px] text-emerald-500">{node.status}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
+          {/* Accessible Pause/Play control for WCAG 2.2.2 */}
+          <div className="mt-4 flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsPaused((p) => !p)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-white/90 hover:bg-white border border-slate-200 px-3 py-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+            >
+              {isPaused ? (
+                <>
+                  <Play className="w-3 h-3 text-emerald-600" />
+                  <span>Resume live feed</span>
+                </>
+              ) : (
+                <>
+                  <Pause className="w-3 h-3 text-slate-500" />
+                  <span>Pause live feed</span>
+                </>
+              )}
+            </button>
           </div>
+        </div>
+      </div>
 
-          {/* Terminal Status Bar Footer */}
-          <div className="px-4 py-2 bg-[#12121A] border-t border-[#222230] flex flex-wrap items-center justify-between text-[10px] text-[#777788]">
-            <div className="flex items-center gap-3">
-              <span className="flex items-center gap-1 text-emerald-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>ANYCAST BGP 32 PoPs</span>
-              </span>
-              <span>•</span>
-              <span>MEMORY ENCLAVE: ENCRYPTED</span>
-            </div>
-            <div>
-              <span>PACKETS PROXIED: <strong className="text-white">{activeRequestCount.toLocaleString()}</strong></span>
-            </div>
-          </div>
+      {/* Bottom Trusted Logos Strip */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 mt-16 pt-8 border-t border-slate-100 text-center">
+        <p className="text-xs sm:text-sm font-semibold text-slate-500 mb-5">
+          {SITE_TEXT.hero.trustedLabel}
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-slate-400">
+          {TRUSTED_BRANDS.map((brand) => (
+            <span
+              key={brand}
+              className="text-sm sm:text-[15px] font-semibold tracking-tight text-slate-400 hover:text-slate-700 transition-colors"
+            >
+              {brand}
+            </span>
+          ))}
         </div>
       </div>
     </section>

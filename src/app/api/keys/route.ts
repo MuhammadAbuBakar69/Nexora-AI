@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
+import { ensureUserOrganization } from "@/lib/supabase/workspace";
 
 const ALLOWED_SCOPES = new Set([
   "read",
@@ -50,18 +51,19 @@ export async function POST(request: Request) {
     const permissions = rawPermissions
       .filter((p): p is string => typeof p === "string" && ALLOWED_SCOPES.has(p));
 
-    const { data: profile, error: profileError } = await supabase
-      .from("profiles")
-      .select("organization_id")
-      .eq("id", user.id)
-      .maybeSingle();
+    const { organizationId, error: workspaceError } = await ensureUserOrganization(
+      user,
+      supabase
+    );
 
-    if (profileError || !profile?.organization_id) {
+    if (workspaceError || !organizationId) {
       return NextResponse.json(
-        { error: "Organization workspace not found for this account." },
+        { error: workspaceError || "Organization workspace not found for this account." },
         { status: 400 }
       );
     }
+
+    const profile = { organization_id: organizationId };
 
     // Cryptographically secure key generation; only SHA-256 hash is persisted.
     const randomHex = crypto.randomBytes(24).toString("hex");

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { asset } from "@/lib/asset";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -15,8 +14,6 @@ import {
   BookOpen,
   Settings,
   ShieldCheck,
-  Building2,
-  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SignOutButton } from "@/components/auth/sign-out-button";
@@ -28,59 +25,28 @@ interface DashboardSidebarProps {
 
 export function DashboardSidebar({ onCloseMobile }: DashboardSidebarProps) {
   const pathname = usePathname();
-  const [userEmail, setUserEmail] = useState<string>("user@nexora.cloud");
-  const [workspaceName, setWorkspaceName] = useState<string>("Production Workspace");
-  const [planName, setPlanName] = useState<string>("Commercial Gateway");
-  const [initials, setInitials] = useState<string>("NX");
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
 
   useEffect(() => {
-    async function loadUserData() {
+    async function loadRole() {
       try {
         const supabase = createClient();
-        const { data: { user } } = await supabase.auth.getUser();
-        if (user && user.email) {
-          setUserEmail(user.email);
-          const namePart = user.email.split("@")[0];
-          setInitials(namePart.slice(0, 2).toUpperCase());
-          setWorkspaceName(`${namePart.charAt(0).toUpperCase() + namePart.slice(1)}'s Workspace`);
-
-          const [{ data: profile }, { data: adminRole }] = await Promise.all([
-            supabase
-              .from("profiles")
-              .select("organization_id, full_name")
-              .eq("id", user.id)
-              .maybeSingle(),
-            supabase
-              .from("user_roles")
-              .select("role")
-              .eq("user_id", user.id)
-              .eq("role", "admin")
-              .maybeSingle(),
-          ]);
-
-          setIsAdmin(Boolean(adminRole));
-
-          if (profile?.full_name) {
-            const parts = profile.full_name.trim().split(" ");
-            setInitials(parts.map((p: string) => p[0]).join("").slice(0, 2).toUpperCase());
-          }
-
-          if (profile?.organization_id) {
-            const { data: org } = await supabase
-              .from("organizations")
-              .select("name, plan")
-              .eq("id", profile.organization_id)
-              .maybeSingle();
-            if (org?.name) setWorkspaceName(org.name);
-            if (org?.plan) setPlanName(`${org.plan.charAt(0).toUpperCase() + org.plan.slice(1)} Plan`);
-          }
-        }
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+        if (!user) return;
+        const { data: adminRole } = await supabase
+          .from("user_roles")
+          .select("role")
+          .eq("user_id", user.id)
+          .eq("role", "admin")
+          .maybeSingle();
+        setIsAdmin(Boolean(adminRole));
       } catch {
-        // Fallback safely to production defaults
+        // Ignore safely
       }
     }
-    loadUserData();
+    loadRole();
   }, []);
 
   const navigation = [
@@ -92,91 +58,111 @@ export function DashboardSidebar({ onCloseMobile }: DashboardSidebarProps) {
     { name: "Cloud Storage", href: "/dashboard/storage", icon: HardDrive },
     { name: "Billing & Quotes", href: "/dashboard/billing", icon: CreditCard },
     { name: "Documentation", href: "/dashboard/docs", icon: BookOpen },
-    { name: "Settings", href: "/dashboard/settings", icon: Settings },
   ];
 
   return (
-    <aside className="w-64 bg-[#F6F6F3] border-r border-[#E2E2DA] h-full flex flex-col justify-between select-none font-sans">
-      <div>
-        {/* Brand Logo & Telemetry Header */}
-        <div className="h-16 flex items-center px-5 border-b border-[#E2E2DA] bg-[#F2F2EE]">
-          <Link href="/" className="flex items-center group">
-            <img
-              src={asset("/logo-full.png")}
-              alt="nexora AI"
-              className="h-7 w-auto object-contain"
+    <aside className="w-64 bg-white border-r border-slate-100 h-full flex flex-col justify-between px-4 py-6 select-none font-sans">
+      <div className="space-y-6 overflow-y-auto">
+        {/* Clean Brand Header matching Headset reference */}
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 px-2 group"
+          onClick={onCloseMobile}
+        >
+          <svg viewBox="0 0 32 32" className="w-7 h-7 shrink-0" fill="none">
+            <path
+              d="M16 4A12 12 0 0 0 4 16h5.5A6.5 6.5 0 0 1 16 9.5V4Z"
+              fill="#32C46C"
             />
-          </Link>
-        </div>
+            <path
+              d="M4 16a12 12 0 0 0 12 12v-5.5A6.5 6.5 0 0 1 9.5 16H4Z"
+              fill="#E35D3E"
+            />
+            <path
+              d="M16 28a12 12 0 0 0 12-12h-5.5A6.5 6.5 0 0 1 16 22.5V28Z"
+              fill="#F59E0B"
+            />
+            <circle cx="16" cy="16" r="3" fill="#111111" />
+          </svg>
+          <span className="text-lg font-extrabold tracking-[-0.02em] text-[#111111]">
+            Nexora
+          </span>
+        </Link>
 
-        {/* Real Workspace Indicator */}
-        <div className="p-3 border-b border-[#E2E2DA]">
-          <div className="p-2.5 bg-white border border-[#E2E2DA] flex items-center justify-between">
-            <div className="flex items-center gap-2 truncate">
-              <div className="w-6 h-6 bg-[#111111] text-white flex items-center justify-center text-[10px] font-mono font-bold shrink-0">
-                {initials}
-              </div>
-              <div className="truncate">
-                <p className="text-xs font-bold text-[#111111] truncate">{workspaceName}</p>
-                <p className="text-[10px] font-mono text-[#777783]">{planName}</p>
-              </div>
-            </div>
-            <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" title="Active Connection" />
-          </div>
+        {/* Main Navigation Group */}
+        <div>
+          <p className="px-3 mb-2.5 text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-slate-400">
+            Navigation
+          </p>
+          <nav className="space-y-1">
+            {navigation.map((item) => {
+              const Icon = item.icon;
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  onClick={onCloseMobile}
+                  className={cn(
+                    "flex items-center gap-3 rounded-full transition-all text-sm tracking-[-0.01em]",
+                    isActive
+                      ? "bg-[#E35D3E] text-white font-bold p-1.5 pr-4 shadow-[0_8px_20px_-6px_rgba(227,93,62,0.55)]"
+                      : "text-slate-700 hover:text-[#111111] hover:bg-slate-50 font-semibold px-3 py-2"
+                  )}
+                >
+                  {isActive ? (
+                    <span className="w-7 h-7 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0">
+                      <Icon className="w-3.5 h-3.5" />
+                    </span>
+                  ) : (
+                    <Icon className="w-4 h-4 text-slate-400 shrink-0" />
+                  )}
+                  <span className="truncate">{item.name}</span>
+                </Link>
+              );
+            })}
+          </nav>
         </div>
-
-        {/* Nav Links */}
-        <nav className="p-3 space-y-1">
-          {navigation.map((item) => {
-            const Icon = item.icon;
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={onCloseMobile}
-                className={cn(
-                  "flex items-center gap-3 px-3 py-2 text-xs font-semibold transition-colors border",
-                  isActive
-                    ? "bg-white text-[#111111] font-bold border-[#E2E2DA] shadow-xs"
-                    : "border-transparent text-[#555562] hover:text-[#111111] hover:bg-white/60"
-                )}
-              >
-                <Icon className={cn("w-4 h-4", isActive ? "text-[#111111]" : "text-[#777783]")} />
-                <span>{item.name}</span>
-              </Link>
-            );
-          })}
-        </nav>
       </div>
 
-      {/* Bottom Section: Admin Switch (admins only) & Real User Account */}
-      <div className="p-3 border-t border-[#E2E2DA] space-y-2 bg-[#F2F2EE]/50">
+      {/* Bottom Account Section matching Headset reference */}
+      <div className="pt-4 border-t border-slate-100 space-y-1">
+        <p className="px-3 mb-2 text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-slate-400">
+          Account
+        </p>
+
+        <Link
+          href="/dashboard/settings"
+          onClick={onCloseMobile}
+          className={cn(
+            "flex items-center gap-3 rounded-full transition-all text-sm tracking-[-0.01em]",
+            pathname === "/dashboard/settings"
+              ? "bg-[#E35D3E] text-white font-bold p-1.5 pr-4 shadow-[0_8px_20px_-6px_rgba(227,93,62,0.55)]"
+              : "text-slate-700 hover:text-[#111111] hover:bg-slate-50 font-semibold px-3 py-2"
+          )}
+        >
+          {pathname === "/dashboard/settings" ? (
+            <span className="w-7 h-7 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0">
+              <Settings className="w-3.5 h-3.5" />
+            </span>
+          ) : (
+            <Settings className="w-4 h-4 text-slate-400 shrink-0" />
+          )}
+          <span>Settings</span>
+        </Link>
+
         {isAdmin && (
           <Link
             href="/admin"
-            className="flex items-center justify-between p-2.5 bg-white hover:bg-[#111111] hover:text-white border border-[#E2E2DA] transition-all text-xs text-[#111111] group"
+            onClick={onCloseMobile}
+            className="flex items-center gap-3 px-3 py-2 rounded-full text-sm font-semibold tracking-[-0.01em] text-slate-700 hover:text-[#111111] hover:bg-slate-50 transition-colors"
           >
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#111111] group-hover:text-white" />
-              <span className="font-bold text-[11px] uppercase tracking-wider">Admin Console</span>
-            </div>
-            <span className="text-[10px] font-mono font-bold text-[#111111] group-hover:text-white">
-              Switch →
-            </span>
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>Admin Portal</span>
           </Link>
         )}
 
-        {/* Real Authenticated User */}
-        <div className="flex items-center justify-between px-2 py-1.5 text-xs text-[#555562]">
-          <div className="flex items-center gap-2 truncate">
-            <div className="w-6 h-6 rounded-none bg-white border border-[#E2E2DA] text-[10px] font-mono font-bold flex items-center justify-center text-[#111111] shrink-0">
-              {initials}
-            </div>
-            <span className="truncate text-[#111111] font-mono text-[11px]">{userEmail}</span>
-          </div>
-          <SignOutButton />
-        </div>
+        <SignOutButton label="Log Out" />
       </div>
     </aside>
   );

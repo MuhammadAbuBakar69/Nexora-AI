@@ -1,213 +1,261 @@
 "use client";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  ShieldCheck,
-  Zap,
-  Cpu,
-  Layers,
-  Database,
-  ArrowRight,
-  Server,
-  Lock,
-} from "lucide-react";
-import { AnimatedSunsetMesh } from "@/components/ui/animated-sunset-mesh";
-import { GsapHeadline } from "@/components/animations/gsap-animator";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { animate } from "animejs";
+import { ShieldCheck, Cpu, Database, Lock, CheckCircle2 } from "lucide-react";
 
-export function ArchitectureFlowSection() {
-  const [activeStep, setActiveStep] = useState(0);
+gsap.registerPlugin(ScrollTrigger);
 
-  const steps = [
-    {
-      num: "01",
-      title: "Edge Ingress & TLS 1.3 Termination",
-      icon: ShieldCheck,
-      short: "Anycast BGP routes client traffic to the nearest edge PoP in <15ms.",
-      details:
-        "Requests from your backend or client SDK terminate at the closest edge point-of-presence using TLS 1.3 0-RTT handshakes. DDoS scrubbing and IP allowlisting execute in under 2ms.",
-      meta: { latency: "1.8 ms", protocol: "HTTP/2 & HTTP/3", security: "TLS 1.3 / mTLS" },
-      code: `POST /v1/chat/completions HTTP/2
+const STEPS = [
+  {
+    num: "01",
+    title: "Edge Ingress & TLS 1.3 Termination",
+    icon: ShieldCheck,
+    short: "Anycast BGP routes client traffic to the nearest edge PoP in <15ms.",
+    details:
+      "Requests from your backend or client SDK terminate at the closest edge point-of-presence using TLS 1.3 0-RTT handshakes. DDoS scrubbing and IP allowlisting execute in under 2ms.",
+    meta: { latency: "1.8 ms", protocol: "HTTP/2 & HTTP/3", security: "TLS 1.3 / mTLS" },
+    code: `POST /api/v1/chat/completions HTTP/2
 Host: api.nexora.cloud
 Authorization: Bearer nx_live_98e1...
 Content-Type: application/json`,
-    },
-    {
-      num: "02",
-      title: "Token Quota Gatekeeper & Authorization",
-      icon: Lock,
-      short: "Validates tenant keys and real-time token balances in sub-millisecond memory.",
-      details:
-        "High-performance volatile caches verify the API key, inspect current monthly token burn, and enforce rate ceilings (RPM/TPM). Overdraft requests return clean 429 errors without consuming expensive upstream models.",
-      meta: { latency: "0.6 ms", storage: "In-Memory Volatile", isolation: "Tenant-Isolated" },
-      code: `{
+  },
+  {
+    num: "02",
+    title: "Token Quota Gatekeeper & Authorization",
+    icon: Lock,
+    short: "Validates tenant keys and real-time token balances in sub-millisecond memory.",
+    details:
+      "High-performance volatile caches verify the API key, inspect current monthly token burn, and enforce rate ceilings (RPM/TPM). Overdraft requests return clean 429 errors without consuming expensive upstream models.",
+    meta: { latency: "0.6 ms", storage: "In-Memory Volatile", isolation: "Tenant-Isolated" },
+    code: `{
   "status": "AUTHORIZED",
   "tenant_id": "org_enterprise_primary",
   "quota_remaining": 17500000,
   "rate_limit_remaining": 2490
 }`,
-    },
-    {
-      num: "03",
-      title: "Semantic Vector Caching Subsystem",
-      icon: Database,
-      short: "Serves identical or semantically similar prompts in sub-5ms.",
-      details:
-        "Nexora computes prompt embeddings and evaluates your tenant's private vector cache. High-similarity queries (cosine threshold ≥ 0.96) return cached completions instantly, cutting upstream latency and token cost by up to 40%.",
-      meta: { latency: "4.2 ms", cacheHitRate: "34.8%", costSaved: "100% on cache hit" },
-      code: `// Semantic Cache Evaluation
+  },
+  {
+    num: "03",
+    title: "Semantic Vector Caching Subsystem",
+    icon: Database,
+    short: "Serves identical or semantically similar prompts in sub-5ms.",
+    details:
+      "Nexora computes prompt embeddings and evaluates your tenant's private vector cache. High-similarity queries (cosine threshold >= 0.96) return cached completions instantly, cutting upstream latency and token cost by up to 40%.",
+    meta: { latency: "4.2 ms", cacheHitRate: "34.8%", costSaved: "100% on cache hit" },
+    code: `// Semantic Cache Evaluation
 cosine_similarity: 0.984 (> 0.96 threshold)
 cache_status: "HIT"
 upstream_skipped: true`,
-    },
-    {
-      num: "04",
-      title: "Frontier Upstream Dispatch & Failover",
-      icon: Cpu,
-      short: "Proxies request to Gemini, Veo, Claude, or GPT with zero data retention.",
-      details:
-        "The gateway dispatches the payload to the designated frontier model provider. If the primary provider experiences elevated latency or outages, traffic automatically routes to an enabled fallback model with zero packet loss.",
-      meta: { latency: "18 ms TTFT", providers: "Google • Anthropic • OpenAI", retention: "Zero-Data Retention" },
-      code: `{
+  },
+  {
+    num: "04",
+    title: "Frontier Upstream Dispatch & Failover",
+    icon: Cpu,
+    short: "Proxies requests to Gemini, Veo, Claude, or GPT with zero data retention.",
+    details:
+      "The gateway dispatches the payload to the designated frontier model provider. If the primary provider experiences elevated latency or outages, traffic automatically routes to an enabled fallback model with zero packet loss.",
+    meta: { latency: "18 ms TTFT", providers: "Google • Anthropic • OpenAI", retention: "Zero-Data Retention" },
+    code: `{
   "id": "chatcmpl_98a72e81",
-  "model": "google/gemini-2.5-flash",
+  "model": "google/gemini-3.8-flash",
   "choices": [{"message": {"role": "assistant"}}],
   "usage": {"prompt_tokens": 1420, "completion_tokens": 340}
 }`,
-    },
-  ];
+  },
+];
 
-  const current = steps[activeStep];
-  const StepIcon = current.icon;
+export function ArchitectureFlowSection() {
+  const [activeStep, setActiveStep] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".arch-step-card",
+        { opacity: 0.92, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 92%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !panelRef.current) return;
+
+    const anim = animate(panelRef.current, {
+      opacity: [0.4, 1],
+      translateY: [10, 0],
+      duration: 360,
+      ease: "outCubic",
+    });
+
+    return () => {
+      anim.revert();
+    };
+  }, [activeStep]);
+
+  const current = STEPS[activeStep];
 
   return (
-    <section className="py-20 bg-[#F6F6F3] border-b border-[#E2E2DA] select-none font-sans relative overflow-hidden">
-      {/* Subtle Ambient Sunset Glow */}
-      <AnimatedSunsetMesh intensity="subtle" />
+    <section
+      ref={sectionRef}
+      className="py-24 bg-[#FAFBFF] border-b border-slate-100 select-none relative overflow-hidden"
+    >
+      <div
+        className="pointer-events-none absolute -top-32 right-0 w-[560px] h-[560px] rounded-full opacity-70"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(219,234,254,0.65) 0%, rgba(250,251,255,0) 70%)",
+        }}
+        aria-hidden="true"
+      />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* CAD Blueprint Header */}
-        <div className="flex flex-wrap items-center justify-between text-[10px] font-mono tracking-widest text-[#777783] uppercase mb-8 pb-2 border-b border-[#E2E2DA]">
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            // PROTOCOL ARCHITECTURE: REQUEST LIFECYCLE &amp; ROUTING PIPELINE
-          </span>
-          <span>DWG: ARCH-FLOW-01 • SCALE: 1:1</span>
-        </div>
-
-        <div className="max-w-3xl mb-12">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-violet-primary bg-violet-50 px-2.5 py-1 border border-violet-200 inline-block mb-3">
-            INGRESS TO COMPLETION
-          </span>
-          <GsapHeadline
-            text="HOW REQUESTS TRAVERSE THE"
-            highlight="NEXORA EDGE MESH"
-            className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#111111] font-mono leading-[1.12] mb-3"
-          />
-          <p className="text-xs sm:text-sm text-[#555562] font-mono leading-relaxed">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-2xl mb-14">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-2xs text-xs font-medium text-slate-600 mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+            <span>Ingress to Completion</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-slate-900 leading-[1.12] mb-4">
+            How requests traverse the Nexora edge mesh
+          </h2>
+          <p className="text-base font-medium text-slate-600 leading-[1.65]">
             Every inference call is authenticated, quota-checked, and proxied with sub-millisecond overhead and strict Zero-Data Retention.
           </p>
         </div>
 
-        {/* 4 Architectural Step Compartments with Connecting Flow */}
+        {/* 4 Step Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {steps.map((s, idx) => {
+          {STEPS.map((s, idx) => {
             const Icon = s.icon;
             const isSelected = activeStep === idx;
             return (
-              <motion.button
-                key={idx}
+              <button
+                key={s.num}
+                type="button"
                 onClick={() => setActiveStep(idx)}
-                whileHover={{ y: -4 }}
-                transition={{ type: "spring", stiffness: 350, damping: 25 }}
-                className={`p-5 text-left transition-all border relative flex flex-col justify-between ${
+                className={`arch-step-card p-5 text-left rounded-2xl border transition-all flex flex-col justify-between cursor-pointer ${
                   isSelected
-                    ? "bg-white border-[#111111] ring-1 ring-[#111111] shadow-sm"
-                    : "bg-[#F7F7F4]/90 hover:bg-white border-[#E2E2DA] hover:border-[#111111]"
+                    ? "bg-white border-sky-300 shadow-[0_12px_36px_rgba(14,165,233,0.12)] ring-1 ring-sky-200"
+                    : "bg-white/80 hover:bg-white border-slate-200/80 hover:border-slate-300 hover:-translate-y-0.5"
                 }`}
               >
-                <span className="absolute top-1.5 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-                <span className="absolute top-1.5 right-2 font-mono text-xs text-[#888892] select-none">+</span>
-
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className={`font-mono text-xs font-bold ${isSelected ? "text-violet-primary" : "text-[#777783]"}`}>
-                      PHASE // {s.num}
+                  <div className="flex items-center justify-between mb-4">
+                    <span
+                      className={`text-xs font-semibold px-2.5 py-1 rounded-full ${
+                        isSelected
+                          ? "bg-sky-50 text-sky-700 border border-sky-200"
+                          : "bg-slate-100 text-slate-600"
+                      }`}
+                    >
+                      Phase {s.num}
                     </span>
-                    <Icon className={`w-4 h-4 ${isSelected ? "text-violet-primary" : "text-[#111111]"}`} />
+                    <div
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                        isSelected ? "bg-sky-50 text-sky-600" : "bg-slate-50 text-slate-700"
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </div>
                   </div>
-                  <h3 className="text-xs font-mono font-bold uppercase text-[#111111] mb-1.5">
+                  <h3 className="text-sm font-semibold text-slate-900 mb-1.5 leading-snug">
                     {s.title}
                   </h3>
-                  <p className="text-[11px] font-mono text-[#777783] leading-relaxed">
+                  <p className="text-xs text-slate-500 leading-relaxed">
                     {s.short}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#E2E2DA] mt-4 flex items-center justify-between text-[10px] font-mono">
-                  <span className="text-[#777783]">LATENCY:</span>
-                  <span className="font-bold text-[#111111]">{s.meta.latency}</span>
+                <div className="pt-3.5 border-t border-slate-100 mt-4 flex items-center justify-between text-xs">
+                  <span className="text-slate-400 font-medium">Latency</span>
+                  <span className="font-mono font-semibold text-slate-900">
+                    {s.meta.latency}
+                  </span>
                 </div>
-              </motion.button>
+              </button>
             );
           })}
         </div>
 
-        {/* Step Deep-Dive Drafting Box */}
-        <div className="bg-white/95 backdrop-blur-xs border border-[#E2E2DA] p-6 sm:p-8 relative shadow-sm">
-          <span className="absolute top-2 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-          <span className="absolute top-2 right-2 font-mono text-xs text-[#888892] select-none">+</span>
-          <span className="absolute bottom-2 left-2 font-mono text-xs text-[#888892] select-none">+</span>
-          <span className="absolute bottom-2 right-2 font-mono text-xs text-[#888892] select-none">+</span>
-
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeStep}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25 }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8"
-            >
-              <div className="lg:col-span-6 space-y-4 font-mono">
-                <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 text-[10px] font-bold uppercase bg-violet-50 text-violet-primary border border-violet-200">
-                    PHASE {current.num} SPECIFICATION
-                  </span>
-                  <span className="text-[11px] text-[#777783]">•</span>
-                  <span className="text-[11px] text-emerald-600 font-bold">OPERATIONAL</span>
-                </div>
-
-                <h3 className="text-lg font-bold text-[#111111] uppercase tracking-tight">
-                  {current.title}
-                </h3>
-
-                <p className="text-xs text-[#555562] leading-relaxed font-sans">
-                  {current.details}
-                </p>
-
-                <div className="pt-4 border-t border-[#E2E2DA] grid grid-cols-3 gap-3 text-xs">
-                  {Object.entries(current.meta).map(([k, v]) => (
-                    <div key={k} className="p-2.5 bg-[#F7F7F4] border border-[#E2E2DA]">
-                      <span className="text-[9px] uppercase text-[#777783] block">{k}</span>
-                      <span className="font-bold text-[#111111] text-[11px] mt-0.5 block">{v}</span>
-                    </div>
-                  ))}
-                </div>
+        {/* Step Deep-Dive Card */}
+        <div
+          ref={panelRef}
+          className="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-[0_18px_55px_rgba(15,23,42,0.06)] relative overflow-hidden"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="flex items-center gap-2.5">
+                <span className="px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200">
+                  Phase {current.num} Specification
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  Operational
+                </span>
               </div>
 
-              <div className="lg:col-span-6 flex flex-col justify-between">
-                <div className="flex items-center justify-between pb-2 mb-2 border-b border-[#E2E2DA] text-[11px] font-mono text-[#777783]">
-                  <span>PAYLOAD PROTOCOL VERIFICATION</span>
-                  <span className="text-violet-primary font-bold">RFC-8259 JSON</span>
-                </div>
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                {current.title}
+              </h3>
 
-                <pre className="p-4 bg-[#111111] text-[#EAEAEA] font-mono text-xs overflow-x-auto leading-relaxed border border-[#333333] h-full flex items-center">
-                  <code>{current.code}</code>
-                </pre>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {current.details}
+              </p>
+
+              <div className="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {Object.entries(current.meta).map(([k, v]) => (
+                  <div
+                    key={k}
+                    className="p-3.5 rounded-2xl bg-[#FAFBFF] border border-slate-100"
+                  >
+                    <span className="text-[11px] uppercase tracking-wider text-slate-400 font-medium block">
+                      {k}
+                    </span>
+                    <span className="font-semibold text-slate-900 text-xs mt-1 block">
+                      {v}
+                    </span>
+                  </div>
+                ))}
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col">
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100 text-xs text-slate-500">
+                <span className="font-medium">Payload Protocol Verification</span>
+                <span className="text-sky-600 font-mono font-semibold">RFC-8259 JSON</span>
+              </div>
+
+              <pre className="p-5 rounded-2xl bg-[#0F172A] text-slate-100 font-mono text-xs overflow-x-auto leading-relaxed border border-slate-800 flex-1 flex items-center">
+                <code>{current.code}</code>
+              </pre>
+            </div>
+          </div>
         </div>
       </div>
     </section>

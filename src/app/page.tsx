@@ -1,130 +1,89 @@
 "use client";
 
 import React from "react";
-import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/landing/hero";
 import { MetricsSection } from "@/components/landing/metrics";
-import { ArchitectureFlowSection } from "@/components/landing/architecture-flow";
-import { ScrollProgressBar } from "@/components/animations/motion-wrapper";
-
-// Dynamic code-splitting for below-the-fold sections to optimize initial TTI & LCP
-const DesignerShowcase = dynamic(
-  () => import("@/components/landing/designer-showcase").then((mod) => mod.DesignerShowcase)
-);
-const InteractiveGatewaySimulator = dynamic(
-  () => import("@/components/landing/interactive-gateway-simulator").then((mod) => mod.InteractiveGatewaySimulator)
-);
-const ModelsMatrixSection = dynamic(
-  () => import("@/components/landing/models-matrix").then((mod) => mod.ModelsMatrixSection)
-);
-const Features = dynamic(
-  () => import("@/components/landing/features").then((mod) => mod.Features)
-);
-const EdgeTopologySection = dynamic(
-  () => import("@/components/landing/edge-topology").then((mod) => mod.EdgeTopologySection)
-);
-const SecurityComplianceSection = dynamic(
-  () => import("@/components/landing/security-compliance").then((mod) => mod.SecurityComplianceSection)
-);
-const DeveloperSection = dynamic(
-  () => import("@/components/landing/developer-section").then((mod) => mod.DeveloperSection)
-);
-const PricingPreview = dynamic(
-  () => import("@/components/landing/pricing-preview").then((mod) => mod.PricingPreview)
-);
-const FaqSection = dynamic(
-  () => import("@/components/landing/faq").then((mod) => mod.FaqSection)
-);
-const CtaBanner = dynamic(
-  () => import("@/components/landing/cta-banner").then((mod) => mod.CtaBanner)
-);
-
-// Section motion animation configuration
-const sectionMotion = {
-  initial: { opacity: 0, y: 28 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: "-70px" },
-  transition: { duration: 0.55, ease: "easeOut" as const },
-};
+import { ScrollStorySection } from "@/components/landing/scroll-story-section";
+import {
+  ConsoleShowcaseSection,
+  IntegrationsSplitSection,
+  TabbedWorkflowSection,
+  ThreeCardFeatureGrid,
+  WorkspaceSplitSection,
+} from "@/components/landing/modern-showcase-sections";
+import {
+  EdgeParallaxSection,
+  ModelVelocityRailSection,
+} from "@/components/landing/minimal-scroll-showcases";
+import { DeveloperSection } from "@/components/landing/developer-section";
+import { SecurityComplianceSection } from "@/components/landing/security-compliance";
+import { InteractiveGatewaySimulator } from "@/components/landing/interactive-gateway-simulator";
+import { PricingPreview } from "@/components/landing/pricing-preview";
+import { FaqSection } from "@/components/landing/faq";
+import { CtaBanner } from "@/components/landing/cta-banner";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F6F3]">
-      {/* Sleek Top Scroll Progress Indicator */}
-      <ScrollProgressBar />
+    <div className="min-h-screen flex flex-col bg-white">
 
-      {/* Architectural CAD Blueprint Navbar */}
       <Navbar />
 
       <main className="flex-1">
-        {/* 1. Architectural CAD Hero with Live Telemetry Inspector & Animated Sunset Mesh */}
+        {/* 1. Three.js Orbital Field + GSAP Typography + Anime.js Stacked Live Feed */}
         <Hero />
 
-        {/* 2. Platform Capability Statistics & Topology Callouts with GSAP Counters */}
-        <motion.div {...sectionMotion}>
-          <MetricsSection />
-        </motion.div>
+        {/* 2. 2x2 Metrics Grid with GSAP Counters */}
+        <MetricsSection />
 
-        {/* 3. Under the Hood: Request Lifecycle & Gateway Layers */}
-        <motion.div {...sectionMotion}>
-          <ArchitectureFlowSection />
-        </motion.div>
+        {/* 3. Scroll-Driven 4-Stage Gateway Request Lifecycle (Scrollytelling) */}
+        <ScrollStorySection />
 
-        {/* 4. High-End UI/UX Designer Showcase & 3D Spatial Canvas */}
-        <motion.div {...sectionMotion}>
-          <DesignerShowcase />
-        </motion.div>
+        {/* 4. Split All-in-One Gateway & Billing Workspace Cards */}
+        <WorkspaceSplitSection />
 
-        {/* 5. Interactive Live Gateway Simulator */}
-        <motion.div {...sectionMotion} id="sandbox">
+        {/* 5. Interactive Tabbed Workflow (Routing / Quotas / Security) with Anime.js */}
+        <TabbedWorkflowSection />
+
+        {/* 6. 32 Global PoPs + Dual-Layer Scroll Parallax Depth Stack */}
+        <EdgeParallaxSection />
+
+        {/* 7. Unified Model Catalog + Opposing Scroll-Scrubbed Capability Rails */}
+        <ModelVelocityRailSection />
+
+        {/* 8. 3-Column Feature Cards */}
+        <ThreeCardFeatureGrid />
+
+        {/* 9. Split Platform Integrations & Pakistani Payment Rails */}
+        <IntegrationsSplitSection />
+
+        {/* 10. Drop-In Two-Line OpenAI-Compatible SDK Terminal */}
+        <DeveloperSection />
+
+        {/* 11. Full Nexora Console Preview with Three.js Ambient Field */}
+        <ConsoleShowcaseSection />
+
+        {/* 12. Enterprise Zero-Data Retention & Governance Pillars */}
+        <SecurityComplianceSection />
+
+        {/* 13. Interactive Gateway Simulator */}
+        <div id="sandbox">
           <InteractiveGatewaySimulator />
-        </motion.div>
+        </div>
 
-        {/* 6. Multi-Provider Frontier Model Matrix & Benchmarks */}
-        <motion.div {...sectionMotion} id="models">
-          <ModelsMatrixSection />
-        </motion.div>
+        {/* 14. Commercial Pricing & Safepay / PayFast / SadaPay Checkout */}
+        <PricingPreview />
 
-        {/* 7. Core Subsystem Architecture */}
-        <motion.div {...sectionMotion} id="platform">
-          <Features />
-        </motion.div>
-
-        {/* 8. Global Anycast Edge Infrastructure Radar */}
-        <motion.div {...sectionMotion}>
-          <EdgeTopologySection />
-        </motion.div>
-
-        {/* 9. Enterprise Security, Zero-Data Retention & Compliance */}
-        <motion.div {...sectionMotion}>
-          <SecurityComplianceSection />
-        </motion.div>
-
-        {/* 10. Developer Code Quickstarts & Multi-Language Drop-in SDKs */}
-        <motion.div {...sectionMotion}>
-          <DeveloperSection />
-        </motion.div>
-
-        {/* 11. Transparent Pricing & Interactive Quota/Quote Calculator */}
-        <motion.div {...sectionMotion}>
-          <PricingPreview />
-        </motion.div>
-
-        {/* 12. Frequently Asked Questions Accordion */}
-        <motion.div {...sectionMotion} id="faq">
+        {/* 15. FAQ */}
+        <div id="faq">
           <FaqSection />
-        </motion.div>
+        </div>
 
-        {/* 13. Enterprise Ingress Call To Action with Multi-Layer Sunset Orbs */}
-        <motion.div {...sectionMotion}>
-          <CtaBanner />
-        </motion.div>
+        {/* 16. Minimal Closing Call to Action */}
+        <CtaBanner />
       </main>
 
-      {/* 14. Architectural CAD Blueprint Footer */}
       <Footer />
     </div>
   );

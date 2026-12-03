@@ -1,28 +1,44 @@
 "use client";
 
-import React, { useState } from "react";
-import {
-  Play,
-  Check,
-  Cpu,
-  Zap,
-  ShieldCheck,
-  RotateCw,
-  Database,
-  Terminal,
-  Copy,
-  Layers,
-  ArrowRight,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { GsapHeadline } from "@/components/animations/gsap-animator";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Play, Check, RotateCw, Copy, Sparkles } from "lucide-react";
+import { SITE_TEXT } from "@/content/site-text";
 
 export function InteractiveGatewaySimulator() {
-  const [selectedModel, setSelectedModel] = useState("google/gemini-2.5-flash");
+  const sectionRef = useRef<HTMLElement>(null);
+  const [selectedModel, setSelectedModel] = useState("google/gemini-3.8-flash");
   const [promptType, setPromptType] = useState<"analysis" | "video" | "code">("analysis");
   const [status, setStatus] = useState<"idle" | "loading" | "complete">("idle");
-  const [cacheHit, setCacheHit] = useState(false);
   const [copiedPayload, setCopiedPayload] = useState(false);
+
+  useEffect(() => {
+    if (!sectionRef.current || typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".sim-card-reveal",
+        { opacity: 0.92, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.65,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 92%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const prompts = {
     analysis: {
@@ -59,12 +75,11 @@ export function InteractiveGatewaySimulator() {
 
   const current = prompts[promptType];
 
-  const handleExecute = (forceCache = false) => {
+  const handleExecute = () => {
     setStatus("loading");
-    setCacheHit(forceCache);
     setTimeout(() => {
       setStatus("complete");
-    }, forceCache ? 250 : 850);
+    }, 700);
   };
 
   const handleCopy = () => {
@@ -74,90 +89,79 @@ export function InteractiveGatewaySimulator() {
   };
 
   return (
-    <section id="sandbox" className="py-20 bg-[#F6F6F3] border-b border-[#E2E2DA] select-none font-sans relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* CAD Blueprint Header */}
-        <div className="flex flex-wrap items-center justify-between text-[10px] font-mono tracking-widest text-[#777783] uppercase mb-8 pb-2 border-b border-[#E2E2DA]">
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            // RUNTIME BENCHMARK: INTERACTIVE GATEWAY SIMULATOR TERMINAL
-          </span>
-          <span>EMULATION: PROXY INTERCEPTOR</span>
-        </div>
-
-        <div className="max-w-3xl mb-12">
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-violet-primary bg-violet-50 px-2.5 py-1 border border-violet-200 inline-block mb-3">
-            INTERACTIVE RUNTIME
-          </span>
-          <GsapHeadline
-            text="TEST ROUTING, CACHING &amp; LATENCY IN"
-            highlight="REAL TIME"
-            className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#111111] font-mono leading-[1.12] mb-3"
-          />
-          <p className="text-xs sm:text-sm text-[#555562] font-mono leading-relaxed">
-            Execute simulated gateway requests to test how prompt evaluation, token accounting, and vector caching perform under production load.
+    <section
+      ref={sectionRef}
+      id="sandbox"
+      className="py-20 sm:py-24 bg-[#FAFBFF] border-b border-slate-200/80 font-sans relative overflow-hidden"
+    >
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3.5 py-1 text-xs font-medium text-slate-600 shadow-2xs mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-sky-600" />
+            <span>{SITE_TEXT.simulator.badge}</span>
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
+            {SITE_TEXT.simulator.heading}
+          </h2>
+          <p className="mt-3.5 text-base font-medium text-slate-600 leading-[1.65]">
+            {SITE_TEXT.simulator.subtitle}
           </p>
         </div>
 
-        {/* Hyper-Professional Terminal Simulator Box */}
-        <div className="rounded-none border border-[#22222E] bg-[#0E0E14] text-[#E0E0EA] shadow-xl relative font-mono overflow-hidden">
-          <span className="absolute top-2 left-2 text-xs text-[#555566] select-none z-20">+</span>
-          <span className="absolute top-2 right-2 text-xs text-[#555566] select-none z-20">+</span>
-          <span className="absolute bottom-2 left-2 text-xs text-[#555566] select-none z-20">+</span>
-          <span className="absolute bottom-2 right-2 text-xs text-[#555566] select-none z-20">+</span>
-
-          {/* Window Header Chrome */}
-          <div className="px-5 py-3 border-b border-[#252535] bg-[#15151F] flex flex-wrap items-center justify-between text-xs gap-3">
+        {/* Rounded Modern Terminal Card */}
+        <div className="sim-card-reveal rounded-3xl border border-slate-800 bg-[#0F172A] text-slate-100 shadow-[0_28px_65px_-20px_rgba(15,23,42,0.35)] overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-800 bg-slate-900/90 flex flex-wrap items-center justify-between text-xs gap-3">
             <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E] inline-block" />
-              <span className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123] inline-block" />
-              <span className="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29] inline-block" />
-              <span className="text-[11px] text-[#888899] font-mono ml-2 hidden sm:inline">
-                nx-proxy-gateway:~ // runtime-simulator
+              <span className="w-3 h-3 rounded-full bg-rose-400 inline-block" />
+              <span className="w-3 h-3 rounded-full bg-amber-400 inline-block" />
+              <span className="w-3 h-3 rounded-full bg-emerald-400 inline-block" />
+              <span className="text-xs text-slate-400 font-mono ml-2 hidden sm:inline">
+                nx-proxy-gateway // runtime-simulator
               </span>
             </div>
 
-            <div className="flex items-center gap-4 text-[10px] text-[#888899]">
-              <span>PROTOCOL: HTTP/3 (QUIC)</span>
+            <div className="flex items-center gap-3 text-[11px] text-slate-400">
+              <span>HTTP/3 (QUIC)</span>
               <span>•</span>
-              <span className="text-emerald-400 font-bold">ZERO-DATA RETENTION: ON</span>
+              <span className="text-emerald-400 font-semibold">Zero-Data Retention: ON</span>
             </div>
           </div>
 
-          {/* Controls Bar */}
-          <div className="p-5 border-b border-[#222232] bg-[#12121A] grid grid-cols-1 md:grid-cols-12 gap-4 text-xs">
+          {/* Controls */}
+          <div className="p-6 border-b border-slate-800 bg-slate-900/50 grid grid-cols-1 md:grid-cols-12 gap-4 text-xs">
             <div className="md:col-span-5 space-y-1.5">
-              <label className="text-[10px] uppercase font-bold text-[#888899]">
+              <label className="text-[11px] font-medium text-slate-400 block">
                 Target Model Route
               </label>
               <select
                 value={selectedModel}
                 onChange={(e) => setSelectedModel(e.target.value)}
-                className="w-full bg-[#181824] border border-[#2B2B3D] px-3 py-2 text-xs text-white font-bold focus:outline-none focus:border-[#111111]"
+                className="w-full rounded-xl bg-slate-800/90 border border-slate-700 px-3.5 py-2.5 text-xs text-white font-medium focus:outline-none focus:border-sky-400"
               >
-                <option value="google/gemini-2.5-flash">google/gemini-2.5-flash (Fastest LLM)</option>
+                <option value="google/gemini-3.8-flash">google/gemini-3.8-flash (Fastest LLM)</option>
                 <option value="google/veo-video-2">google/veo-video-2 (Generative Video)</option>
-                <option value="anthropic/claude-3-5-sonnet">anthropic/claude-3-5-sonnet (High Precision)</option>
+                <option value="anthropic/claude-3-5-sonnet">anthropic/claude-3-5-sonnet (Code &amp; Reasoning)</option>
                 <option value="openai/gpt-4o">openai/gpt-4o (Multimodal)</option>
               </select>
             </div>
 
             <div className="md:col-span-4 space-y-1.5">
-              <label className="text-[10px] uppercase font-bold text-[#888899]">
+              <label className="text-[11px] font-medium text-slate-400 block">
                 Payload Modality
               </label>
-              <div className="flex gap-2">
+              <div className="flex gap-1.5 rounded-xl bg-slate-800/80 p-1 border border-slate-700">
                 {(["analysis", "video", "code"] as const).map((t) => (
                   <button
                     key={t}
+                    type="button"
                     onClick={() => {
                       setPromptType(t);
                       setStatus("idle");
                     }}
-                    className={`flex-1 py-2 text-[11px] font-bold uppercase border transition-all ${
+                    className={`flex-1 py-1.5 rounded-lg text-[11px] font-semibold capitalize transition-all cursor-pointer ${
                       promptType === t
-                        ? "bg-[#252535] text-white border-[#3A3A4E]"
-                        : "bg-[#181824] text-[#888899] border-[#2B2B3D] hover:text-white"
+                        ? "bg-white text-slate-900 shadow-xs"
+                        : "text-slate-400 hover:text-white"
                     }`}
                   >
                     {t}
@@ -166,83 +170,96 @@ export function InteractiveGatewaySimulator() {
               </div>
             </div>
 
-            <div className="md:col-span-3 flex items-end gap-2">
-              <Button
-                onClick={() => handleExecute(false)}
+            <div className="md:col-span-3 flex items-end">
+              <button
+                type="button"
+                onClick={handleExecute}
                 disabled={status === "loading"}
-                className="w-full bg-[#111111] hover:bg-neutral-800 text-white font-bold uppercase text-xs h-9 px-4 border border-[#111111] shadow-sm transition-all"
+                className="w-full rounded-full bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs h-10 px-5 inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
               >
                 {status === "loading" ? (
-                  <RotateCw className="w-3.5 h-3.5 animate-spin mr-1.5" />
+                  <RotateCw className="w-3.5 h-3.5 animate-spin" />
                 ) : (
-                  <Play className="w-3.5 h-3.5 mr-1.5 fill-current text-white" />
+                  <Play className="w-3.5 h-3.5 fill-current" />
                 )}
                 <span>Run Payload</span>
-              </Button>
+              </button>
             </div>
           </div>
 
-          {/* Simulator Terminal Output */}
-          <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Output Panels */}
+          <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div className="lg:col-span-6 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase text-[#888899]">
-                  REQUEST PAYLOAD (CLIENT DISPATCH)
+                <span className="text-[11px] font-semibold text-slate-400">
+                  Request Payload
                 </span>
                 <button
+                  type="button"
                   onClick={handleCopy}
-                  className="text-[10px] text-[#888899] hover:text-white flex items-center gap-1 cursor-pointer"
+                  className="text-[11px] text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
                 >
-                  {copiedPayload ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  {copiedPayload ? (
+                    <Check className="w-3 h-3 text-emerald-400" />
+                  ) : (
+                    <Copy className="w-3 h-3" />
+                  )}
                   <span>{copiedPayload ? "Copied" : "Copy"}</span>
                 </button>
               </div>
-              <div className="p-4 bg-[#14141E] border border-[#222232] text-xs leading-relaxed text-[#D0D0E0] min-h-[110px]">
-                <p className="font-mono text-emerald-300">{current.prompt}</p>
+              <div className="rounded-2xl p-4 bg-slate-900/80 border border-slate-800 text-xs leading-relaxed text-sky-200 font-mono min-h-[115px]">
+                {current.prompt}
               </div>
             </div>
 
             <div className="lg:col-span-6 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase text-[#888899]">
-                  GATEWAY RESPONSE STREAM
+                <span className="text-[11px] font-semibold text-slate-400">
+                  Gateway Response Stream
                 </span>
                 {status === "complete" && (
-                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950/80 px-2 py-0.5 border border-emerald-800">
+                  <span className="text-[10px] font-bold text-emerald-300 bg-emerald-950/90 px-2.5 py-0.5 rounded-full border border-emerald-800">
                     200 OK • {current.latency}
                   </span>
                 )}
               </div>
 
-              <div className="p-4 bg-[#14141E] border border-[#222232] text-xs text-[#EAEAEA] min-h-[110px] flex items-center">
+              <div className="rounded-2xl p-4 bg-slate-900/80 border border-slate-800 text-xs text-slate-200 min-h-[115px] flex items-center">
                 {status === "idle" && (
-                  <span className="text-[#666677]">Standing by. Click &quot;Run Payload&quot; to test real-time proxying.</span>
+                  <span className="text-slate-500">
+                    Standing by. Click &quot;Run Payload&quot; to test real-time proxying.
+                  </span>
                 )}
                 {status === "loading" && (
-                  <span className="text-emerald-400 flex items-center gap-2">
+                  <span className="text-sky-300 flex items-center gap-2 font-mono">
                     <RotateCw className="w-3.5 h-3.5 animate-spin" />
                     Proxying request to {selectedModel}...
                   </span>
                 )}
                 {status === "complete" && (
-                  <p className="font-mono text-emerald-300 leading-relaxed">{current.response}</p>
+                  <pre className="font-mono text-emerald-300 leading-relaxed whitespace-pre-wrap">
+                    {current.response}
+                  </pre>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Terminal Telemetry Metric Strip */}
-          <div className="px-5 py-2.5 bg-[#12121A] border-t border-[#222230] flex flex-wrap items-center justify-between text-[10px] text-[#777788]">
-            <div className="flex items-center gap-3">
-              <span>ESTIMATED TOKENS: <strong className="text-white">{current.tokens.total}</strong></span>
-              <span>•</span>
-              <span>ESTIMATED COST: <strong className="text-white">{current.cost}</strong></span>
-              <span>•</span>
-              <span>CACHE HIT SAVINGS: <strong className="text-emerald-400">{current.savings}</strong></span>
+          <div className="px-6 py-3 bg-slate-950/70 border-t border-slate-800 flex flex-wrap items-center justify-between text-[11px] text-slate-400">
+            <div className="flex items-center gap-4">
+              <span>
+                Tokens: <strong className="text-white">{current.tokens.total}</strong>
+              </span>
+              <span>
+                Est. Cost: <strong className="text-white">{current.cost}</strong>
+              </span>
+              <span>
+                Cache Savings: <strong className="text-emerald-400">{current.savings}</strong>
+              </span>
             </div>
-            <div>
-              <span>ENCLAVE: <strong className="text-emerald-400">ISOLATED</strong></span>
-            </div>
+            <span>
+              Enclave: <strong className="text-emerald-400">Zero-Retention Isolated</strong>
+            </span>
           </div>
         </div>
       </div>

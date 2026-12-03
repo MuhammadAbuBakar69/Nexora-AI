@@ -95,10 +95,10 @@ export default function LoginPage() {
             className="h-10 w-auto object-contain"
           />
         </Link>
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-foreground">
           Sign in to your console
         </h2>
-        <p className="mt-2 text-xs sm:text-sm text-secondary">
+        <p className="mt-2.5 text-sm font-medium text-slate-600">
           Manage your API credentials, token limits, and cloud resources.
         </p>
       </div>

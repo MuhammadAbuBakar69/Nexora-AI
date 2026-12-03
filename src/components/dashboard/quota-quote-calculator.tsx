@@ -1,21 +1,15 @@
 "use client";
 
-import React, { useState, useId } from "react";
-import { 
-  Calculator, 
-  Sparkles, 
-  Video, 
-  Coins, 
-  Cpu, 
-  Check, 
-  ArrowRight, 
-  ShieldCheck, 
-  Info,
-  Layers,
-  FileText
+import React, { useState } from "react";
+import {
+  Calculator,
+  Sparkles,
+  Video,
+  Coins,
+  Check,
+  ArrowRight,
+  ShieldCheck,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { SadaPayCheckoutModal } from "@/components/dashboard/sadapay-checkout-modal";
 
 interface QuotaQuoteCalculatorProps {
@@ -33,24 +27,19 @@ export interface CustomerQuote {
   selectedModels: string[];
 }
 
-const USD_TO_PKR_RATE = 280; // Configurable commercial exchange rate
+const USD_TO_PKR_RATE = 280;
 
-export function QuotaQuoteCalculator({ onQuoteGenerated, onRequestQuota }: QuotaQuoteCalculatorProps) {
-  // Input dimensions
-  const [tokenMillions, setTokenMillions] = useState<number>(10); // 10M tokens
-  const [videoSeconds, setVideoSeconds] = useState<number>(60);   // 60 seconds Google Veo
-  const [imageUnits, setImageUnits] = useState<number>(250);      // 250 image generations
+export function QuotaQuoteCalculator({ onRequestQuota }: QuotaQuoteCalculatorProps) {
+  const [tokenMillions, setTokenMillions] = useState<number>(10);
+  const [videoSeconds, setVideoSeconds] = useState<number>(60);
+  const [imageUnits, setImageUnits] = useState<number>(250);
   const [currency, setCurrency] = useState<"PKR" | "USD">("PKR");
-  const [selectedTier, setSelectedTier] = useState<"standard" | "priority">("priority");
+  const [selectedTier] = useState<"standard" | "priority">("priority");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSadaPayOpen, setIsSadaPayOpen] = useState(false);
 
-  // Pricing formula
-  // Blended LLM average: $2.50 per 1M tokens (e.g. Gemini 2.5 Flash / Pro mix)
-  const tokenCostUsd = tokenMillions * 2.50;
-  // Google Veo: $0.15 per second of video generation
+  const tokenCostUsd = tokenMillions * 2.5;
   const videoCostUsd = videoSeconds * 0.15;
-  // Image Generation: $0.04 per image unit
   const imageCostUsd = imageUnits * 0.04;
 
   const subtotalUsd = tokenCostUsd + videoCostUsd + imageCostUsd;
@@ -58,13 +47,12 @@ export function QuotaQuoteCalculator({ onQuoteGenerated, onRequestQuota }: Quota
   const totalUsd = Math.round((subtotalUsd + platformFeeUsd) * 100) / 100;
   const totalPkr = Math.round(totalUsd * USD_TO_PKR_RATE);
 
-  // Recommended plan tier
-  const recommendedPlan: "starter" | "growth" | "enterprise" = 
-    tokenMillions >= 50 || videoSeconds >= 300 
-      ? "enterprise" 
-      : tokenMillions >= 10 || videoSeconds >= 60 
-        ? "growth" 
-        : "starter";
+  const recommendedPlan: "starter" | "growth" | "enterprise" =
+    tokenMillions >= 50 || videoSeconds >= 300
+      ? "enterprise"
+      : tokenMillions >= 10 || videoSeconds >= 60
+      ? "growth"
+      : "starter";
 
   const handleRequestAllocation = () => {
     const quote: CustomerQuote = {
@@ -74,7 +62,7 @@ export function QuotaQuoteCalculator({ onQuoteGenerated, onRequestQuota }: Quota
       estimatedCostUsd: totalUsd,
       estimatedCostPkr: totalPkr,
       recommendedPlan,
-      selectedModels: ["gemini-2.5-flash", "google-veo", "text-embedding-004"]
+      selectedModels: ["gemini-3.8-flash", "google-veo", "text-embedding-004"],
     };
 
     if (onRequestQuota) {
@@ -85,53 +73,49 @@ export function QuotaQuoteCalculator({ onQuoteGenerated, onRequestQuota }: Quota
   };
 
   return (
-    <div className="relative w-full bg-[#F7F7F4] border border-[#E2E2DA] rounded-none select-none font-sans overflow-hidden">
-      {/* 4 Corner CAD Crosshairs */}
-      <span className="absolute top-2 left-3 font-mono text-xs font-semibold text-[#888892] select-none">+</span>
-      <span className="absolute top-2 right-3 font-mono text-xs font-semibold text-[#888892] select-none">+</span>
-      <span className="absolute bottom-2 left-3 font-mono text-xs font-semibold text-[#888892] select-none">+</span>
-      <span className="absolute bottom-2 right-3 font-mono text-xs font-semibold text-[#888892] select-none">+</span>
-
-      {/* Technical Header Bar */}
-      <div className="flex flex-wrap items-center justify-between px-6 py-3.5 border-b border-[#E2E2DA] bg-[#F2F2EE] text-[10px] font-mono uppercase tracking-widest text-[#777783]">
-        <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          <span>SPEC: NX-CUSTOMER-QUOTA // REAL-TIME ESTIMATOR</span>
+    <div className="relative w-full rounded-3xl bg-white border border-slate-200/90 shadow-[0_20px_55px_-20px_rgba(15,23,42,0.12)] font-sans overflow-hidden">
+      {/* Top Status Bar */}
+      <div className="flex flex-wrap items-center justify-between px-6 py-3.5 border-b border-slate-100 bg-slate-50/70 text-xs text-slate-500">
+        <div className="flex items-center gap-2 font-medium text-slate-700">
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <span>Real-Time Quota &amp; Commercial Estimator</span>
         </div>
-        <div className="flex items-center gap-4">
-          <span className="hidden sm:inline">EXCHANGE RATE: $1.00 = ₨280.00 PKR</span>
-          <span className="text-foreground font-bold">STATUS: COMMERCIAL ACTIVE</span>
+        <div className="flex items-center gap-3 text-[11px]">
+          <span className="hidden sm:inline">$1.00 = ₨280.00 PKR</span>
+          <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
+            Safepay &amp; Raast Ready
+          </span>
         </div>
       </div>
 
       <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Left Column: Multi-Modality Controls (7 cols) */}
-        <div className="lg:col-span-7 space-y-6">
+        {/* Left Controls */}
+        <div className="lg:col-span-7 space-y-5">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Calculator className="w-4 h-4 text-violet-primary" />
-              <h3 className="text-base sm:text-lg font-bold text-[#111111] uppercase tracking-tight">
-                Enterprise Quota &amp; Pricing Calculator
+              <Calculator className="w-4 h-4 text-sky-600" />
+              <h3 className="text-lg font-bold text-slate-900 tracking-tight">
+                Configure Monthly Workload
               </h3>
             </div>
-            <p className="text-xs text-[#555562] leading-relaxed">
-              Configure your expected monthly workload across text LLMs, Google Veo video generation, and media generation.
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
+              Estimate monthly capacity across text LLMs, Google Veo video generation, and image models.
             </p>
           </div>
 
-          {/* Slider 1: LLM Text Inference Tokens */}
-          <div className="p-4 bg-white border border-[#E2E2DA]">
+          {/* Slider 1 */}
+          <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
-                <Coins className="w-4 h-4 text-violet-primary" />
-                <span className="text-xs font-bold text-[#111111] uppercase">LLM Text Tokens</span>
+                <Coins className="w-4 h-4 text-sky-600" />
+                <span className="text-xs font-bold text-slate-900">LLM Text Tokens</span>
               </div>
-              <span className="text-xs font-mono font-bold text-violet-primary bg-violet-50 px-2 py-0.5 border border-violet-200">
-                {tokenMillions}M Tokens / Mo
+              <span className="text-xs font-semibold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
+                {tokenMillions}M Tokens / mo
               </span>
             </div>
-            <p className="text-[11px] text-[#777783] mb-3">
-              Covers Gemini 2.5 Flash, Gemini 1.5 Pro, Claude 3.5, and GPT-4o input/output tokens.
+            <p className="text-[11px] text-slate-500 mb-3">
+              Covers Gemini 3.8 Flash, Claude 3.5 Sonnet, and GPT-4o input/output tokens.
             </p>
             <input
               type="range"
@@ -140,9 +124,9 @@ export function QuotaQuoteCalculator({ onQuoteGenerated, onRequestQuota }: Quota
               step="1"
               value={tokenMillions}
               onChange={(e) => setTokenMillions(parseInt(e.target.value, 10))}
-              className="w-full h-1.5 bg-[#EAEAE2] rounded-none appearance-none cursor-pointer accent-violet-600"
+              className="w-full h-1.5 bg-slate-200 rounded-full appearance-none cursor-pointer accent-slate-900"
             />
-            <div className="flex justify-between text-[10px] font-mono text-[#888892] mt-1.5">
+            <div className="flex justify-between text-[10px] text-slate-400 mt-1.5">
               <span>1M ($2.50)</span>
               <span>25M</span>
               <span>50M</span>
@@ -150,19 +134,19 @@ export function QuotaQuoteCalculator({ onQuoteGenerated, onRequestQuota }: Quota
             </div>
           </div>
 
-          {/* Slider 2: Google Veo Video Generation (Billed per second) */}
-          <div className="p-4 bg-white border border-[#E2E2DA]">
+          {/* Slider 2 */}
+          <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 <Video className="w-4 h-4 text-emerald-600" />
-                <span className="text-xs font-bold text-[#111111] uppercase">Google Veo Video Generation</span>
+                <span className="text-xs font-bold text-slate-900">Google Veo Video</span>
               </div>
-              <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 border border-emerald-200">
-                {videoSeconds} Seconds / Mo
+              <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                {videoSeconds} Seconds / mo
               </span>
             </div>
-            <p className="text-[11px] text-[#777783] mb-3">
-              Frontier high-definition text-to-video and image-to-video inference billed per active second.
+            <p className="text-[11px] text-slate-500 mb-3">
+              High-definition generative video inference billed per active second.
             </p>
             <input
               type="range"
@@ -171,9 +155,9 @@ export function QuotaQuoteCalculator({ onQuoteGenerated, onRequestQuota }: Quota
               step="10"
               value={videoSeconds}
               onChange={(e) => setVideoSeconds(parseInt(e.target.value, 10))}
-              className="w-full h-1.5 bg-[#EAEAE2] rounded-none appearance-none cursor-pointer accent-emerald-600"
+              className="w-full h-1.5 bg-slate-200 rounded-full appearance-none cursor-pointer accent-emerald-600"
             />
-            <div className="flex justify-between text-[10px] font-mono text-[#888892] mt-1.5">
+            <div className="flex justify-between text-[10px] text-slate-400 mt-1.5">
               <span>0s</span>
               <span>120s (~20 clips)</span>
               <span>300s (~50 clips)</span>
@@ -181,19 +165,19 @@ export function QuotaQuoteCalculator({ onQuoteGenerated, onRequestQuota }: Quota
             </div>
           </div>
 
-          {/* Slider 3: Image Units & Media */}
-          <div className="p-4 bg-white border border-[#E2E2DA]">
+          {/* Slider 3 */}
+          <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/70">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-amber-500" />
-                <span className="text-xs font-bold text-[#111111] uppercase">Image Generation Units</span>
+                <span className="text-xs font-bold text-slate-900">Image Generation Units</span>
               </div>
-              <span className="text-xs font-mono font-bold text-amber-700 bg-amber-50 px-2 py-0.5 border border-amber-200">
-                {imageUnits} Images / Mo
+              <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                {imageUnits} Images / mo
               </span>
             </div>
-            <p className="text-[11px] text-[#777783] mb-3">
-              High-resolution diffusion and photorealistic rendering (Imagen 3, DALL-E 3).
+            <p className="text-[11px] text-slate-500 mb-3">
+              Photorealistic rendering and image editing pipelines.
             </p>
             <input
               type="range"
@@ -202,9 +186,9 @@ export function QuotaQuoteCalculator({ onQuoteGenerated, onRequestQuota }: Quota
               step="50"
               value={imageUnits}
               onChange={(e) => setImageUnits(parseInt(e.target.value, 10))}
-              className="w-full h-1.5 bg-[#EAEAE2] rounded-none appearance-none cursor-pointer accent-amber-500"
+              className="w-full h-1.5 bg-slate-200 rounded-full appearance-none cursor-pointer accent-amber-500"
             />
-            <div className="flex justify-between text-[10px] font-mono text-[#888892] mt-1.5">
+            <div className="flex justify-between text-[10px] text-slate-400 mt-1.5">
               <span>0 units</span>
               <span>500 units</span>
               <span>1000 units</span>
@@ -213,134 +197,138 @@ export function QuotaQuoteCalculator({ onQuoteGenerated, onRequestQuota }: Quota
           </div>
         </div>
 
-        {/* Right Column: Commercial Quote Breakdown & Quota Action (5 cols) */}
-        <div className="lg:col-span-5 flex flex-col justify-between p-6 bg-white border border-[#E2E2DA] relative">
+        {/* Right Summary Card */}
+        <div className="lg:col-span-5 flex flex-col justify-between p-6 rounded-2xl bg-[radial-gradient(circle_at_50%_20%,rgba(219,234,254,0.55),rgba(248,250,252,0.95)_80%)] border border-slate-200/80">
           <div>
-            <div className="flex items-center justify-between pb-4 border-b border-[#E2E2DA]">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200/80">
               <div>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#777783] block">
-                  COMMERCIAL ESTIMATE
+                <span className="text-[11px] font-medium text-slate-500 block">
+                  Commercial Estimate
                 </span>
-                <span className="text-sm font-bold text-[#111111] uppercase">
+                <span className="text-sm font-bold text-slate-900">
                   Monthly Quota Summary
                 </span>
               </div>
-              {/* Currency toggle */}
-              <div className="flex border border-[#D5D5CD]">
+              <div className="flex rounded-full border border-slate-200 bg-white p-0.5">
                 <button
                   type="button"
                   onClick={() => setCurrency("PKR")}
-                  className={`px-2.5 py-1 text-[10px] font-mono font-bold transition-colors ${
-                    currency === "PKR" ? "bg-[#111111] text-white" : "bg-white text-[#777783] hover:text-[#111111]"
+                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                    currency === "PKR"
+                      ? "bg-[#111111] text-white"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  PKR (₨)
+                  PKR
                 </button>
                 <button
                   type="button"
                   onClick={() => setCurrency("USD")}
-                  className={`px-2.5 py-1 text-[10px] font-mono font-bold transition-colors ${
-                    currency === "USD" ? "bg-[#111111] text-white" : "bg-white text-[#777783] hover:text-[#111111]"
+                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+                    currency === "USD"
+                      ? "bg-[#111111] text-white"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  USD ($)
+                  USD
                 </button>
               </div>
             </div>
 
-            {/* Total Price Display */}
-            <div className="py-6 border-b border-[#E2E2DA]">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#777783] block mb-1">
-                Estimated Monthly Commitment
+            <div className="py-5 border-b border-slate-200/80">
+              <span className="text-xs text-slate-500 block mb-1">
+                Estimated Monthly Total
               </span>
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl sm:text-4xl font-extrabold font-mono text-[#111111] tracking-tight">
-                  {currency === "PKR" 
-                    ? `₨${totalPkr.toLocaleString()}` 
+                <span className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+                  {currency === "PKR"
+                    ? `₨${totalPkr.toLocaleString()}`
                     : `$${totalUsd.toFixed(2)}`}
                 </span>
-                <span className="text-xs font-mono text-[#777783]">/ month</span>
+                <span className="text-xs text-slate-500">/ month</span>
               </div>
-              <p className="text-[11px] text-[#777783] mt-2">
-                Includes {tokenMillions}M tokens, {videoSeconds}s Veo video generation, and {imageUnits} images with priority Anycast routing.
+              <p className="text-[11px] text-slate-500 mt-2">
+                Includes {tokenMillions}M tokens, {videoSeconds}s Veo video, and {imageUnits} images.
               </p>
             </div>
 
-            {/* Itemized Breakdown Table */}
             <div className="py-4 space-y-2 text-xs">
-              <div className="flex items-center justify-between text-[#555562]">
-                <span>LLM Text Tokens ({tokenMillions}M):</span>
-                <span className="font-mono font-semibold text-[#111111]">
-                  {currency === "PKR" ? `₨${Math.round(tokenCostUsd * USD_TO_PKR_RATE).toLocaleString()}` : `$${tokenCostUsd.toFixed(2)}`}
+              <div className="flex items-center justify-between text-slate-600">
+                <span>LLM Text Tokens ({tokenMillions}M)</span>
+                <span className="font-semibold text-slate-900">
+                  {currency === "PKR"
+                    ? `₨${Math.round(tokenCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                    : `$${tokenCostUsd.toFixed(2)}`}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[#555562]">
-                <span>Google Veo Video ({videoSeconds}s):</span>
-                <span className="font-mono font-semibold text-[#111111]">
-                  {currency === "PKR" ? `₨${Math.round(videoCostUsd * USD_TO_PKR_RATE).toLocaleString()}` : `$${videoCostUsd.toFixed(2)}`}
+              <div className="flex items-center justify-between text-slate-600">
+                <span>Google Veo Video ({videoSeconds}s)</span>
+                <span className="font-semibold text-slate-900">
+                  {currency === "PKR"
+                    ? `₨${Math.round(videoCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                    : `$${videoCostUsd.toFixed(2)}`}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[#555562]">
-                <span>Media Generation ({imageUnits} img):</span>
-                <span className="font-mono font-semibold text-[#111111]">
-                  {currency === "PKR" ? `₨${Math.round(imageCostUsd * USD_TO_PKR_RATE).toLocaleString()}` : `$${imageCostUsd.toFixed(2)}`}
+              <div className="flex items-center justify-between text-slate-600">
+                <span>Media Generation ({imageUnits} img)</span>
+                <span className="font-semibold text-slate-900">
+                  {currency === "PKR"
+                    ? `₨${Math.round(imageCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                    : `$${imageCostUsd.toFixed(2)}`}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-[#555562]">
-                <span>Gateway Infrastructure &amp; Caching:</span>
-                <span className="font-mono font-semibold text-[#111111]">
-                  {currency === "PKR" ? `₨${Math.round(platformFeeUsd * USD_TO_PKR_RATE).toLocaleString()}` : `$${platformFeeUsd.toFixed(2)}`}
+              <div className="flex items-center justify-between text-slate-600">
+                <span>Edge Routing &amp; Caching</span>
+                <span className="font-semibold text-slate-900">
+                  {currency === "PKR"
+                    ? `₨${Math.round(platformFeeUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                    : `$${platformFeeUsd.toFixed(2)}`}
                 </span>
               </div>
             </div>
 
-            {/* Recommended Tier Pill */}
-            <div className="p-3 bg-[#F7F7F4] border border-[#E2E2DA] flex items-center justify-between text-xs">
-              <span className="text-[11px] font-mono uppercase text-[#777783]">Recommended Tier:</span>
-              <span className="font-mono font-bold text-[#111111] uppercase bg-[#111111]/5 px-2 py-0.5 border border-[#111111]/20">
+            <div className="p-3 rounded-xl bg-white border border-slate-200/80 flex items-center justify-between text-xs">
+              <span className="text-slate-500 font-medium">Recommended Tier</span>
+              <span className="font-bold text-slate-900 capitalize bg-sky-50 text-sky-700 px-2.5 py-0.5 rounded-full border border-sky-200">
                 {recommendedPlan} Package
               </span>
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="mt-6 pt-4 border-t border-[#E2E2DA] space-y-2.5">
+          <div className="mt-6 pt-4 border-t border-slate-200/80 space-y-2.5">
             {isSubmitted ? (
-              <div className="flex items-center gap-2 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-                <Check className="w-4 h-4 text-emerald-600" />
-                <span>Access &amp; Quota Request submitted. Standing by for admin approval.</span>
+              <div className="flex items-center gap-2 p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+                <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>Quota request submitted for admin review.</span>
               </div>
             ) : (
               <div className="space-y-2">
-                <Button
+                <button
+                  type="button"
                   onClick={() => setIsSadaPayOpen(true)}
-                  className="w-full text-xs font-bold h-11 tracking-wide uppercase gap-2 shadow-sm bg-[#02AAB0] hover:bg-[#008f94] text-white border-transparent"
+                  className="w-full rounded-full bg-[#02AAB0] hover:bg-[#008f94] text-white text-xs font-semibold h-11 px-4 inline-flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
                 >
-                  <span className="w-5 h-5 rounded-none bg-white text-[#02AAB0] flex items-center justify-center font-bold text-[10px]">
-                    SP
-                  </span>
-                  <span>Instant Checkout with SadaPay (₨{totalPkr.toLocaleString()} PKR)</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
+                  <span>Checkout via Safepay / SadaPay (₨{totalPkr.toLocaleString()} PKR)</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
 
-                <Button
+                <button
+                  type="button"
                   onClick={handleRequestAllocation}
-                  variant="outline"
-                  className="w-full text-xs font-bold h-10 tracking-wide uppercase gap-2 border-[#E2E2DA] hover:bg-[#F2F2EE]"
+                  className="w-full rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-semibold h-10 px-4 transition-colors cursor-pointer"
                 >
-                  <span>Request Custom Enterprise Invoice</span>
-                </Button>
+                  Request Custom Enterprise Invoice
+                </button>
               </div>
             )}
-            <div className="flex items-center justify-center gap-1.5 text-[10px] font-mono text-[#777783]">
+            <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>SadaPay SBP Regulated • Zero Foreign Transaction Fees • Instant Activation</span>
+              <span>Safepay 3DS • PayFast • SadaPay / Raast PKR</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* SadaPay / Safepay / PayFast Interactive Checkout Modal */}
       <SadaPayCheckoutModal
         isOpen={isSadaPayOpen}
         onClose={() => setIsSadaPayOpen(false)}

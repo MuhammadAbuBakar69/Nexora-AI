@@ -1,141 +1,231 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Copy, Check, Package, Terminal, ArrowRight, Cpu } from "lucide-react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { PageHero } from "@/components/landing/page-hero";
 import { DeveloperSection } from "@/components/landing/developer-section";
-import { Code, Terminal, Key, Shield, ArrowRight, BookOpen, Layers } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { AnimatedSunsetMesh } from "@/components/ui/animated-sunset-mesh";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const SDKS = [
+  {
+    name: "TypeScript / Node.js",
+    pkg: "npm install openai",
+    summary:
+      "Use the official OpenAI TypeScript SDK with typed responses and Edge runtime streaming by swapping only baseURL.",
+    tag: "Recommended",
+  },
+  {
+    name: "Python SDK",
+    pkg: "pip install openai",
+    summary:
+      "Integrate seamlessly with FastAPI, Django, LangChain, and worker queues using standard OpenAI Python bindings.",
+    tag: "Async & Sync",
+  },
+  {
+    name: "Go / REST Client",
+    pkg: "go get github.com/openai/openai-go",
+    summary:
+      "Call /api/v1/chat/completions over HTTP/2 and HTTP/3 directly from microservices with sub-millisecond overhead.",
+    tag: "HTTP/3 Ready",
+  },
+];
+
+const ENDPOINTS = [
+  {
+    method: "POST",
+    path: "/api/v1/chat/completions",
+    description: "Unified OpenAI-compatible completions & SSE streaming proxy.",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/gateway/simulate",
+    description: "Live sandbox endpoint powering interactive prompt testing.",
+  },
+  {
+    method: "GET",
+    path: "/api/keys",
+    description: "List workspace API keys, masked prefixes, and status.",
+  },
+  {
+    method: "GET",
+    path: "/api/telemetry",
+    description: "Fetch workspace token utilization, latency, and quota ledger.",
+  },
+];
 
 export default function DevelopersPage() {
-  const sdks = [
-    {
-      lang: "TypeScript / Node.js",
-      tag: "@google/genai & openai SDK",
-      desc: "Full strict typing for requests, streaming events, usage headers, and structured schema outputs.",
-      install: "npm install openai",
-    },
-    {
-      lang: "Python SDK",
-      tag: "python >= 3.8",
-      desc: "Drop-in base_url configuration for OpenAI and LangChain clients with built-in retry backoff.",
-      install: "pip install openai",
-    },
-    {
-      lang: "Go Client",
-      tag: "go 1.20+",
-      desc: "High-performance goroutine connection pooling with native context cancellation and streaming support.",
-      install: "go get github.com/sashabaranov/go-openai",
-    },
-  ];
+  const [copiedPkg, setCopiedPkg] = useState<string | null>(null);
+  const gridRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !gridRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".sdk-card-item",
+        { opacity: 0.92, y: 18 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "all",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 92%",
+            once: true,
+          },
+        }
+      );
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  const copyCommand = (pkg: string) => {
+    navigator.clipboard.writeText(pkg);
+    setCopiedPkg(pkg);
+    setTimeout(() => setCopiedPkg(null), 1800);
+  };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F6F3] font-sans select-none">
+    <div className="min-h-screen flex flex-col bg-white font-sans text-slate-900">
       <Navbar />
 
-      <main className="flex-1 pt-24">
-        {/* CAD Blueprint Developer Hero */}
-        <section className="relative py-20 sm:py-28 overflow-hidden bg-[#F6F6F3] border-b border-[#E2E2DA]">
-          <div
-            className="absolute inset-0 pointer-events-none opacity-40 mix-blend-multiply z-[1]"
-            style={{
-              backgroundImage:
-                "radial-gradient(#111111 1px, transparent 1px), radial-gradient(#111111 1px, transparent 1px)",
-              backgroundSize: "24px 24px",
-              backgroundPosition: "0 0, 12px 12px",
-            }}
-          />
+      <main className="flex-1">
+        <PageHero
+          badge="Developer Documentation"
+          title="Drop-in OpenAI compatibility in two lines"
+          subtitle="Point your existing OpenAI, Anthropic, or Gemini client to Nexora's unified gateway for automatic failover, hard token caps, and multi-currency settlement."
+          primaryCta={{ label: "Get API key", href: "/dashboard" }}
+          secondaryCta={{ label: "Inspect gateway flow", href: "/platform" }}
+        />
 
-          <span className="absolute top-4 left-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
-          <span className="absolute top-4 right-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
-          <span className="absolute bottom-4 left-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
-          <span className="absolute bottom-4 right-4 font-mono text-sm font-semibold text-[#888892] select-none">+</span>
-
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center font-mono">
-            <div className="flex items-center justify-center gap-2 mb-6">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-violet-primary bg-violet-50 px-2.5 py-1 border border-violet-200">
-                DWG: SPEC-DEV-01 // DEVELOPER PROTOCOL
-              </span>
-            </div>
-
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold uppercase tracking-tight text-[#111111] mb-6 leading-[1.08]">
-              INTEGRATE NEXORA IN <span className="text-violet-primary">UNDER 5 MINUTES</span>
-            </h1>
-
-            <p className="text-xs sm:text-sm text-[#444452] max-w-2xl mx-auto mb-8 leading-relaxed font-sans">
-              Drop-in compatibility with OpenAI, Google GenAI, and LangChain client libraries. One API key unlocks every frontier model with zero refactoring.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Button
-                href="/dashboard/api-keys"
-                size="lg"
-                className="w-full sm:w-auto bg-[#111111] text-white hover:bg-black font-bold uppercase tracking-wider text-xs px-8 py-3.5 border border-[#111111]"
-              >
-                <span>Provision API Key</span>
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
-              <Button
-                href="/dashboard/docs"
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto bg-white text-[#111111] hover:bg-[#F2F2EE] font-bold uppercase tracking-wider text-xs px-7 py-3.5 border border-[#E2E2DA]"
-              >
-                <BookOpen className="w-4 h-4 mr-2 text-[#777783]" />
-                <span>API Reference</span>
-              </Button>
-            </div>
-          </div>
-        </section>
-
-        {/* Developer interactive snippet showcase */}
         <DeveloperSection />
 
-        {/* SDK & Endpoints Reference Cards */}
-        <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#E2E2DA]">
-          <div className="max-w-3xl mb-10 font-mono">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-violet-primary bg-violet-50 px-2.5 py-1 border border-violet-200">
-              CLIENT BINDINGS
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#111111] mt-4 mb-2">
-              OFFICIAL SDK LIBRARIES &amp; ADAPTERS
-            </h2>
-            <p className="text-xs sm:text-sm text-[#555562] font-sans">
-              Native bindings with built-in retry backoff, token telemetry tracking, and streaming support.
-            </p>
-          </div>
+        {/* SDK Quickstart Cards & API Reference */}
+        <section ref={gridRef} className="py-24 bg-[#FAFBFF] border-b border-slate-100">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            <div>
+              <div className="max-w-2xl mb-10">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 mb-4">
+                  <Package className="w-3.5 h-3.5 text-sky-600" />
+                  <span>Client Libraries</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3">
+                  Works cleanly with your existing SDK
+                </h2>
+                <p className="text-base text-slate-500">
+                  No proprietary wrapper lock-in. Standard libraries work out of the box.
+                </p>
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono">
-            {sdks.map((sdk, idx) => (
-              <div
-                key={idx}
-                className="bg-white border border-[#E2E2DA] p-6 flex flex-col justify-between relative hover:border-[#111111] transition-colors"
-              >
-                <span className="absolute top-2 left-2 text-xs text-[#888892] select-none">+</span>
-                <span className="absolute top-2 right-2 text-xs text-[#888892] select-none">+</span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {SDKS.map((sdk) => {
+                  const isCopied = copiedPkg === sdk.pkg;
+                  return (
+                    <div
+                      key={sdk.name}
+                      className="sdk-card-item bg-white rounded-3xl border border-slate-200/80 p-7 flex flex-col justify-between shadow-[0_10px_35px_rgba(15,23,42,0.03)]"
+                    >
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <div className="w-10 h-10 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600">
+                            <Terminal className="w-4 h-4" />
+                          </div>
+                          <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">
+                            {sdk.tag}
+                          </span>
+                        </div>
 
-                <div>
-                  <div className="flex items-center justify-between pb-3 border-b border-[#E2E2DA] mb-4">
-                    <span className="text-xs font-bold text-[#111111]">{sdk.lang}</span>
-                    <span className="text-[9px] uppercase px-1.5 py-0.2 bg-[#F7F7F4] border border-[#E2E2DA] text-[#555562]">
-                      {sdk.tag}
+                        <h3 className="text-lg font-bold text-slate-900">{sdk.name}</h3>
+                        <p className="text-sm text-slate-500 leading-relaxed">
+                          {sdk.summary}
+                        </p>
+                      </div>
+
+                      <div className="mt-6 pt-4 border-t border-slate-100">
+                        <button
+                          type="button"
+                          onClick={() => copyCommand(sdk.pkg)}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0F172A] text-slate-100 font-mono text-xs flex items-center justify-between hover:bg-slate-800 transition-colors cursor-pointer"
+                        >
+                          <span className="truncate">{sdk.pkg}</span>
+                          {isCopied ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 ml-2" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5 text-slate-400 shrink-0 ml-2" />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Endpoints Overview Table */}
+            <div className="sdk-card-item bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-[0_14px_45px_rgba(15,23,42,0.04)]">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
+                    <Cpu className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-slate-900">
+                      Core REST Endpoints
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      Authenticated using your workspace Bearer token (`nx_live_...`)
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-600 hover:text-sky-700"
+                >
+                  <span>Provision API key</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              <div className="divide-y divide-slate-100">
+                {ENDPOINTS.map((ep) => (
+                  <div
+                    key={ep.path}
+                    className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-semibold ${
+                          ep.method === "POST"
+                            ? "bg-sky-50 text-sky-700 border border-sky-200"
+                            : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        }`}
+                      >
+                        {ep.method}
+                      </span>
+                      <code className="text-xs sm:text-sm font-mono font-semibold text-slate-900">
+                        {ep.path}
+                      </code>
+                    </div>
+                    <span className="text-xs sm:text-sm text-slate-500">
+                      {ep.description}
                     </span>
                   </div>
-
-                  <p className="text-xs text-[#555562] leading-relaxed font-sans mb-4">
-                    {sdk.desc}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-[#E2E2DA]">
-                  <code className="text-[11px] bg-[#F7F7F4] border border-[#E2E2DA] p-2 block text-[#111111]">
-                    {sdk.install}
-                  </code>
-                </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </section>
       </main>
