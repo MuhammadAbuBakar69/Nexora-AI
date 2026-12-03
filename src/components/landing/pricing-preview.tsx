@@ -21,7 +21,7 @@ export function PricingPreview() {
   return (
     <section
       id="pricing"
-      className="py-20 sm:py-24 bg-white border-b border-slate-200/80 font-sans relative"
+      className="py-20 sm:py-24 bg-[linear-gradient(180deg,#F3F5FA_0%,#E9EEF7_100%)] border-b border-slate-200/90 font-sans relative overflow-hidden"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">

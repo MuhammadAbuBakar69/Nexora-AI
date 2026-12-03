@@ -92,8 +92,12 @@ export function InteractiveGatewaySimulator() {
     <section
       ref={sectionRef}
       id="sandbox"
-      className="py-20 sm:py-24 bg-[#FAFBFF] border-b border-slate-200/80 font-sans relative overflow-hidden"
+      className="py-20 sm:py-24 bg-white border-b border-slate-200/80 font-sans relative overflow-hidden"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_58%,rgba(186,230,253,0.55),transparent_68%)]"
+      />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3.5 py-1 text-xs font-medium text-slate-600 shadow-2xs mb-4">

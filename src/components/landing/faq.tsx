@@ -12,9 +12,13 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="py-20 sm:py-24 bg-[#FAFBFF] border-b border-slate-200/80 font-sans"
+      className="relative py-20 sm:py-24 bg-white border-b border-slate-200/80 font-sans overflow-hidden"
     >
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_100%,rgba(226,232,240,0.65),transparent_75%)]"
+      />
+      <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.faq.heading}

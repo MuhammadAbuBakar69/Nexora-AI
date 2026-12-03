@@ -95,7 +95,12 @@ export function ScrollStorySection() {
   return (
     <section
       ref={sectionRef}
-      className="py-20 sm:py-28 bg-[#FAFBFF] border-b border-slate-200/80 relative"
+      className="py-20 sm:py-28 bg-[#EEF3F9] border-b border-slate-200/90 relative overflow-x-clip"
+      style={{
+        backgroundImage:
+          "linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px)",
+        backgroundSize: "72px 100%",
+      }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-14">

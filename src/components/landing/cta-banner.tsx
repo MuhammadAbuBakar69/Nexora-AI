@@ -38,11 +38,11 @@ export function CtaBanner() {
   }, []);
 
   return (
-    <section className="py-20 sm:py-24 bg-white border-b border-slate-100 select-none font-sans">
+    <section className="relative py-20 sm:py-24 bg-[#EAF2FF] border-b border-blue-200/70 select-none font-sans overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
           ref={cardRef}
-          className="relative rounded-3xl border border-slate-200/80 bg-[#FAFBFF] p-8 sm:p-14 text-center overflow-hidden shadow-[0_18px_55px_rgba(15,23,42,0.05)]"
+          className="relative rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-14 text-center overflow-hidden shadow-[0_18px_55px_rgba(15,23,42,0.06)]"
         >
           <div
             aria-hidden="true"

@@ -67,8 +67,12 @@ export function EdgeParallaxSection() {
   }, []);
 
   return (
-    <section className="py-20 sm:py-28 bg-white border-b border-slate-200/80 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section className="relative py-20 sm:py-28 bg-[#FAF8F5] border-b border-stone-200/80 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_88%_20%,rgba(186,230,253,0.45),transparent_50%),radial-gradient(circle_at_10%_80%,rgba(253,230,138,0.18),transparent_45%)]"
+      />
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-6 space-y-6">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-sky-600">
             <Globe2 className="w-3.5 h-3.5" />
@@ -272,7 +276,11 @@ export function ModelVelocityRailSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-20 sm:py-24 bg-[#FAFBFF] border-b border-slate-200/80 overflow-hidden"
+      className="relative py-20 sm:py-24 bg-[#EBF3FD] border-b border-blue-200/60 overflow-hidden"
+      style={{
+        backgroundImage:
+          "repeating-linear-gradient(to bottom, transparent, transparent 35px, rgba(59, 130, 246, 0.08) 35px, rgba(59, 130, 246, 0.08) 36px)",
+      }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">

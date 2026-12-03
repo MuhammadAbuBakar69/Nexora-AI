@@ -147,49 +147,52 @@ export function ThreeOrbitalField({
     renderer.render(scene, camera);
 
     let rafId = 0;
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
+    timer.connect(document);
 
-    const tick = () => {
-      if (!renderer) return;
-      if (!pausedRef.current && !prefersReducedMotion) {
-        const t = clock.getElapsedTime();
-        particles.rotation.z = t * 0.035;
-        particles.rotation.y = t * 0.02;
-        ring1.rotation.z = t * 0.09;
-        ring2.rotation.z = -t * 0.065;
+      const tick = (timestamp: number) => {
+        if (!renderer) return;
+        timer.update(timestamp);
+        if (!pausedRef.current && !prefersReducedMotion) {
+          const t = timer.getElapsed();
+          particles.rotation.z = t * 0.035;
+          particles.rotation.y = t * 0.02;
+          ring1.rotation.z = t * 0.09;
+          ring2.rotation.z = -t * 0.065;
 
-        rootGroup.rotation.y += (pointerX * 0.35 - rootGroup.rotation.y) * 0.04;
-        rootGroup.rotation.x += (-pointerY * 0.25 - rootGroup.rotation.x) * 0.04;
+          rootGroup.rotation.y += (pointerX * 0.35 - rootGroup.rotation.y) * 0.04;
+          rootGroup.rotation.x += (-pointerY * 0.25 - rootGroup.rotation.x) * 0.04;
 
-        renderer.render(scene, camera);
-      }
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    if (!prefersReducedMotion) {
-      rafId = window.requestAnimationFrame(tick);
-    }
-
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("resize", handleResize);
-
-      particleGeo.dispose();
-      particleMat.dispose();
-      ringGeo1.dispose();
-      ringMat1.dispose();
-      ringGeo2.dispose();
-      ringMat2.dispose();
-
-      if (renderer) {
-        renderer.dispose();
-        if (renderer.domElement.parentNode === container) {
-          container.removeChild(renderer.domElement);
+          renderer.render(scene, camera);
         }
+        rafId = window.requestAnimationFrame(tick);
+      };
+
+      if (!prefersReducedMotion) {
+        rafId = window.requestAnimationFrame(tick);
       }
-    };
-  }, []);
+
+      return () => {
+        window.cancelAnimationFrame(rafId);
+        timer.dispose();
+        window.removeEventListener("pointermove", handlePointerMove);
+        window.removeEventListener("resize", handleResize);
+
+        particleGeo.dispose();
+        particleMat.dispose();
+        ringGeo1.dispose();
+        ringMat1.dispose();
+        ringGeo2.dispose();
+        ringMat2.dispose();
+
+        if (renderer) {
+          renderer.dispose();
+          if (renderer.domElement.parentNode === container) {
+            container.removeChild(renderer.domElement);
+          }
+        }
+      };
+    }, []);
 
   return (
     <div

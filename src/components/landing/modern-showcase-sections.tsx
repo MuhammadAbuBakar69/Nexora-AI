@@ -57,8 +57,15 @@ export function WorkspaceSplitSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-20 sm:py-24 bg-white border-b border-slate-200/80">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section
+      ref={sectionRef}
+      className="relative py-20 sm:py-24 bg-white border-b border-slate-200/80 overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_62%,rgba(224,242,254,0.65),rgba(255,255,255,0)_75%)]"
+      />
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.workspaceSplit.headingLine1}
@@ -247,7 +254,14 @@ export function TabbedWorkflowSection() {
   }, [activeTab]);
 
   return (
-    <section className="py-20 sm:py-24 bg-[#FAFBFF] border-b border-slate-200/80">
+    <section
+      className="relative py-20 sm:py-24 bg-[#F1F6FC] border-b border-slate-200/90 overflow-hidden"
+      style={{
+        backgroundImage:
+          "radial-gradient(rgba(2, 132, 199, 0.18) 1.25px, transparent 1.25px)",
+        backgroundSize: "24px 24px",
+      }}
+    >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
@@ -275,11 +289,10 @@ export function TabbedWorkflowSection() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                    active
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer ${active
                       ? "bg-[#111111] text-white shadow-xs"
                       : "text-slate-600 hover:text-slate-900"
-                  }`}
+                    }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{tab.label}</span>
@@ -379,8 +392,17 @@ export function ThreeCardFeatureGrid() {
   }, []);
 
   return (
-    <section className="py-20 sm:py-24 bg-white border-b border-slate-200/80">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-20 sm:py-24 bg-white border-b border-slate-200/80 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-75"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.threeCardGrid.headingLine1}
@@ -529,8 +551,12 @@ export function IntegrationsSplitSection() {
   }));
 
   return (
-    <section className="py-20 sm:py-24 bg-[#FAFBFF] border-b border-slate-200/80">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section className="relative py-20 sm:py-24 bg-[#ECF8F6] border-b border-teal-200/60 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_40%,rgba(2,170,176,0.10),transparent_55%),radial-gradient(circle_at_88%_20%,rgba(56,189,248,0.12),transparent_50%)]"
+      />
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5 space-y-5">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.integrationsSplit.heading}
@@ -616,30 +642,34 @@ export function ConsoleShowcaseSection() {
   }, []);
 
   return (
-    <section className="relative py-20 sm:py-24 bg-white border-b border-slate-200/80 overflow-hidden">
-      <ClientOrbitalField className="absolute inset-0 opacity-45" />
+    <section className="relative py-20 sm:py-24 bg-[#0B1120] border-b border-slate-800 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_15%,rgba(56,189,248,0.18),rgba(11,17,32,0)_72%)]"
+      />
+      <ClientOrbitalField className="absolute inset-0 opacity-65" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-white leading-tight">
             {SITE_TEXT.consoleShowcase.headingLine1}
             <br />
             {SITE_TEXT.consoleShowcase.headingLine2}
           </h2>
-          <p className="mt-3.5 text-base font-medium text-slate-600 leading-[1.65]">
+          <p className="mt-3.5 text-base font-medium text-slate-300 leading-[1.65]">
             {SITE_TEXT.consoleShowcase.subtitle}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/signup"
-              className="inline-flex items-center gap-2 rounded-full bg-[#111111] hover:bg-slate-800 text-white text-xs font-semibold px-6 py-2.5 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-slate-100 text-[#0F172A] text-xs font-bold px-6 py-2.5 transition-colors shadow-sm"
             >
               <span>{SITE_TEXT.consoleShowcase.primaryCta}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-semibold px-6 py-2.5 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/15 text-white border border-white/20 text-xs font-semibold px-6 py-2.5 transition-colors"
             >
               <span>{SITE_TEXT.consoleShowcase.secondaryCta}</span>
             </Link>
@@ -678,11 +708,10 @@ export function ConsoleShowcaseSection() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className={`px-3 py-2 rounded-xl font-medium ${
-                    item.active
+                  className={`px-3 py-2 rounded-xl font-medium ${item.active
                       ? "bg-white text-slate-900 border border-slate-200/80 shadow-2xs font-semibold"
                       : "text-slate-500"
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </div>
