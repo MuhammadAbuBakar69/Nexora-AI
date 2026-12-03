@@ -20,6 +20,11 @@
   opacity: calc(var(--drawer-backdrop) * 0.48);
   overflow: hidden;
   overscroll-behavior: contain;
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.NexoraDrawer.is-closing::backdrop {
+  opacity: 0;
 }
 
 .NexoraDrawer-scroller {
@@ -49,16 +54,29 @@
 }
 
 .NexoraDrawer-sheet {
+  position: relative;
   display: grid;
   grid-template-rows: auto 1fr auto;
   height: 100svh;
-  background: #ffffff;
+  background: transparent;
   color: #0f172a;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   scroll-snap-align: start;
   scrollbar-width: none;
   box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.25);
+}
+
+.NexoraDrawer.is-closing .NexoraDrawer-sheet {
+  box-shadow: none;
+  transition: box-shadow 0.22s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .NexoraDrawer-sheet {
+    background: #ffffff;
+  }
 }
 
 .NexoraDrawer-sheet::-webkit-scrollbar {
@@ -86,6 +104,7 @@
     0% {
       --drawer-backdrop: 1;
     }
+
     100% {
       --drawer-backdrop: 0;
     }

@@ -3,13 +3,17 @@
 import React, { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AnimatedHamburgerButton } from "@/components/layout/animated-hamburger";
+import {
+  DesktopAuthActions,
+  DesktopNavLinks,
+} from "@/components/layout/animated-nav-items";
 import { MobileNavDrawer, MobileNavLink } from "@/components/layout/mobile-nav-drawer";
 
-const V2_NAV_LINKS: MobileNavLink[] = [
+const V2_NAV_LINKS: (MobileNavLink & { hasChevron?: boolean })[] = [
   { label: "Platform", href: "/platform" },
-  { label: "Solutions", href: "/solutions" },
+  { label: "Solutions", href: "/solutions", hasChevron: true },
   { label: "Gateway", href: "/developers", badge: "NEW" },
   { label: "Pricing", href: "/pricing" },
   { label: "Insights", href: "/resources" },
@@ -50,62 +54,28 @@ export function V2Navbar() {
           </span>
         </Link>
 
-        {/* Centered Navigation Links matching classic bold minimal styling */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-semibold tracking-[-0.01em] text-slate-700">
-          <Link href="/platform" className="hover:text-[#111111] transition-colors">
-            Platform
-          </Link>
-          <Link
-            href="/solutions"
-            className="inline-flex items-center gap-1 hover:text-[#111111] transition-colors"
-          >
-            <span>Solutions</span>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-          </Link>
-          <Link
-            href="/developers"
-            className="inline-flex items-center gap-1.5 hover:text-[#111111] transition-colors"
-          >
-            <span>Gateway</span>
-            <span className="text-[0.625rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200">
-              NEW
-            </span>
-          </Link>
-          <Link href="/pricing" className="hover:text-[#111111] transition-colors">
-            Pricing
-          </Link>
-          <Link href="/resources" className="hover:text-[#111111] transition-colors">
-            Insights
-          </Link>
-        </nav>
+        {/* Centered Navigation Links with Animated Hover Pill */}
+        <DesktopNavLinks
+          items={V2_NAV_LINKS}
+          pathname={pathname}
+          layoutScope="v2-navbar"
+        />
 
         {/* Right Action Pills */}
-        <div className="hidden md:flex items-center gap-2.5">
-          <Link
-            href="/login"
-            className="px-4 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold tracking-[-0.01em] text-slate-800 transition-colors"
-          >
-            Sign in
-          </Link>
-          <Link
-            href="/signup"
-            className="px-4 py-2 rounded-lg bg-[#111111] hover:bg-slate-800 text-white text-sm font-bold tracking-[-0.01em] transition-colors"
-          >
-            Get started
-          </Link>
-        </div>
+        <DesktopAuthActions
+          signInLabel="Sign in"
+          getStartedLabel="Get started"
+          variant="rounded"
+        />
 
         {/* Mobile Hamburger Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen(true)}
-          aria-label="Open menu"
-          aria-expanded={mobileOpen}
-          aria-controls={drawerId}
-          className="md:hidden w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-900 flex items-center justify-center transition-colors cursor-pointer"
-        >
-          <Menu className="w-5 h-5" />
-        </button>
+        <AnimatedHamburgerButton
+          isOpen={mobileOpen}
+          onClick={() => setMobileOpen((open) => !open)}
+          controlsId={drawerId}
+          label={mobileOpen ? "Close menu" : "Open menu"}
+          className="md:hidden"
+        />
       </div>
 
       <MobileNavDrawer

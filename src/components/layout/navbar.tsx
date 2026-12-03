@@ -4,7 +4,11 @@ import React, { useId, useState, useEffect } from "react";
 import { asset } from "@/lib/asset";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { AnimatedHamburgerButton } from "@/components/layout/animated-hamburger";
+import {
+  DesktopAuthActions,
+  DesktopNavLinks,
+} from "@/components/layout/animated-nav-items";
 import { cn } from "@/lib/utils";
 import { MobileNavDrawer } from "@/components/layout/mobile-nav-drawer";
 import { SITE_TEXT } from "@/content/site-text";
@@ -44,60 +48,28 @@ export function Navbar() {
           />
         </Link>
 
-        {/* Center: Clean Classic Navigation Links */}
-        <nav className="hidden md:flex items-center gap-1.5 lg:gap-2">
-          {navLinks.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={cn(
-                  "px-3.5 py-1.5 rounded-full text-sm font-semibold tracking-[-0.01em] transition-colors inline-flex items-center gap-1.5",
-                  isActive
-                    ? "bg-slate-100 text-[#111111] font-bold"
-                    : "text-slate-700 hover:text-[#111111] hover:bg-slate-50"
-                )}
-              >
-                <span>{link.label}</span>
-                {link.badge && (
-                  <span className="text-[0.625rem] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-sky-50 text-sky-700 border border-sky-200">
-                    {link.badge}
-                  </span>
-                )}
-              </Link>
-            );
-          })}
-        </nav>
+        {/* Center: Clean Classic Navigation Links with Animated Hover Pill */}
+        <DesktopNavLinks
+          items={navLinks}
+          pathname={pathname}
+          layoutScope="primary-navbar"
+        />
 
         {/* Right: Actions */}
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
-          <Link
-            href="/login"
-            className="px-4 py-2 rounded-full text-sm font-semibold tracking-[-0.01em] text-slate-800 hover:text-[#111111] border border-slate-200 hover:border-slate-300 bg-white transition-colors"
-          >
-            {SITE_TEXT.navbar.signInLabel}
-          </Link>
-          <Link
-            href="/signup"
-            className="px-5 py-2 rounded-full text-sm font-bold tracking-[-0.01em] bg-[#111111] hover:bg-slate-800 text-white transition-colors shadow-xs"
-          >
-            {SITE_TEXT.navbar.getStartedLabel}
-          </Link>
-        </div>
+        <DesktopAuthActions
+          signInLabel={SITE_TEXT.navbar.signInLabel}
+          getStartedLabel={SITE_TEXT.navbar.getStartedLabel}
+          variant="pill"
+        />
 
         {/* Mobile Controls */}
         <div className="flex md:hidden items-center">
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Open menu"
-            aria-expanded={mobileMenuOpen}
-            aria-controls={drawerId}
-            className="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-900 flex items-center justify-center transition-colors cursor-pointer"
-          >
-            <Menu className="w-5 h-5" />
-          </button>
+          <AnimatedHamburgerButton
+            isOpen={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            controlsId={drawerId}
+            label={mobileMenuOpen ? "Close menu" : "Open menu"}
+          />
         </div>
       </div>
 
