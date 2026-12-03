@@ -94,12 +94,8 @@ export function SecurityComplianceSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-24 bg-[#F3F8F6] border-b border-emerald-200/60 select-none relative overflow-hidden"
+      className="py-24 bg-white border-b border-slate-200/80 select-none relative overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_0%,rgba(16,185,129,0.12),transparent_70%)]"
-      />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-2xl mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700 mb-4">

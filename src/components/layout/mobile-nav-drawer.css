@@ -15,6 +15,11 @@
   overflow: visible;
 }
 
+.NexoraDrawer:not([open]) {
+  display: none;
+  pointer-events: none;
+}
+
 .NexoraDrawer::backdrop {
   background-color: #0f172a;
   opacity: calc(var(--drawer-backdrop) * 0.48);

@@ -21,7 +21,7 @@ export function PricingPreview() {
   return (
     <section
       id="pricing"
-      className="py-20 sm:py-24 bg-[linear-gradient(180deg,#F3F5FA_0%,#E9EEF7_100%)] border-b border-slate-200/90 font-sans relative overflow-hidden"
+      className="py-20 sm:py-24 bg-white border-b border-slate-200/80 font-sans relative overflow-hidden"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
@@ -41,22 +41,20 @@ export function PricingPreview() {
             <button
               type="button"
               onClick={() => setActiveTab("calculator")}
-              className={`px-4 py-1.5 rounded-full font-semibold transition-all cursor-pointer ${
-                activeTab === "calculator"
+              className={`px-4 py-1.5 rounded-full font-semibold transition-all cursor-pointer ${activeTab === "calculator"
                   ? "bg-[#111111] text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
-              }`}
+                }`}
             >
               Interactive Quota Calculator
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("tiers")}
-              className={`px-4 py-1.5 rounded-full font-semibold transition-all cursor-pointer ${
-                activeTab === "tiers"
+              className={`px-4 py-1.5 rounded-full font-semibold transition-all cursor-pointer ${activeTab === "tiers"
                   ? "bg-[#111111] text-white shadow-xs"
                   : "text-slate-600 hover:text-slate-900"
-              }`}
+                }`}
             >
               Standard Tier Matrix
             </button>
@@ -70,21 +68,19 @@ export function PricingPreview() {
             {plans.map((plan, idx) => (
               <div
                 key={idx}
-                className={`rounded-3xl p-7 flex flex-col justify-between transition-shadow ${
-                  plan.isPopular
+                className={`rounded-3xl p-7 flex flex-col justify-between transition-shadow ${plan.isPopular
                     ? "bg-[radial-gradient(circle_at_50%_0%,rgba(219,234,254,0.65),#ffffff_55%)] border-2 border-slate-900 shadow-lg"
                     : "bg-white border border-slate-200/90 shadow-xs hover:shadow-md"
-                }`}
+                  }`}
               >
                 <div>
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
                     <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
                     <span
-                      className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full ${
-                        plan.isPopular
+                      className={`text-[10px] font-semibold px-2.5 py-0.5 rounded-full ${plan.isPopular
                           ? "bg-[#111111] text-white"
                           : "bg-slate-100 text-slate-600"
-                      }`}
+                        }`}
                     >
                       {plan.badge}
                     </span>

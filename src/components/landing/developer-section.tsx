@@ -125,11 +125,7 @@ export function DeveloperSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-24 bg-[#F1F3F6] border-b border-slate-200/90 select-none relative overflow-hidden"
-      style={{
-        backgroundImage:
-          "repeating-linear-gradient(-45deg, transparent, transparent 18px, rgba(15, 23, 42, 0.03) 18px, rgba(15, 23, 42, 0.03) 19px)",
-      }}
+      className="py-24 bg-white border-b border-slate-200/80 select-none relative overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-2xl mb-12">
@@ -161,11 +157,10 @@ export function DeveloperSection() {
                     key={lang}
                     type="button"
                     onClick={() => setActiveLang(lang)}
-                    className={`px-3.5 py-1 rounded-full text-xs font-medium capitalize transition-all cursor-pointer ${
-                      activeLang === lang
+                    className={`px-3.5 py-1 rounded-full text-xs font-medium capitalize transition-all cursor-pointer ${activeLang === lang
                         ? "bg-white text-slate-900 shadow-xs"
                         : "text-slate-400 hover:text-white"
-                    }`}
+                      }`}
                   >
                     {lang}
                   </button>
