@@ -16,6 +16,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { NexoraBrandLogo } from "@/components/layout/nexora-logo";
 import { SignOutButton } from "@/components/auth/sign-out-button";
 import { createClient } from "@/utils/supabase/client";
 
@@ -63,30 +64,14 @@ export function DashboardSidebar({ onCloseMobile }: DashboardSidebarProps) {
   return (
     <aside className="w-64 bg-white border-r border-slate-100 h-full flex flex-col justify-between px-4 py-6 select-none font-sans">
       <div className="space-y-6 overflow-y-auto">
-        {/* Clean Brand Header matching Headset reference */}
+        {/* Clean Unified Brand Header */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 px-2 group"
+          aria-label="Nexora AI Home"
+          className="flex items-center px-2 group"
           onClick={onCloseMobile}
         >
-          <svg viewBox="0 0 32 32" className="w-7 h-7 shrink-0" fill="none">
-            <path
-              d="M16 4A12 12 0 0 0 4 16h5.5A6.5 6.5 0 0 1 16 9.5V4Z"
-              fill="#32C46C"
-            />
-            <path
-              d="M4 16a12 12 0 0 0 12 12v-5.5A6.5 6.5 0 0 1 9.5 16H4Z"
-              fill="#E35D3E"
-            />
-            <path
-              d="M16 28a12 12 0 0 0 12-12h-5.5A6.5 6.5 0 0 1 16 22.5V28Z"
-              fill="#F59E0B"
-            />
-            <circle cx="16" cy="16" r="3" fill="#111111" />
-          </svg>
-          <span className="text-lg font-extrabold tracking-[-0.02em] text-[#111111]">
-            Nexora
-          </span>
+          <NexoraBrandLogo size="md" />
         </Link>
 
         {/* Main Navigation Group */}

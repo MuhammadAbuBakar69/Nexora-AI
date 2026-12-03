@@ -1,16 +1,16 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { asset } from "@/lib/asset";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Eye, EyeOff, Lock, Mail, ArrowRight, Sparkles, Shield, UserCheck } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Loader2, User } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
-import { Input } from "@/components/ui/input";
+import {
+  AUTH_INPUT_CLASS,
+  AuthPasswordInput,
+  AuthSplitShell,
+} from "@/components/auth/auth-split-shell";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -21,9 +21,7 @@ export default function LoginPage() {
 
   // Surface failures handed back by /auth/callback (expired or reused links).
   useEffect(() => {
-    const authError = new URLSearchParams(window.location.search).get(
-      "auth_error"
-    );
+    const authError = new URLSearchParams(window.location.search).get("auth_error");
     if (authError) setError(decodeURIComponent(authError));
   }, []);
 
@@ -59,8 +57,7 @@ export default function LoginPage() {
       return;
     }
 
-    // Authorization is read from user_roles in Postgres. The email address is
-    // never inspected to decide whether someone is an admin.
+    // Authorization is read from user_roles in Postgres.
     const { data: adminRole } = await supabase
       .from("user_roles")
       .select("role")
@@ -76,109 +73,83 @@ export default function LoginPage() {
           ? "/admin"
           : "/dashboard";
 
-    // Full navigation, not a client-side push: the freshly written auth
-    // cookies must reach the server so middleware and server components see
-    // the new session on the very next request.
+    // Full navigation ensures fresh auth cookies reach Server Components immediately.
     window.location.assign(destination);
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Background ambient glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-hero-glow blur-3xl pointer-events-none -z-10" />
-
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link href="/" className="inline-flex items-center justify-center mb-6 group">
-          <img
-            src={asset("/logo-full.png")}
-            alt="nexora AI"
-            className="h-10 w-auto object-contain"
-          />
-        </Link>
-        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.03em] text-foreground">
-          Sign in to your console
-        </h2>
-        <p className="mt-2.5 text-sm font-medium text-slate-600">
-          Manage your API credentials, token limits, and cloud resources.
-        </p>
-      </div>
-
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
-        <div className="bg-white py-8 px-6 sm:px-10 border border-border rounded-3xl shadow-float">
-          {error && (
-            <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
-              {error}
-            </div>
-          )}
-
-          <form onSubmit={handleLogin} className="space-y-4">
-            <Input
-              id="email"
-              type="email"
-              label="Work Email"
-              placeholder="name@company.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              leftIcon={<Mail className="w-4 h-4" />}
-              required
-            />
-
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <label className="block text-xs font-medium text-foreground tracking-wide">
-                  Password
-                </label>
-                <Link
-                  href="/forgot-password"
-                  className="text-xs text-violet-primary hover:text-violet-dark transition-colors font-medium"
-                >
-                  Forgot password?
-                </Link>
-              </div>
-              <div className="relative">
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  leftIcon={<Lock className="w-4 h-4" />}
-                  rightIcon={
-                    <button
-                      type="button"
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="p-1 hover:text-foreground transition-colors"
-                    >
-                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    </button>
-                  }
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-1 text-[11px] text-secondary">
-              <span>Sessions are protected by encrypted HTTP-only cookies.</span>
-            </div>
-
-            <Button
-              type="submit"
-              className="w-full text-xs font-semibold h-11 mt-2"
-              isLoading={isLoading}
-            >
-              Sign In to Console
-              <ArrowRight className="w-4 h-4 ml-1.5" />
-            </Button>
-          </form>
-
-          <div className="mt-6 text-center text-xs text-secondary">
-            Don&apos;t have an account yet?{" "}
-            <Link href="/signup" className="text-violet-primary font-semibold hover:underline">
-              Create an account
-            </Link>
-          </div>
+    <AuthSplitShell
+      switchPrompt="Don't have an account?"
+      switchLabel="Sign up"
+      switchHref="/signup"
+      headerIcon={<User className="w-5 h-5" />}
+      title="Welcome back"
+      subtitle="Sign in to your Nexora AI workspace."
+      showcaseHeadingLine1="Govern, Route & Scale"
+      showcaseHeadingLine2="Enterprise AI Infrastructure"
+      showcaseDescription="Manage every AI gateway route, token quota policy, and billing rail from one unified platform built for modern teams."
+      showcaseActiveTask="Verifying workspace keys and routing traffic across 32 Anycast edge PoPs"
+    >
+      {error && (
+        <div
+          role="alert"
+          className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700"
+        >
+          {error}
         </div>
-      </div>
-    </div>
+      )}
+
+      <form onSubmit={handleLogin} className="space-y-3">
+        <div>
+          <label htmlFor="email" className="sr-only">
+            Email address
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="Email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            className={AUTH_INPUT_CLASS}
+          />
+        </div>
+
+        <AuthPasswordInput
+          id="password"
+          label="Password"
+          placeholder="Password"
+          value={password}
+          onChange={setPassword}
+          autoComplete="current-password"
+          showPassword={showPassword}
+          onTogglePassword={() => setShowPassword((prev) => !prev)}
+        />
+
+        <div className="flex items-center justify-between pt-0.5 pb-1 text-xs">
+          <span className="text-[11px] font-medium text-slate-400">
+            Encrypted HTTP-only session
+          </span>
+          <Link
+            href="/forgot-password"
+            className="font-semibold text-slate-600 hover:text-[#0F172A] transition-colors"
+          >
+            Forgot password?
+          </Link>
+        </div>
+
+        <button
+          type="submit"
+          disabled={isLoading}
+          className="w-full h-11 rounded-xl bg-[#111111] hover:bg-black disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
+          <span>{isLoading ? "Signing in..." : "Sign in with Email"}</span>
+        </button>
+      </form>
+    </AuthSplitShell>
   );
 }

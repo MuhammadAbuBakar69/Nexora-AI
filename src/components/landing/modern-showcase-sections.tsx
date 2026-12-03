@@ -20,6 +20,7 @@ import {
   Zap,
 } from "lucide-react";
 import { SITE_TEXT } from "@/content/site-text";
+import { NexoraLogoMark } from "@/components/layout/nexora-logo";
 
 /* ============================================================================
    1. SPLIT WORKSPACE SHOWCASE ("Your all-in-one AI gateway workspace")
@@ -652,110 +653,110 @@ export function ConsoleShowcaseSection() {
         >
           {/* Window Chrome */}
           <div className="px-5 py-3.5 border-b border-slate-200/80 bg-slate-50/70 flex items-center justify-between text-xs text-slate-500">
-            <div className="flex items-center gap-2 font-semibold text-slate-900">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-              <span>Nexora AI Console</span>
-            </div>
-            <div className="hidden sm:flex items-center gap-3 text-[11px]">
-              <span className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">
-                Production Workspace
-              </span>
-              <span className="text-emerald-600 font-semibold">99.99% SLA</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12">
-            {/* Mock Sidebar */}
-            <div className="hidden md:block md:col-span-3 border-r border-slate-100 p-4 space-y-1.5 bg-slate-50/40 text-xs">
-              {[
-                { label: "Dashboard", active: true },
-                { label: "API Keys", active: false },
-                { label: "AI Models", active: false },
-                { label: "Token Usage", active: false },
-                { label: "Billing & Safepay", active: false },
-                { label: "Settings", active: false },
-              ].map((item) => (
-                <div
-                  key={item.label}
-                  className={`px-3 py-2 rounded-xl font-medium ${item.active
-                    ? "bg-white text-slate-900 border border-slate-200/80 shadow-2xs font-semibold"
-                    : "text-slate-500"
-                    }`}
-                >
-                  {item.label}
-                </div>
-              ))}
-            </div>
-
-            {/* Mock Kanban / Gateway Columns */}
-            <div className="md:col-span-9 p-5 sm:p-6">
-              <div className="flex items-center justify-between mb-5">
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900">Gateway Overview</h3>
-                  <p className="text-[11px] text-slate-500">
-                    Active endpoints, token pools, and settlement pipelines
-                  </p>
-                </div>
-                <Link
-                  href="/dashboard/api-keys"
-                  className="rounded-full bg-[#111111] text-white text-[11px] font-semibold px-3.5 py-1.5"
-                >
-                  + Create API Key
-                </Link>
+              <div className="flex items-center gap-2.5 font-semibold text-slate-900">
+                <NexoraLogoMark size="xs" />
+                <span>Nexora AI Console</span>
               </div>
+              <div className="hidden sm:flex items-center gap-3 text-[11px]">
+                <span className="px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700">
+                  Production Workspace
+                </span>
+                <span className="text-emerald-600 font-semibold">99.99% SLA</span>
+              </div>
+            </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-12">
+              {/* Mock Sidebar */}
+              <div className="hidden md:block md:col-span-3 border-r border-slate-100 p-4 space-y-1.5 bg-slate-50/40 text-xs">
                 {[
-                  {
-                    col: "Active Models",
-                    items: [
-                      { title: "Gemini 3.8 Flash", sub: "18ms P95 • Active", badge: "GOOGLE" },
-                      { title: "OpenAI GPT-4o", sub: "26ms P95 • Active", badge: "OPENAI" },
-                    ],
-                  },
-                  {
-                    col: "Token Governance",
-                    items: [
-                      { title: "Growth Tier Pool", sub: "75,000,000 tokens", badge: "QUOTA" },
-                      { title: "Zero-Overdraft", sub: "Hard cap enforced", badge: "GUARD" },
-                    ],
-                  },
-                  {
-                    col: "Payment Rails",
-                    items: [
-                      { title: "Safepay 3DS", sub: "Cards & Raast ready", badge: "LIVE" },
-                      { title: "SadaPay / PayFast", sub: "PKR commercial billing", badge: "PKR" },
-                    ],
-                  },
-                ].map((group) => (
+                  { label: "Dashboard", active: true },
+                  { label: "API Keys", active: false },
+                  { label: "AI Models", active: false },
+                  { label: "Token Usage", active: false },
+                  { label: "Billing & Safepay", active: false },
+                  { label: "Settings", active: false },
+                ].map((item) => (
                   <div
-                    key={group.col}
-                    className="rounded-2xl bg-slate-50/80 border border-slate-200/70 p-3 space-y-2.5"
+                    key={item.label}
+                    className={`px-3 py-2 rounded-xl font-medium ${item.active
+                      ? "bg-white text-slate-900 border border-slate-200/80 shadow-2xs font-semibold"
+                      : "text-slate-500"
+                      }`}
                   >
-                    <p className="text-[11px] font-bold text-slate-600 px-1">{group.col}</p>
-                    {group.items.map((card) => (
-                      <div
-                        key={card.title}
-                        className="rounded-xl bg-white border border-slate-200/80 p-3 shadow-2xs"
-                      >
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <span className="text-xs font-semibold text-slate-900 truncate">
-                            {card.title}
-                          </span>
-                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
-                            {card.badge}
-                          </span>
-                        </div>
-                        <p className="text-[11px] text-slate-500">{card.sub}</p>
-                      </div>
-                    ))}
+                    {item.label}
                   </div>
                 ))}
+              </div>
+
+              {/* Mock Kanban / Gateway Columns */}
+              <div className="md:col-span-9 p-5 sm:p-6">
+                <div className="flex items-center justify-between mb-5">
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900">Gateway Overview</h3>
+                    <p className="text-[11px] text-slate-500">
+                      Active endpoints, token pools, and settlement pipelines
+                    </p>
+                  </div>
+                  <Link
+                    href="/dashboard/api-keys"
+                    className="rounded-full bg-[#111111] text-white text-[11px] font-semibold px-3.5 py-1.5"
+                  >
+                    + Create API Key
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {[
+                    {
+                      col: "Active Models",
+                      items: [
+                        { title: "Gemini 3.8 Flash", sub: "18ms P95 • Active", badge: "GOOGLE" },
+                        { title: "OpenAI GPT-4o", sub: "26ms P95 • Active", badge: "OPENAI" },
+                      ],
+                    },
+                    {
+                      col: "Token Governance",
+                      items: [
+                        { title: "Growth Tier Pool", sub: "75,000,000 tokens", badge: "QUOTA" },
+                        { title: "Zero-Overdraft", sub: "Hard cap enforced", badge: "GUARD" },
+                      ],
+                    },
+                    {
+                      col: "Payment Rails",
+                      items: [
+                        { title: "Safepay 3DS", sub: "Cards & Raast ready", badge: "LIVE" },
+                        { title: "SadaPay / PayFast", sub: "PKR commercial billing", badge: "PKR" },
+                      ],
+                    },
+                  ].map((group) => (
+                    <div
+                      key={group.col}
+                      className="rounded-2xl bg-slate-50/80 border border-slate-200/70 p-3 space-y-2.5"
+                    >
+                      <p className="text-[11px] font-bold text-slate-600 px-1">{group.col}</p>
+                      {group.items.map((card) => (
+                        <div
+                          key={card.title}
+                          className="rounded-xl bg-white border border-slate-200/80 p-3 shadow-2xs"
+                        >
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <span className="text-xs font-semibold text-slate-900 truncate">
+                              {card.title}
+                            </span>
+                            <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">
+                              {card.badge}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-slate-500">{card.sub}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
     </section>
   );
 }

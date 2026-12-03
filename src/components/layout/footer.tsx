@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { asset } from "@/lib/asset";
 import { ArrowRight, Check } from "lucide-react";
+import { NexoraBrandLogo } from "@/components/layout/nexora-logo";
 import { SITE_TEXT } from "@/content/site-text";
 
 export function Footer() {
@@ -65,42 +65,38 @@ export function Footer() {
         {/* Top Row: Columns + Compact Dispatch Form */}
         <div className="grid grid-cols-2 md:grid-cols-12 gap-8 pb-12 border-b border-slate-200/80">
           <div className="col-span-2 md:col-span-4 space-y-4">
-            <Link href="/" className="inline-flex items-center">
-              <img
-                src={asset("/logo-full.png")}
-                alt="Nexora AI"
-                className="h-8 w-auto object-contain"
-              />
-            </Link>
-            <p className="text-sm font-medium text-slate-600 max-w-xs leading-relaxed">
-              {SITE_TEXT.footer.tagline}
-            </p>
-            <form onSubmit={handleSubscribe} className="max-w-xs">
-              {isSubscribed ? (
-                <div className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium">
-                  <Check className="w-3.5 h-3.5" />
-                  <span>{SITE_TEXT.footer.subscribedMessage}</span>
-                </div>
-              ) : (
-                <div className="flex items-center rounded-full border border-slate-200 bg-slate-50/70 p-1 focus-within:border-slate-400 transition-colors">
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder={SITE_TEXT.footer.emailPlaceholder}
-                    required
-                    className="w-full px-3 py-1 text-xs text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    aria-label="Subscribe"
-                    className="w-7 h-7 rounded-full bg-[#111111] hover:bg-slate-800 text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
-                  >
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              )}
-            </form>
+              <Link href="/" aria-label="Nexora AI Home" className="group inline-flex items-center">
+                <NexoraBrandLogo size="md" />
+              </Link>
+              <p className="text-sm font-medium text-slate-600 max-w-xs leading-relaxed">
+                {SITE_TEXT.footer.tagline}
+              </p>
+              <form onSubmit={handleSubscribe} className="max-w-xs">
+                {isSubscribed ? (
+                  <div className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium">
+                    <Check className="w-3.5 h-3.5" />
+                    <span>{SITE_TEXT.footer.subscribedMessage}</span>
+                  </div>
+                ) : (
+                  <div className="flex items-center rounded-full border border-slate-200 bg-slate-50/70 p-1 focus-within:border-slate-400 transition-colors">
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={SITE_TEXT.footer.emailPlaceholder}
+                      required
+                      className="w-full px-3 py-1 text-xs text-slate-900 placeholder:text-slate-400 bg-transparent focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      aria-label="Subscribe"
+                      className="w-7 h-7 rounded-full bg-[#111111] hover:bg-slate-800 text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+                    >
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+              </form>
           </div>
 
           {columns.map((col) => (

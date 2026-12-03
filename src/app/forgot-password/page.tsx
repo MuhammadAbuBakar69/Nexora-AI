@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { asset } from "@/lib/asset";
 import Link from "next/link";
+import { NexoraBrandLogo } from "@/components/layout/nexora-logo";
 import { Mail, ArrowLeft, CheckCircle2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/utils/supabase/client";
@@ -49,19 +49,15 @@ export default function ForgotPasswordPage() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-hero-glow blur-3xl pointer-events-none -z-10" />
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link href="/" className="inline-flex items-center justify-center mb-6 group">
-          <img
-            src={asset("/logo-full.png")}
-            alt="nexora AI"
-            className="h-10 w-auto object-contain"
-          />
-        </Link>
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-          Reset password
-        </h2>
-        <p className="mt-2 text-xs sm:text-sm text-secondary">
-          Enter your registered work email to receive password reset instructions.
-        </p>
+          <Link href="/" aria-label="Nexora AI Home" className="inline-flex items-center justify-center mb-6 group">
+            <NexoraBrandLogo size="lg" />
+          </Link>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+            Reset password
+          </h2>
+          <p className="mt-2 text-xs sm:text-sm text-secondary">
+            Enter your registered work email to receive password reset instructions.
+          </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
@@ -84,43 +80,43 @@ export default function ForgotPasswordPage() {
             </div>
           ) : (
             <>
-            {error && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
-                {error}
-              </div>
-            )}
+              {error && (
+                <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
+                  {error}
+                </div>
+              )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <Input
-                id="resetEmail"
-                type="email"
-                label="Account Email"
-                placeholder="name@company.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                leftIcon={<Mail className="w-4 h-4" />}
-                required
-              />
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <Input
+                  id="resetEmail"
+                  type="email"
+                  label="Account Email"
+                  placeholder="name@company.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  leftIcon={<Mail className="w-4 h-4" />}
+                  required
+                />
 
-              <Button
-                type="submit"
-                className="w-full text-xs font-semibold h-11 mt-2"
-                isLoading={isLoading}
-              >
-                Send Reset Instructions
-                <ArrowRight className="w-4 h-4 ml-1.5" />
-              </Button>
-
-              <div className="text-center pt-3">
-                <Link
-                  href="/login"
-                  className="text-xs text-secondary hover:text-foreground inline-flex items-center gap-1 font-medium"
+                <Button
+                  type="submit"
+                  className="w-full text-xs font-semibold h-11 mt-2"
+                  isLoading={isLoading}
                 >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  Return to sign in
-                </Link>
-              </div>
-            </form>
+                  Send Reset Instructions
+                  <ArrowRight className="w-4 h-4 ml-1.5" />
+                </Button>
+
+                <div className="text-center pt-3">
+                  <Link
+                    href="/login"
+                    className="text-xs text-secondary hover:text-foreground inline-flex items-center gap-1 font-medium"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Return to sign in
+                  </Link>
+                </div>
+              </form>
             </>
           )}
         </div>

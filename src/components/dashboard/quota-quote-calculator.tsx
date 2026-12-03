@@ -238,12 +238,12 @@ export function QuotaQuoteCalculator({ onRequestQuota }: QuotaQuoteCalculatorPro
                 Estimated Monthly Total
               </span>
               <div className="flex items-baseline gap-2">
-                <span className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
-                  {currency === "PKR"
-                    ? `PKR ${totalPkr.toLocaleString()}`
-                    : `$${totalUsd.toFixed(2)}`}
-                </span>
-                <span className="text-xs text-slate-500">/ month</span>
+                  <span className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight tabular-nums">
+                    {currency === "PKR"
+                        ? `PKR ${totalPkr.toLocaleString()}`
+                        : `$${totalUsd.toFixed(2)}`}
+                  </span>
+                  <span className="text-xs text-slate-500">/ month</span>
               </div>
               <p className="text-[11px] text-slate-500 mt-2">
                 Includes {tokenMillions}M tokens, {videoSeconds}s Veo video, and {imageUnits} images.
@@ -253,35 +253,35 @@ export function QuotaQuoteCalculator({ onRequestQuota }: QuotaQuoteCalculatorPro
             <div className="py-4 space-y-2 text-xs">
               <div className="flex items-center justify-between text-slate-600">
                 <span>LLM Text Tokens ({tokenMillions}M)</span>
-                <span className="font-semibold text-slate-900 tabular-nums">
-                  {currency === "PKR"
-                    ? `PKR ${Math.round(tokenCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
-                    : `$${tokenCostUsd.toFixed(2)}`}
-                </span>
+                  <span className="font-semibold text-slate-900 tabular-nums">
+                    {currency === "PKR"
+                        ? `PKR ${Math.round(tokenCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                        : `$${tokenCostUsd.toFixed(2)}`}
+                  </span>
               </div>
               <div className="flex items-center justify-between text-slate-600">
                 <span>Google Veo Video ({videoSeconds}s)</span>
-                <span className="font-semibold text-slate-900 tabular-nums">
-                  {currency === "PKR"
-                    ? `PKR ${Math.round(videoCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
-                    : `$${videoCostUsd.toFixed(2)}`}
-                </span>
+                  <span className="font-semibold text-slate-900 tabular-nums">
+                    {currency === "PKR"
+                        ? `PKR ${Math.round(videoCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                        : `$${videoCostUsd.toFixed(2)}`}
+                  </span>
               </div>
               <div className="flex items-center justify-between text-slate-600">
                 <span>Media Generation ({imageUnits} img)</span>
-                <span className="font-semibold text-slate-900 tabular-nums">
-                  {currency === "PKR"
-                    ? `PKR ${Math.round(imageCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
-                    : `$${imageCostUsd.toFixed(2)}`}
-                </span>
+                  <span className="font-semibold text-slate-900 tabular-nums">
+                    {currency === "PKR"
+                        ? `PKR ${Math.round(imageCostUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                        : `$${imageCostUsd.toFixed(2)}`}
+                  </span>
               </div>
               <div className="flex items-center justify-between text-slate-600">
                 <span>Edge Routing &amp; Caching</span>
-                <span className="font-semibold text-slate-900 tabular-nums">
-                  {currency === "PKR"
-                    ? `PKR ${Math.round(platformFeeUsd * USD_TO_PKR_RATE).toLocaleString()}`
-                    : `$${platformFeeUsd.toFixed(2)}`}
-                </span>
+                  <span className="font-semibold text-slate-900 tabular-nums">
+                    {currency === "PKR"
+                        ? `PKR ${Math.round(platformFeeUsd * USD_TO_PKR_RATE).toLocaleString()}`
+                        : `$${platformFeeUsd.toFixed(2)}`}
+                  </span>
               </div>
             </div>
 

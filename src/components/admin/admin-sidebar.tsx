@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { asset } from "@/lib/asset";
 import Link from "next/link";
+import { NexoraBrandLogo } from "@/components/layout/nexora-logo";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
@@ -63,16 +63,12 @@ export function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
       <div>
         {/* Brand Logo & Admin Badge in CAD Drafting Style */}
         <div className="h-16 flex items-center justify-between px-5 border-b border-[#22222E] bg-[#14141C]">
-          <Link href="/admin" className="flex items-center">
-            <img
-              src={asset("/logo-full.png")}
-              alt="nexora AI"
-              className="h-7 w-auto object-contain brightness-125"
-            />
-          </Link>
-          <span className="px-1.5 py-0.5 text-[8px] font-bold uppercase bg-rose-950 text-rose-300 border border-rose-800">
-            ROOT
-          </span>
+            <Link href="/admin" aria-label="Nexora AI Admin" className="group flex items-center">
+              <NexoraBrandLogo variant="dark" size="sm" />
+            </Link>
+            <span className="px-1.5 py-0.5 text-[8px] font-bold uppercase bg-rose-950 text-rose-300 border border-rose-800">
+              ROOT
+            </span>
         </div>
 
         {/* Status Pill */}

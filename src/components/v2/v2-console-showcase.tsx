@@ -5,6 +5,7 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Bell, Search } from "lucide-react";
+import { NexoraBrandLogo } from "@/components/layout/nexora-logo";
 
 const COLUMNS = [
   {
@@ -110,12 +111,7 @@ export function V2ConsoleShowcase() {
             {/* Dashboard Top Chrome */}
             <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
               <div className="flex items-center gap-6">
-                <div className="flex items-center gap-2">
-                  <span className="w-5 h-5 rounded bg-[#111111] inline-flex items-center justify-center text-white text-[9px] font-bold">
-                    N
-                  </span>
-                  <span className="text-xs font-bold text-[#111111]">Nexora AI</span>
-                </div>
+                <NexoraBrandLogo size="sm" />
                 <span className="text-xs font-semibold text-slate-900 hidden sm:inline">
                   Dashboard
                 </span>
@@ -137,11 +133,10 @@ export function V2ConsoleShowcase() {
                   (label, i) => (
                     <div
                       key={label}
-                      className={`px-2.5 py-1.5 rounded-lg ${
-                        i === 0
+                      className={`px-2.5 py-1.5 rounded-lg ${i === 0
                           ? "bg-white border border-slate-200/70 font-semibold text-slate-900 shadow-2xs"
                           : "text-slate-500"
-                      }`}
+                        }`}
                     >
                       {label}
                     </div>
