@@ -204,11 +204,10 @@ export default function ApiKeysPage() {
                       </td>
                       <td className="py-3.5 px-6">
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${
-                            key.status === "active"
-                              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                              : "bg-rose-50 text-rose-700 border-rose-200"
-                          }`}
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${key.status === "active"
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                            : "bg-rose-50 text-rose-700 border-rose-200"
+                            }`}
                         >
                           {key.status}
                         </span>

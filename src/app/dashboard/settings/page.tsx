@@ -256,8 +256,8 @@ export default function SettingsPage() {
                 {isSavingProfile
                   ? "Saving..."
                   : saved
-                  ? "Saved Changes ✓"
-                  : "Update Profile"}
+                    ? "Saved Changes ✓"
+                    : "Update Profile"}
               </button>
             </div>
           </form>

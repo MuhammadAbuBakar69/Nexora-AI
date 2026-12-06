@@ -125,11 +125,10 @@ export default function ModelsCatalogPage() {
                 key={p}
                 type="button"
                 onClick={() => setSelectedProvider(p)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  selectedProvider === p
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${selectedProvider === p
                     ? "bg-[#E35D3E] text-white shadow-xs"
                     : "bg-[#F7F7FA] text-slate-600 hover:text-slate-900"
-                }`}
+                  }`}
               >
                 {p}
               </button>

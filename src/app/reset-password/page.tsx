@@ -70,15 +70,15 @@ export default function ResetPasswordPage() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-hero-glow blur-3xl pointer-events-none -z-10" />
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-          <Link href="/" aria-label="Nexora AI Home" className="inline-flex items-center justify-center mb-6 group">
-            <NexoraBrandLogo size="lg" />
-          </Link>
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-            Set a new password
-          </h2>
-          <p className="mt-2 text-xs sm:text-sm text-secondary">
-            Choose a new password for your Nexora console account.
-          </p>
+        <Link href="/" aria-label="Nexora AI Home" className="inline-flex items-center justify-center mb-6 group">
+          <NexoraBrandLogo size="lg" />
+        </Link>
+        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+          Set a new password
+        </h2>
+        <p className="mt-2 text-xs sm:text-sm text-secondary">
+          Choose a new password for your Nexora console account.
+        </p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">

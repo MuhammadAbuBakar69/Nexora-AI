@@ -92,11 +92,10 @@ export default function AdminAuditLogsPage() {
               <button
                 key={t}
                 onClick={() => setTypeFilter(t)}
-                className={`px-3 py-1.5 text-xs font-mono uppercase transition-all border ${
-                  typeFilter === t
+                className={`px-3 py-1.5 text-xs font-mono uppercase transition-all border ${typeFilter === t
                     ? "bg-[#111111] text-white border-[#111111] font-bold"
                     : "bg-white text-[#777783] border-[#E2E2DA] hover:border-[#111111]"
-                }`}
+                  }`}
               >
                 {t}
               </button>

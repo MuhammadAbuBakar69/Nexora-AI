@@ -66,9 +66,8 @@ export function TokenAllocateModal({
           <div>
             <span className="text-[#777783] text-[10px] block uppercase">Projected Balance</span>
             <span
-              className={`font-bold text-sm ${
-                projectedRemaining >= 0 ? "text-emerald-700" : "text-rose-600"
-              }`}
+              className={`font-bold text-sm ${projectedRemaining >= 0 ? "text-emerald-700" : "text-rose-600"
+                }`}
             >
               {(projectedRemaining / 1_000_000).toFixed(1)}M Remaining
             </span>

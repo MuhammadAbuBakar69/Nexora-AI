@@ -79,11 +79,10 @@ export default function AdminAnalyticsPage() {
                 <button
                   key={m}
                   onClick={() => setMetric(m)}
-                  className={`px-3 py-1 text-xs uppercase font-mono transition-all border ${
-                    metric === m
+                  className={`px-3 py-1 text-xs uppercase font-mono transition-all border ${metric === m
                       ? "bg-white text-[#111111] font-bold border-[#E2E2DA] shadow-xs"
                       : "text-[#777783] border-transparent hover:text-[#111111]"
-                  }`}
+                    }`}
                 >
                   {m}
                 </button>

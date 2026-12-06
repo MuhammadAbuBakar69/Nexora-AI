@@ -456,13 +456,12 @@ export function Hero() {
             {orderedEvents.map((evt, index) => (
               <div
                 key={evt.id}
-                className={`anime-stack-card mx-auto flex items-center justify-between gap-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 px-4 py-3 text-left shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)] transition-opacity ${
-                  index === 0
+                className={`anime-stack-card mx-auto flex items-center justify-between gap-3 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 px-4 py-3 text-left shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)] transition-opacity ${index === 0
                     ? "w-full"
                     : index === 1
-                    ? "w-[93%] opacity-95"
-                    : "w-[85%] opacity-80"
-                }`}
+                      ? "w-[93%] opacity-95"
+                      : "w-[85%] opacity-80"
+                  }`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div

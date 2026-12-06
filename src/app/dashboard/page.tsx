@@ -224,7 +224,7 @@ export default function CustomerDashboardOverview() {
   const filteredKeys = keysList.filter((k) =>
     searchQuery
       ? k.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        k.maskedKey.toLowerCase().includes(searchQuery.toLowerCase())
+      k.maskedKey.toLowerCase().includes(searchQuery.toLowerCase())
       : true
   );
 
@@ -505,9 +505,8 @@ export default function CustomerDashboardOverview() {
                   type="button"
                   onClick={() => setFeedbackPage(p)}
                   aria-label={`Activity page ${p + 1}`}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    feedbackPage === p ? "w-4 bg-[#111111]" : "w-1.5 bg-slate-300"
-                  }`}
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${feedbackPage === p ? "w-4 bg-[#111111]" : "w-1.5 bg-slate-300"
+                    }`}
                 />
               ))}
             </div>
@@ -713,11 +712,10 @@ export default function CustomerDashboardOverview() {
                   key={m.month}
                   type="button"
                   onClick={() => setActiveMonthIdx(idx)}
-                  className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${
-                    activeMonthIdx === idx
+                  className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${activeMonthIdx === idx
                       ? "bg-[#EFEFF3] text-[#111111] font-semibold"
                       : "text-slate-400 hover:text-slate-700"
-                  }`}
+                    }`}
                 >
                   {m.month}
                 </button>

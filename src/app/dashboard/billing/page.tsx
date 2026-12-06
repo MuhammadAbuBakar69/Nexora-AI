@@ -131,11 +131,10 @@ export default function BillingPage() {
       <div className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 pb-8 space-y-5">
         {billingNotice && (
           <div
-            className={`p-4 rounded-2xl border text-xs ${
-              billingNotice.type === "success"
-                ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                : "bg-rose-50 border-rose-200 text-rose-700"
-            }`}
+            className={`p-4 rounded-2xl border text-xs ${billingNotice.type === "success"
+              ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+              : "bg-rose-50 border-rose-200 text-rose-700"
+              }`}
           >
             {billingNotice.text}
           </div>
@@ -263,10 +262,9 @@ export default function BillingPage() {
                       <span className="font-semibold text-[#111111]">
                         {req.requested_plan.toUpperCase()} Tier
                       </span>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
-                        req.status === "approved"
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                          : req.status === "rejected"
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${req.status === "approved"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        : req.status === "rejected"
                           ? "bg-rose-50 text-rose-700 border-rose-200"
                           : "bg-amber-50 text-amber-700 border-amber-200"
                         }`}>
@@ -309,15 +307,14 @@ export default function BillingPage() {
                     <div className="flex items-center gap-2">
                       <span className="font-semibold text-[#111111]">{tx.plan}</span>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
-                          tx.status === "paid"
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                            : tx.status === "pending_verification"
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-semibold border ${tx.status === "paid"
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                          : tx.status === "pending_verification"
                             ? "bg-amber-50 text-amber-700 border-amber-200"
                             : tx.status === "failed" || tx.status === "canceled"
-                            ? "bg-rose-50 text-rose-700 border-rose-200"
-                            : "bg-slate-100 text-slate-600 border-slate-200"
-                        }`}
+                              ? "bg-rose-50 text-rose-700 border-rose-200"
+                              : "bg-slate-100 text-slate-600 border-slate-200"
+                          }`}
                       >
                         {String(tx.status).replace("_", " ").toUpperCase()}
                       </span>

@@ -150,8 +150,8 @@ export default function AdminSubscriptionsPage() {
                             tx.status === "paid"
                               ? "success"
                               : tx.status === "pending_verification"
-                              ? "warning"
-                              : "default"
+                                ? "warning"
+                                : "default"
                           }
                           size="sm"
                         >
