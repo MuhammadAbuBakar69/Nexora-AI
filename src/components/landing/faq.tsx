@@ -12,7 +12,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="relative py-20 sm:py-24 bg-white border-b border-slate-200/80 font-sans overflow-hidden"
+      className="relative py-20 sm:py-24 bg-transparent border-b border-slate-200/80 font-sans overflow-hidden"
     >
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">

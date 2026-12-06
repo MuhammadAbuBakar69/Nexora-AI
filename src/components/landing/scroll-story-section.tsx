@@ -95,7 +95,7 @@ export function ScrollStorySection() {
   return (
     <section
       ref={sectionRef}
-      className="py-20 sm:py-28 bg-white border-b border-slate-200/80 relative overflow-x-clip"
+      className="py-20 sm:py-28 bg-transparent border-b border-slate-200/80 relative overflow-x-clip"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-14">
@@ -180,7 +180,7 @@ export function ScrollStorySection() {
                   onClick={() => setActiveIndex(idx)}
                   className={`relative rounded-2xl border p-6 sm:p-7 transition-all cursor-pointer ${isActive
                       ? "bg-white border-sky-200 shadow-[0_12px_36px_rgba(14,165,233,0.08)]"
-                      : "bg-white/60 border-slate-200/70 hover:bg-white"
+                      : "bg-white/90 backdrop-blur-sm border-slate-200/70 hover:bg-white"
                     }`}
                 >
                   <span

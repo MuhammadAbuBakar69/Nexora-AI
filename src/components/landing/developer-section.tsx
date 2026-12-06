@@ -125,7 +125,7 @@ export function DeveloperSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-24 bg-white border-b border-slate-200/80 select-none relative overflow-hidden"
+      className="py-24 bg-transparent border-b border-slate-200/80 select-none relative overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-2xl mb-12">

@@ -92,7 +92,7 @@ export function InteractiveGatewaySimulator() {
     <section
       ref={sectionRef}
       id="sandbox"
-      className="py-20 sm:py-24 bg-white border-b border-slate-200/80 font-sans relative overflow-hidden"
+      className="py-20 sm:py-24 bg-transparent border-b border-slate-200/80 font-sans relative overflow-hidden"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-12">

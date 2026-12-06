@@ -59,7 +59,7 @@ export function WorkspaceSplitSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative py-20 sm:py-24 bg-white border-b border-slate-200/80 overflow-hidden"
+      className="relative py-20 sm:py-24 bg-transparent border-b border-slate-200/80 overflow-hidden"
     >
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
@@ -250,7 +250,7 @@ export function TabbedWorkflowSection() {
   }, [activeTab]);
 
   return (
-    <section className="relative py-20 sm:py-24 bg-white border-b border-slate-200/80 overflow-hidden">
+    <section className="relative py-20 sm:py-24 bg-transparent border-b border-slate-200/80 overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
@@ -381,7 +381,7 @@ export function ThreeCardFeatureGrid() {
   }, []);
 
   return (
-    <section className="relative py-20 sm:py-24 bg-white border-b border-slate-200/80 overflow-hidden">
+    <section className="relative py-20 sm:py-24 bg-transparent border-b border-slate-200/80 overflow-hidden">
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
@@ -531,7 +531,7 @@ export function IntegrationsSplitSection() {
   }));
 
   return (
-    <section className="relative py-20 sm:py-24 bg-white border-b border-slate-200/80 overflow-hidden">
+    <section className="relative py-20 sm:py-24 bg-transparent border-b border-slate-200/80 overflow-hidden">
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-5 space-y-5">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
@@ -618,7 +618,7 @@ export function ConsoleShowcaseSection() {
   }, []);
 
   return (
-    <section className="relative py-20 sm:py-24 bg-white border-b border-slate-200/80 overflow-hidden">
+    <section className="relative py-20 sm:py-24 bg-transparent border-b border-slate-200/80 overflow-hidden">
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">

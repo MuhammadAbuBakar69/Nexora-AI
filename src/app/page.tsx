@@ -23,6 +23,7 @@ import { InteractiveGatewaySimulator } from "@/components/landing/interactive-ga
 import { PricingPreview } from "@/components/landing/pricing-preview";
 import { FaqSection } from "@/components/landing/faq";
 import { CtaBanner } from "@/components/landing/cta-banner";
+import GhostFibers from "@/components/ui/ghost-fibers";
 
 export default function HomePage() {
   return (
@@ -37,51 +38,79 @@ export default function HomePage() {
         {/* 2. 2x2 Metrics Grid with GSAP Counters */}
         <MetricsSection />
 
-        {/* 3. Scroll-Driven 4-Stage Gateway Request Lifecycle (Scrollytelling) */}
-        <ScrollStorySection />
+        {/* 3–16. Shared GhostFibers WebGL2 backdrop starting at Request Lifecycle */}
+        <div className="relative bg-white overflow-x-clip">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none sticky top-0 z-0 h-screen -mb-[100vh] w-full overflow-hidden"
+          >
+            <GhostFibers
+              glowColor="#3B6EFF"
+              lineColor="#2557F5"
+              secondaryColor="#7DD3FC"
+              layers={3}
+              twist={1.2}
+              threads={72}
+              fiberStyle="dots"
+              depthOfField={0.85}
+              hoverEffect="focus"
+              intro={true}
+              mouseInteraction={true}
+              lightMode={true}
+              brightness={0.42}
+              grain={0.02}
+              vignette={0.35}
+            />
+          </div>
 
-        {/* 4. Split All-in-One Gateway & Billing Workspace Cards */}
-        <WorkspaceSplitSection />
+          <div className="relative z-10">
+            {/* 3. Scroll-Driven 4-Stage Gateway Request Lifecycle (Scrollytelling) */}
+            <ScrollStorySection />
 
-        {/* 5. Interactive Tabbed Workflow (Routing / Quotas / Security) with Anime.js */}
-        <TabbedWorkflowSection />
+            {/* 4. Split All-in-One Gateway & Billing Workspace Cards */}
+            <WorkspaceSplitSection />
 
-        {/* 6. 32 Global PoPs + Dual-Layer Scroll Parallax Depth Stack */}
-        <EdgeParallaxSection />
+            {/* 5. Interactive Tabbed Workflow (Routing / Quotas / Security) with Anime.js */}
+            <TabbedWorkflowSection />
 
-        {/* 7. Unified Model Catalog + Opposing Scroll-Scrubbed Capability Rails */}
-        <ModelVelocityRailSection />
+            {/* 6. 32 Global PoPs + Dual-Layer Scroll Parallax Depth Stack */}
+            <EdgeParallaxSection />
 
-        {/* 8. 3-Column Feature Cards */}
-        <ThreeCardFeatureGrid />
+            {/* 7. Unified Model Catalog + Opposing Scroll-Scrubbed Capability Rails */}
+            <ModelVelocityRailSection />
 
-        {/* 9. Split Platform Integrations & Pakistani Payment Rails */}
-        <IntegrationsSplitSection />
+            {/* 8. 3-Column Feature Cards */}
+            <ThreeCardFeatureGrid />
 
-        {/* 10. Drop-In Two-Line OpenAI-Compatible SDK Terminal */}
-        <DeveloperSection />
+            {/* 9. Split Platform Integrations & Pakistani Payment Rails */}
+            <IntegrationsSplitSection />
 
-        {/* 11. Full Nexora Console Preview with Three.js Ambient Field */}
-        <ConsoleShowcaseSection />
+            {/* 10. Drop-In Two-Line OpenAI-Compatible SDK Terminal */}
+            <DeveloperSection />
 
-        {/* 12. Enterprise Zero-Data Retention & Governance Pillars */}
-        <SecurityComplianceSection />
+            {/* 11. Full Nexora Console Preview with Three.js Ambient Field */}
+            <ConsoleShowcaseSection />
 
-        {/* 13. Interactive Gateway Simulator */}
-        <div id="sandbox">
-          <InteractiveGatewaySimulator />
+            {/* 12. Enterprise Zero-Data Retention & Governance Pillars */}
+            <SecurityComplianceSection />
+
+            {/* 13. Interactive Gateway Simulator */}
+            <div id="sandbox">
+              <InteractiveGatewaySimulator />
+            </div>
+
+            {/* 14. Commercial Pricing & Safepay / PayFast / SadaPay Checkout */}
+            <PricingPreview />
+
+            {/* 15. FAQ */}
+            <div id="faq">
+              <FaqSection />
+            </div>
+
+            {/* 16. Minimal Closing Call to Action */}
+            <CtaBanner />
+          </div>
         </div>
-
-        {/* 14. Commercial Pricing & Safepay / PayFast / SadaPay Checkout */}
-        <PricingPreview />
-
-        {/* 15. FAQ */}
-        <div id="faq">
-          <FaqSection />
-        </div>
-
-        {/* 16. Minimal Closing Call to Action */}
-        <CtaBanner />
       </main>
 
       <Footer />
