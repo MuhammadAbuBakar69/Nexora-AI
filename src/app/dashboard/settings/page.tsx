@@ -2,9 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { User, Mail, Building, Lock, Bell, Shield, Check, Key } from "lucide-react";
+import { User, Mail, Building, Lock } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 
 export default function SettingsPage() {
@@ -15,7 +13,6 @@ export default function SettingsPage() {
   const [saved, setSaved] = useState(false);
   const [profileError, setProfileError] = useState("");
   const [isSavingProfile, setIsSavingProfile] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -62,8 +59,6 @@ export default function SettingsPage() {
         }
       } catch {
         setProfileError("Unable to load profile details from Supabase.");
-      } finally {
-        setIsLoading(false);
       }
     }
 

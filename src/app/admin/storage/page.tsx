@@ -4,8 +4,7 @@ import React from "react";
 import { AdminHeader } from "@/components/admin/admin-header";
 import { StatCard } from "@/components/ui/stat-card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { HardDrive, Server, Shield, Database, Plus } from "lucide-react";
+import { HardDrive, Server, Shield, Database } from "lucide-react";
 import { formatBytes } from "@/lib/utils";
 
 export default function AdminStoragePage() {

@@ -63,20 +63,23 @@ export function WorkspaceSplitSection() {
     >
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-200/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-sky-700 shadow-2xs mb-4">
+            <span>Gateway Workspace</span>
+          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.workspaceSplit.headingLine1}
             <br />
             {SITE_TEXT.workspaceSplit.headingLine2}
           </h2>
-          <p className="mt-3.5 text-base font-medium text-slate-600 leading-[1.65]">
+          <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.workspaceSplit.subtitle}
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Left Showcase Card */}
-          <div className="split-showcase-card flex flex-col">
-            <div className="relative rounded-3xl border border-slate-200/80 bg-[radial-gradient(circle_at_50%_40%,rgba(219,234,254,0.85),rgba(248,250,252,0.95)_75%)] p-6 sm:p-8 overflow-hidden min-h-[260px] flex flex-col justify-center gap-3">
+          <div className="split-showcase-card flex flex-col rounded-3xl bg-white/95 backdrop-blur-md border border-slate-200/95 p-5 sm:p-6 shadow-[0_18px_48px_rgba(15,23,42,0.06)] hover:shadow-[0_24px_60px_rgba(15,23,42,0.09)] transition-shadow">
+            <div className="relative rounded-2xl border border-slate-200/80 bg-[radial-gradient(circle_at_50%_40%,rgba(219,234,254,0.85),rgba(248,250,252,0.95)_75%)] p-5 sm:p-6 overflow-hidden min-h-[250px] flex flex-col justify-center gap-3">
               <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-semibold text-slate-900">
@@ -130,8 +133,8 @@ export function WorkspaceSplitSection() {
           </div>
 
           {/* Right Showcase Card */}
-          <div className="split-showcase-card flex flex-col">
-            <div className="relative rounded-3xl border border-slate-200/80 bg-[radial-gradient(circle_at_50%_40%,rgba(219,234,254,0.85),rgba(248,250,252,0.95)_75%)] p-6 sm:p-8 overflow-hidden min-h-[260px] flex flex-col justify-center gap-3">
+          <div className="split-showcase-card flex flex-col rounded-3xl bg-white/95 backdrop-blur-md border border-slate-200/95 p-5 sm:p-6 shadow-[0_18px_48px_rgba(15,23,42,0.06)] hover:shadow-[0_24px_60px_rgba(15,23,42,0.09)] transition-shadow">
+            <div className="relative rounded-2xl border border-slate-200/80 bg-[radial-gradient(circle_at_50%_40%,rgba(219,234,254,0.85),rgba(248,250,252,0.95)_75%)] p-5 sm:p-6 overflow-hidden min-h-[250px] flex flex-col justify-center gap-3">
               <div className="rounded-2xl bg-white border border-slate-200/80 p-4 shadow-sm">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-semibold text-slate-900">
@@ -253,17 +256,20 @@ export function TabbedWorkflowSection() {
     <section className="relative py-20 sm:py-24 bg-transparent border-b border-slate-200/80 overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-200/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-sky-700 shadow-2xs mb-4">
+            <span>Workflow Engine</span>
+          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.tabbedWorkflow.headingLine1}
             <br />
             {SITE_TEXT.tabbedWorkflow.headingLine2}
           </h2>
-          <p className="mt-3.5 text-base font-medium text-slate-600 leading-[1.65]">
+          <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.tabbedWorkflow.subtitle}
           </p>
 
           {/* Pill Tabs */}
-          <div className="mt-7 inline-flex items-center gap-1 rounded-full bg-white border border-slate-200 p-1 shadow-2xs">
+          <div className="mt-7 inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 p-1 shadow-xs">
             {(
               [
                 { id: "routing", label: SITE_TEXT.tabbedWorkflow.tabs.routing.label, icon: Zap },
@@ -292,7 +298,7 @@ export function TabbedWorkflowSection() {
         </div>
 
         {/* Split Content Panel */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-10 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl bg-white/95 backdrop-blur-md border border-slate-200/95 p-6 sm:p-10 shadow-[0_22px_55px_rgba(15,23,42,0.07)]">
           <div className="lg:col-span-5 space-y-5">
             <h3 className="text-2xl font-bold text-slate-900 tracking-tight leading-snug">
               {tabData.heading}
@@ -384,19 +390,22 @@ export function ThreeCardFeatureGrid() {
     <section className="relative py-20 sm:py-24 bg-transparent border-b border-slate-200/80 overflow-hidden">
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-200/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-sky-700 shadow-2xs mb-4">
+            <span>Core Primitives</span>
+          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.threeCardGrid.headingLine1}
             <br />
             {SITE_TEXT.threeCardGrid.headingLine2}
           </h2>
-          <p className="mt-3.5 text-base font-medium text-slate-600 leading-[1.65]">
+          <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.threeCardGrid.subtitle}
           </p>
         </div>
 
         <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Card 1 */}
-          <div className="three-feature-card rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-xs hover:shadow-md transition-shadow">
+          <div className="three-feature-card rounded-3xl border border-slate-200/95 bg-white/95 backdrop-blur-md overflow-hidden shadow-[0_18px_46px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/[0.03] hover:-translate-y-0.5 hover:shadow-[0_24px_56px_rgba(15,23,42,0.09)] transition-all">
             <div className="h-44 bg-[radial-gradient(circle_at_50%_35%,rgba(219,234,254,0.9),rgba(248,250,252,0.95))] p-5 flex flex-col justify-center gap-2 border-b border-slate-100">
               <div className="rounded-xl bg-white border border-slate-200/80 px-3 py-2 text-xs font-medium text-slate-700 shadow-2xs flex items-center justify-between">
                 <span>Google Gemini 3.8 Flash</span>
@@ -423,7 +432,7 @@ export function ThreeCardFeatureGrid() {
           </div>
 
           {/* Card 2 */}
-          <div className="three-feature-card rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-xs hover:shadow-md transition-shadow">
+          <div className="three-feature-card rounded-3xl border border-slate-200/95 bg-white/95 backdrop-blur-md overflow-hidden shadow-[0_18px_46px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/[0.03] hover:-translate-y-0.5 hover:shadow-[0_24px_56px_rgba(15,23,42,0.09)] transition-all">
             <div className="h-44 bg-[radial-gradient(circle_at_50%_35%,rgba(219,234,254,0.9),rgba(248,250,252,0.95))] p-5 flex items-center justify-center border-b border-slate-100">
               <div className="w-full rounded-2xl bg-white border border-slate-200/80 p-3.5 shadow-sm space-y-2">
                 <div className="flex items-center justify-between">
@@ -453,7 +462,7 @@ export function ThreeCardFeatureGrid() {
           </div>
 
           {/* Card 3 */}
-          <div className="three-feature-card rounded-3xl border border-slate-200/80 bg-white overflow-hidden shadow-xs hover:shadow-md transition-shadow">
+          <div className="three-feature-card rounded-3xl border border-slate-200/95 bg-white/95 backdrop-blur-md overflow-hidden shadow-[0_18px_46px_rgba(15,23,42,0.06)] ring-1 ring-slate-900/[0.03] hover:-translate-y-0.5 hover:shadow-[0_24px_56px_rgba(15,23,42,0.09)] transition-all">
             <div className="h-44 bg-[radial-gradient(circle_at_50%_35%,rgba(209,250,229,0.75),rgba(248,250,252,0.95))] p-5 flex items-center justify-center border-b border-slate-100">
               <div className="w-full rounded-2xl bg-white border border-slate-200/80 p-3.5 shadow-sm space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
@@ -532,8 +541,11 @@ export function IntegrationsSplitSection() {
 
   return (
     <section className="relative py-20 sm:py-24 bg-transparent border-b border-slate-200/80 overflow-hidden">
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div className="lg:col-span-5 space-y-5">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-5 rounded-3xl bg-white/95 backdrop-blur-md border border-slate-200/95 p-7 sm:p-8 shadow-[0_18px_48px_rgba(15,23,42,0.06)] space-y-5">
+          <div className="inline-flex items-center gap-2 rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-sky-700">
+            <span>Ecosystem &amp; Rails</span>
+          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.integrationsSplit.heading}
           </h2>
@@ -556,7 +568,7 @@ export function IntegrationsSplitSection() {
           </div>
         </div>
 
-        <div ref={rowsRef} className="lg:col-span-7 divide-y divide-slate-200/80 bg-white rounded-3xl border border-slate-200/80 px-6 shadow-xs">
+        <div ref={rowsRef} className="lg:col-span-7 divide-y divide-slate-200/80 bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200/95 px-6 sm:px-7 shadow-[0_18px_48px_rgba(15,23,42,0.06)]">
           {rows.map((row, idx) => {
             const Icon = row.icon;
             return (
@@ -621,12 +633,15 @@ export function ConsoleShowcaseSection() {
     <section className="relative py-20 sm:py-24 bg-transparent border-b border-slate-200/80 overflow-hidden">
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-200/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-sky-700 shadow-2xs mb-4">
+            <span>Client Console</span>
+          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.consoleShowcase.headingLine1}
             <br />
             {SITE_TEXT.consoleShowcase.headingLine2}
           </h2>
-          <p className="mt-3.5 text-base font-medium text-slate-600 leading-[1.65]">
+          <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.consoleShowcase.subtitle}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -649,7 +664,7 @@ export function ConsoleShowcaseSection() {
         {/* Clean Light Dashboard Mockup Window */}
         <div
           ref={previewRef}
-          className="relative rounded-3xl border border-slate-200/90 bg-white shadow-[0_28px_70px_-20px_rgba(15,23,42,0.18)] overflow-hidden"
+          className="relative rounded-3xl border border-slate-200/95 bg-white shadow-[0_28px_75px_-18px_rgba(15,23,42,0.18)] overflow-hidden"
         >
           {/* Window Chrome */}
           <div className="px-5 py-3.5 border-b border-slate-200/80 bg-slate-50/70 flex items-center justify-between text-xs text-slate-500">

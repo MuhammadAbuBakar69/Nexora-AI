@@ -6,17 +6,15 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { createClient } from "@/utils/supabase/client";
-import { Search, ShieldAlert, Download, FileText, CheckCircle2 } from "lucide-react";
+import { Search, ShieldAlert, Download } from "lucide-react";
 
 export default function AdminAuditLogsPage() {
   const [logs, setLogs] = useState<any[]>([]);
   const [search, setSearch] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
-  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     async function loadAuditLogs() {
-      setIsLoading(true);
       try {
         const supabase = createClient();
         const { data: dbLogs } = await supabase
@@ -26,10 +24,8 @@ export default function AdminAuditLogsPage() {
           .limit(50);
 
         if (dbLogs) setLogs(dbLogs);
-      } catch (err) {
+      } catch {
         // Safe fallback
-      } finally {
-        setIsLoading(false);
       }
     }
 

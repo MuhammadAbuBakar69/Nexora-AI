@@ -42,7 +42,7 @@ export function CtaBanner() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div
             ref={cardRef}
-            className="relative rounded-3xl border border-slate-200/90 bg-white p-8 sm:p-14 text-center overflow-hidden shadow-[0_18px_55px_rgba(15,23,42,0.06)]"
+            className="relative rounded-3xl border border-slate-200/95 bg-white/95 backdrop-blur-md p-8 sm:p-14 text-center overflow-hidden shadow-[0_24px_65px_rgba(15,23,42,0.09)]"
           >
             <div
               aria-hidden="true"

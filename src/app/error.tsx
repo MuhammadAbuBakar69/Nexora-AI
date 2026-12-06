@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
-import Link from "next/link";
-import { AlertCircle, RotateCw, Home, Terminal } from "lucide-react";
+import { AlertCircle, RotateCw, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function GlobalRouteError({

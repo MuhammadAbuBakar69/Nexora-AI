@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { AdminHeader } from "@/components/admin/admin-header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Server, Activity, ShieldCheck, Check, RefreshCw, AlertCircle } from "lucide-react";
+import { Server, ShieldCheck, Check, RefreshCw } from "lucide-react";
 
 interface ProviderConfig {
   id: string;
@@ -17,7 +17,7 @@ interface ProviderConfig {
 }
 
 export default function AdminProvidersPage() {
-  const [providers, setProviders] = useState<ProviderConfig[]>([
+  const [providers] = useState<ProviderConfig[]>([
     {
       id: "google-gemini",
       name: "Google Gemini 2.5 Vertex Core",

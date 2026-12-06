@@ -99,13 +99,13 @@ export function ScrollStorySection() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-14">
-          <p className="text-xs font-semibold uppercase tracking-widest text-sky-600 mb-3">
-            {SITE_TEXT.scrollStory.eyebrow}
-          </p>
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-200/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-sky-700 shadow-2xs mb-4">
+            <span>{SITE_TEXT.scrollStory.eyebrow}</span>
+          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.scrollStory.heading}
           </h2>
-          <p className="mt-3.5 text-base font-medium text-slate-600 leading-[1.65]">
+          <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.scrollStory.subtitle}
           </p>
         </div>
@@ -113,7 +113,7 @@ export function ScrollStorySection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Sticky Left Telemetry Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-7 shadow-[0_18px_50px_rgba(15,23,42,0.05)]">
+            <div className="rounded-3xl bg-white/95 backdrop-blur-md border border-slate-200/95 ring-1 ring-slate-900/[0.04] p-6 sm:p-7 shadow-[0_22px_55px_rgba(15,23,42,0.08)]">
               {/* Thin Minimal Progress Bar Synced to Section Scroll */}
               <div className="mb-6">
                 <div className="flex items-center justify-between text-[11px] font-medium text-slate-400 mb-2">
@@ -179,8 +179,8 @@ export function ScrollStorySection() {
                   }}
                   onClick={() => setActiveIndex(idx)}
                   className={`relative rounded-2xl border p-6 sm:p-7 transition-all cursor-pointer ${isActive
-                      ? "bg-white border-sky-200 shadow-[0_12px_36px_rgba(14,165,233,0.08)]"
-                      : "bg-white/90 backdrop-blur-sm border-slate-200/70 hover:bg-white"
+                      ? "bg-white border-sky-300 ring-1 ring-sky-200/80 shadow-[0_16px_42px_rgba(14,165,233,0.12)]"
+                      : "bg-white/95 backdrop-blur-md border-slate-200/90 shadow-xs hover:bg-white hover:border-slate-300"
                     }`}
                 >
                   <span

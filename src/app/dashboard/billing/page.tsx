@@ -2,10 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
-import { Button } from "@/components/ui/button";
 import { QuotaQuoteCalculator, CustomerQuote } from "@/components/dashboard/quota-quote-calculator";
 import { createClient } from "@/utils/supabase/client";
-import { CreditCard, Download, ShieldCheck, Sparkles, Clock, CheckCircle2, ArrowRight } from "lucide-react";
+import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from "lucide-react";
 import { SadaPayCheckoutModal } from "@/components/dashboard/sadapay-checkout-modal";
 
 export default function BillingPage() {
@@ -14,7 +13,6 @@ export default function BillingPage() {
   const [accessRequests, setAccessRequests] = useState<any[]>([]);
   const [transactions, setTransactions] = useState<any[]>([]);
   const [billingNotice, setBillingNotice] = useState<{ type: "success" | "error"; text: string } | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isSadaPayModalOpen, setIsSadaPayModalOpen] = useState<boolean>(false);
 
   const fetchBillingState = async () => {
@@ -50,8 +48,6 @@ export default function BillingPage() {
       }
     } catch {
       // Handled cleanly
-    } finally {
-      setIsLoading(false);
     }
   };
 

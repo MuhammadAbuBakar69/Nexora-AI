@@ -4,8 +4,7 @@ import React, { useState } from "react";
 import { AdminHeader } from "@/components/admin/admin-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Shield, Key, Bell, Server, Check } from "lucide-react";
+import { Check } from "lucide-react";
 
 export default function AdminSettingsPage() {
   const [rateLimitCeiling, setRateLimitCeiling] = useState("5000");

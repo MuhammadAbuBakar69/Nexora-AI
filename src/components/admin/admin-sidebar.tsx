@@ -10,13 +10,11 @@ import {
   Key,
   Coins,
   LineChart,
-  Boxes,
   HardDrive,
   CreditCard,
   FileText,
   Settings,
   ArrowLeft,
-  ShieldAlert,
   Server,
 } from "lucide-react";
 import { cn } from "@/lib/utils";

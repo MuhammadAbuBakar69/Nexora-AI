@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { animate, stagger } from "animejs";
 import {
   ArrowRight,
-  CheckCircle2,
   Pause,
   Play,
   ShieldCheck,

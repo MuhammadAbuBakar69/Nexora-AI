@@ -4,23 +4,16 @@ import React, { useState, useEffect } from "react";
 import { AdminHeader } from "@/components/admin/admin-header";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Modal } from "@/components/ui/modal";
-import { Input } from "@/components/ui/input";
 import { createClient } from "@/utils/supabase/client";
 import { ApiKey } from "@/types";
-import { Key, Plus, ShieldCheck, Trash2, CheckCircle2 } from "lucide-react";
+import { Key, ShieldCheck } from "lucide-react";
 import { formatDate } from "@/lib/utils";
 
 export default function AdminApiManagementPage() {
   const [keys, setKeys] = useState<(ApiKey & { tenantName: string })[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [keyName, setKeyName] = useState("");
-  const [rateLimit, setRateLimit] = useState("2500");
 
   useEffect(() => {
     async function loadAllKeys() {
-      setIsLoading(true);
       try {
         const supabase = createClient();
         const { data: dbKeys } = await supabase
@@ -47,10 +40,8 @@ export default function AdminApiManagementPage() {
         } else {
           setKeys([]);
         }
-      } catch (err) {
+      } catch {
         // Safe fallback
-      } finally {
-        setIsLoading(false);
       }
     }
 

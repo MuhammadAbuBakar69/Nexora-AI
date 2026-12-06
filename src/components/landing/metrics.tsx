@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Clock, Layers, ShieldCheck, TrendingDown, Zap } from "lucide-react";
+import { Clock, ShieldCheck, TrendingDown, Zap } from "lucide-react";
 import { GsapCounter } from "@/components/animations/gsap-animator";
 import Threads from "@/components/ui/threads";
 import RotatingText from "@/components/ui/rotating-text";

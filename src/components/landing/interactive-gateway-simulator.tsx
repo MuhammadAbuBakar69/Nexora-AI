@@ -96,20 +96,20 @@ export function InteractiveGatewaySimulator() {
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3.5 py-1 text-xs font-medium text-slate-600 shadow-2xs mb-4">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 px-3.5 py-1 text-xs font-semibold text-slate-700 shadow-2xs mb-4">
             <Sparkles className="w-3.5 h-3.5 text-sky-600" />
             <span>{SITE_TEXT.simulator.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.simulator.heading}
           </h2>
-          <p className="mt-3.5 text-base font-medium text-slate-600 leading-[1.65]">
+          <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.simulator.subtitle}
           </p>
         </div>
 
         {/* Rounded Modern Terminal Card */}
-        <div className="sim-card-reveal rounded-3xl border border-slate-800 bg-[#0F172A] text-slate-100 shadow-[0_28px_65px_-20px_rgba(15,23,42,0.35)] overflow-hidden">
+        <div className="sim-card-reveal rounded-3xl border border-slate-800 ring-1 ring-white/10 bg-[#0F172A] text-slate-100 shadow-[0_28px_70px_-18px_rgba(15,23,42,0.36)] overflow-hidden">
           <div className="px-6 py-4 border-b border-slate-800 bg-slate-900/90 flex flex-wrap items-center justify-between text-xs gap-3">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-rose-400 inline-block" />

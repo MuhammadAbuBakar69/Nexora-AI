@@ -5,9 +5,8 @@ import { AdminHeader } from "@/components/admin/admin-header";
 import { UsageAreaChart } from "@/components/charts/usage-area-chart";
 import { ModelDonutChart } from "@/components/charts/model-donut-chart";
 import { StatCard } from "@/components/ui/stat-card";
-import { Badge } from "@/components/ui/badge";
 import { createClient } from "@/utils/supabase/client";
-import { Activity, Coins, Clock, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Activity, Coins, Clock } from "lucide-react";
 
 export default function AdminAnalyticsPage() {
   const [metric, setMetric] = useState<"requests" | "tokens" | "cost">("tokens");

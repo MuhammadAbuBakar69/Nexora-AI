@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
-import { Button } from "@/components/ui/button";
-import { Copy, Check, Terminal, Code2, ShieldAlert } from "lucide-react";
+import { Copy, Check, Terminal, Code2 } from "lucide-react";
 
 export default function DocsPage() {
   const [copiedSnippet, setCopiedSnippet] = useState<string | null>(null);

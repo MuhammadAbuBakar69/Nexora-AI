@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { TokenAllocateModal } from "@/components/admin/token-allocate-modal";
 import { createClient } from "@/utils/supabase/client";
 import { CustomerAccount } from "@/types";
-import { Coins, Zap, Edit3, ArrowRight, ShieldCheck, Check } from "lucide-react";
+import { Edit3, Check } from "lucide-react";
 
 export default function AdminTokenAllocationPage() {
   const [customers, setCustomers] = useState<CustomerAccount[]>([]);

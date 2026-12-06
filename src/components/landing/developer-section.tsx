@@ -129,20 +129,20 @@ export function DeveloperSection() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-2xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-xs font-medium text-sky-700 mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-sky-200 text-xs font-semibold text-sky-700 shadow-2xs mb-4">
             <Terminal className="w-3.5 h-3.5" />
             <span>{SITE_TEXT.developerSection.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-slate-900 leading-[1.12] mb-4">
             {SITE_TEXT.developerSection.heading}
           </h2>
-          <p className="text-base font-medium text-slate-600 leading-[1.65]">
+          <p className="text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.developerSection.subtitle}
           </p>
         </div>
 
         {/* Modern Code Terminal Card */}
-        <div className="dev-terminal-shell rounded-3xl border border-slate-800 bg-[#0F172A] text-slate-100 shadow-[0_24px_65px_rgba(15,23,42,0.18)] overflow-hidden">
+        <div className="dev-terminal-shell rounded-3xl border border-slate-800 ring-1 ring-white/10 bg-[#0F172A] text-slate-100 shadow-[0_26px_70px_rgba(15,23,42,0.22)] overflow-hidden">
           <div className="px-5 py-3.5 border-b border-slate-800 bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5">

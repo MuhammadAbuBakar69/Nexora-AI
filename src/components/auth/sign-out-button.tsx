@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 
@@ -12,7 +11,6 @@ import { createClient } from "@/utils/supabase/client";
  * straight back into the console.
  */
 export function SignOutButton({ label }: { label?: string } = {}) {
-  const router = useRouter();
   const supabase = createClient();
   const [isPending, setIsPending] = useState(false);
 

@@ -3,16 +3,14 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
-import { Button } from "@/components/ui/button";
 import { createClient } from "@/utils/supabase/client";
-import { Zap, Coins, ArrowRight, ShieldAlert, Sparkles, Activity, Layers } from "lucide-react";
+import { Zap, Coins, ShieldAlert, Sparkles, Activity } from "lucide-react";
 
 export default function TokenUsagePage() {
   const [allocatedTokens, setAllocatedTokens] = useState<number>(0);
-  const [consumedTokens, setConsumedTokens] = useState<number>(0);
+  const [consumedTokens] = useState<number>(0);
   const [softWarningPercent, setSoftWarningPercent] = useState<number>(80);
   const [alertSaved, setAlertSaved] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     async function loadTokenTelemetry() {
@@ -31,10 +29,8 @@ export default function TokenUsagePage() {
             setAllocatedTokens(total);
           }
         }
-      } catch (err) {
+      } catch {
         // Safe production fallback
-      } finally {
-        setIsLoading(false);
       }
     }
 

@@ -25,7 +25,7 @@ export function PricingPreview() {
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1 text-xs font-medium text-emerald-700 mb-4">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-emerald-200 px-3.5 py-1 text-xs font-semibold text-emerald-700 shadow-2xs mb-4">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <span>{SITE_TEXT.pricing.badge}</span>
           </div>
@@ -33,11 +33,11 @@ export function PricingPreview() {
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.pricing.heading}
           </h2>
-          <p className="mt-3.5 text-base font-medium text-slate-600 leading-[1.65]">
+          <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.pricing.subtitle}
           </p>
 
-          <div className="inline-flex items-center p-1 rounded-full bg-slate-100 border border-slate-200/80 mt-7 text-xs">
+          <div className="inline-flex items-center p-1 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xs mt-7 text-xs">
             <button
               type="button"
               onClick={() => setActiveTab("calculator")}
@@ -68,9 +68,9 @@ export function PricingPreview() {
             {plans.map((plan, idx) => (
               <div
                 key={idx}
-                className={`rounded-3xl p-7 flex flex-col justify-between transition-shadow ${plan.isPopular
-                    ? "bg-[radial-gradient(circle_at_50%_0%,rgba(219,234,254,0.65),#ffffff_55%)] border-2 border-slate-900 shadow-lg"
-                    : "bg-white border border-slate-200/90 shadow-xs hover:shadow-md"
+                className={`rounded-3xl p-7 flex flex-col justify-between transition-all ${plan.isPopular
+                    ? "bg-[radial-gradient(circle_at_50%_0%,rgba(219,234,254,0.7),#ffffff_55%)] border-2 border-slate-900 shadow-[0_24px_60px_rgba(37,87,245,0.12)]"
+                    : "bg-white/95 backdrop-blur-md border border-slate-200/95 shadow-[0_16px_42px_rgba(15,23,42,0.05)] hover:shadow-[0_22px_50px_rgba(15,23,42,0.08)]"
                   }`}
               >
                 <div>

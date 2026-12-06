@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { NexoraBrandLogo } from "@/components/layout/nexora-logo";
-import { useRouter } from "next/navigation";
 import { Lock, Eye, EyeOff, ArrowRight, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,7 +14,6 @@ import { createClient } from "@/utils/supabase/client";
  * session first, so updateUser() here always runs against a real session.
  */
 export default function ResetPasswordPage() {
-  const router = useRouter();
   const supabase = createClient();
 
   const [password, setPassword] = useState("");

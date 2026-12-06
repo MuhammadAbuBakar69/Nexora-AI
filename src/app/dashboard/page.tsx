@@ -11,7 +11,6 @@ import {
 import { createClient } from "@/utils/supabase/client";
 import { ApiKey } from "@/types";
 import {
-  Activity,
   Award,
   CheckCircle2,
   Clock,

@@ -2,19 +2,16 @@
 
 import React, { useState, useEffect } from "react";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { ApiKeyModal } from "@/components/dashboard/api-key-modal";
 import { ApiKey } from "@/types";
 import { formatDate } from "@/lib/utils";
-import { Plus, Key, Copy, Check, Trash2, Shield, AlertCircle, ShieldCheck } from "lucide-react";
+import { Plus, Key, Shield } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 
 export default function ApiKeysPage() {
   const [keys, setKeys] = useState<ApiKey[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -25,7 +22,7 @@ export default function ApiKeysPage() {
         const { data: { user } } = await supabase.auth.getUser();
 
         if (user) {
-          const { data, error } = await supabase
+          const { data } = await supabase
             .from("api_keys")
             .select("*")
             .order("created_at", { ascending: false });
@@ -49,7 +46,7 @@ export default function ApiKeysPage() {
             setKeys([]);
           }
         }
-      } catch (err) {
+      } catch {
         setKeys([]);
       } finally {
         setIsLoading(false);
@@ -85,12 +82,6 @@ export default function ApiKeysPage() {
         setActionError("Failed to revoke API key. Please try again.");
       }
     }
-  };
-
-  const handleCopy = (id: string, text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
   };
 
   return (

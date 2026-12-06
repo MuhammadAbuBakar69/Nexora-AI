@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { CustomerModal } from "@/components/admin/customer-modal";
 import { createClient } from "@/utils/supabase/client";
 import { CustomerAccount } from "@/types";
-import { Search, Plus, UserCheck, ShieldAlert, Edit2, Ban, CheckCircle2 } from "lucide-react";
+import { Search, Plus, Edit2, Ban, CheckCircle2 } from "lucide-react";
 
 export default function AdminCustomersPage() {
   const [customers, setCustomers] = useState<CustomerAccount[]>([]);
@@ -16,11 +16,9 @@ export default function AdminCustomersPage() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCustomer, setEditingCustomer] = useState<CustomerAccount | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     async function fetchTenants() {
-      setIsLoading(true);
       try {
         const supabase = createClient();
         const { data: orgs } = await supabase
@@ -55,10 +53,8 @@ export default function AdminCustomersPage() {
         } else {
           setCustomers([]);
         }
-      } catch (err) {
+      } catch {
         // Safe production fallback
-      } finally {
-        setIsLoading(false);
       }
     }
 

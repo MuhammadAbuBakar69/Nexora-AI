@@ -1,9 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { Menu, ShieldAlert, Bell, Search, ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Menu, ShieldAlert } from "lucide-react";
 import { useDashboard } from "@/lib/dashboard-context";
 
 interface AdminHeaderProps {

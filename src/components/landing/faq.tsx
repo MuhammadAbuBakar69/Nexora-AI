@@ -16,21 +16,24 @@ export function FaqSection() {
     >
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-slate-700 shadow-2xs mb-4">
+            <span>Common Questions</span>
+          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
             {SITE_TEXT.faq.heading}
           </h2>
-          <p className="mt-3.5 text-base font-medium text-slate-600 leading-[1.65]">
+          <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.faq.subtitle}
           </p>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
                 key={idx}
-                className="rounded-2xl bg-white border border-slate-200/80 overflow-hidden shadow-2xs transition-colors"
+                className="rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/95 overflow-hidden shadow-[0_12px_32px_rgba(15,23,42,0.05)] hover:border-slate-300 transition-colors"
               >
                 <button
                   type="button"

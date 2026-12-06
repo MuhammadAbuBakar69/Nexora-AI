@@ -1,7 +1,6 @@
 import React from "react";
 import { asset } from "@/lib/asset";
-import Link from "next/link";
-import { ArrowRight, Home, Terminal } from "lucide-react";
+import { Home, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {

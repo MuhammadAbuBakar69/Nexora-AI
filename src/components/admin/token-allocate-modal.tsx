@@ -5,7 +5,7 @@ import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CustomerAccount } from "@/types";
-import { Coins, Zap, ShieldAlert, ArrowRight } from "lucide-react";
+import { Coins } from "lucide-react";
 
 interface TokenAllocateModalProps {
   isOpen: boolean;
@@ -23,7 +23,6 @@ export function TokenAllocateModal({
   onUpdateAllocation,
 }: TokenAllocateModalProps) {
   const [allocationInput, setAllocationInput] = useState("100000000");
-  const [quotaCeilingMode, setQuotaCeilingMode] = useState<"hard" | "soft">("hard");
 
   useEffect(() => {
     if (customer) {

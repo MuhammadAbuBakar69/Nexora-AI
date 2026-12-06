@@ -2,8 +2,7 @@
 
 import React, { useState } from "react";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
-import { Button } from "@/components/ui/button";
-import { Boxes, Zap, Terminal, Copy, Check, ArrowRight, Video, Sparkles, Cpu } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 
 interface GatewayModel {
   id: string;

@@ -12,10 +12,8 @@ export default function AdminSubscriptionsPage() {
   const [subscriptions, setSubscriptions] = useState<any[]>([]);
   const [transactions, setTransactions] = useState<any[]>([]);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const loadSubscriptions = async () => {
-    setIsLoading(true);
     try {
       const supabase = createClient();
       const [{ data: subs }, { data: txs }] = await Promise.all([
@@ -34,8 +32,6 @@ export default function AdminSubscriptionsPage() {
       if (txs) setTransactions(txs);
     } catch {
       // Safe fallback
-    } finally {
-      setIsLoading(false);
     }
   };
 

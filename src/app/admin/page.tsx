@@ -13,12 +13,9 @@ import {
   Users2,
   Coins,
   Activity,
-  CreditCard,
   Plus,
   ArrowRight,
   ShieldCheck,
-  Server,
-  Layers,
 } from "lucide-react";
 import { CustomerAccount } from "@/types";
 
@@ -28,11 +25,9 @@ export default function AdminOverviewPage() {
   const [activeKeysCount, setActiveKeysCount] = useState<number>(0);
   const [auditLogs, setAuditLogs] = useState<any[]>([]);
   const [isCustomerModalOpen, setIsCustomerModalOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   useEffect(() => {
     async function fetchAdminData() {
-      setIsLoading(true);
       try {
         const supabase = createClient();
 
@@ -89,10 +84,8 @@ export default function AdminOverviewPage() {
         } else {
           setCustomers([]);
         }
-      } catch (err) {
+      } catch {
         // Safe production fallback
-      } finally {
-        setIsLoading(false);
       }
     }
 
