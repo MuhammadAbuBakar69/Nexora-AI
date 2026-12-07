@@ -23,11 +23,13 @@ export async function POST(request: Request) {
     const env = process.env.SAFEPAY_ENV?.trim() === "production" ? "production" : "sandbox";
 
     if (!apiKey || !secretKey) {
+      const locationHint = process.env.VERCEL
+        ? "Vercel Project Settings -> Environment Variables (and redeploy)"
+        : ".env.local (and restart your dev server)";
       return NextResponse.json(
         {
           code: "GATEWAY_NOT_CONFIGURED",
-          error:
-            "Safepay API keys are not configured yet. Add SAFEPAY_API_KEY and SAFEPAY_SECRET_KEY in .env.local to enable live/sandbox card & Raast checkout.",
+          error: `Safepay API keys are not configured yet. Add SAFEPAY_API_KEY and SAFEPAY_SECRET_KEY in ${locationHint} to enable live/sandbox card & Raast checkout.`,
         },
         { status: 503 }
       );
