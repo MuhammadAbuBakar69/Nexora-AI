@@ -32,12 +32,12 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: [
-      { url: `${basePath}/favicon.svg?v=3`, type: "image/svg+xml" },
-      { url: `${basePath}/favicon.png?v=3`, type: "image/png" },
-      { url: `${basePath}/favicon.ico?v=3` },
+      { url: `${basePath}/favicon.ico?v=4` },
+      { url: `${basePath}/favicon.png?v=4`, type: "image/png" },
+      { url: `${basePath}/favicon.svg?v=4`, type: "image/svg+xml" },
     ],
-    shortcut: `${basePath}/favicon.svg?v=3`,
-    apple: `${basePath}/logo-icon.png?v=3`,
+    shortcut: `${basePath}/favicon.ico?v=4`,
+    apple: `${basePath}/apple-icon.png?v=4`,
   },
 };
 

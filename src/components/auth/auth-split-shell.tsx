@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 import { Eye, EyeOff, Globe } from "lucide-react";
-import { NexoraBrandLogo, NexoraLogoGlyph } from "@/components/layout/nexora-logo";
+import { NexoraBrandLogo, NexoraLogoMark } from "@/components/layout/nexora-logo";
 
 /** Shared minimal soft-surface input class matching the auth layout aesthetic. */
 export const AUTH_INPUT_CLASS =
@@ -213,9 +213,9 @@ export function AuthSplitShell({
                           repeat: Infinity,
                           ease: "easeInOut",
                         }}
-                        className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#5B87FF] to-[#2F5BFF] border border-white/40 shadow-[0_20px_36px_-8px_rgba(37,79,235,0.6),0_6px_0_#2044C8] flex items-center justify-center text-white"
+                        className="w-20 h-20 rounded-2xl bg-white/95 border border-white shadow-[0_20px_36px_-8px_rgba(15,23,42,0.35),0_6px_0_rgba(30,34,38,0.18)] flex items-center justify-center p-1.5"
                       >
-                        <NexoraLogoGlyph className="w-9 h-9 text-white" />
+                        <NexoraLogoMark size="lg" className="w-full h-full" />
                       </motion.div>
                     );
                   }

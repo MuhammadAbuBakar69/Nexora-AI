@@ -1,82 +1,71 @@
 import React from "react";
 import { cn } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
 export interface NexoraLogoMarkProps {
-  /** Pixel box preset for the square rounded brand badge. */
+  /** Pixel box preset for the square brand icon. */
   size?: "xs" | "sm" | "md" | "lg";
   className?: string;
 }
 
-const SIZE_CLASSES: Record<NonNullable<NexoraLogoMarkProps["size"]>, string> = {
-  xs: "w-5 h-5 rounded-md",
-  sm: "w-7 h-7 rounded-lg",
-  md: "w-8 h-8 rounded-xl",
-  lg: "w-10 h-10 rounded-xl",
+const ICON_SIZE_CLASSES: Record<NonNullable<NexoraLogoMarkProps["size"]>, string> = {
+  xs: "w-5 h-5",
+  sm: "w-7 h-7",
+  md: "w-8 h-8",
+  lg: "w-10 h-10",
+};
+
+const LOGO_HEIGHT_CLASSES: Record<"sm" | "md" | "lg", string> = {
+  sm: "h-6 w-auto",
+  md: "h-8 w-auto",
+  lg: "h-10 w-auto",
 };
 
 /**
- * Pure geometric Nexora "N" + orbital node mark shared across the marketing
- * site, auth screens, dashboards, and browser favicon.
+ * Exact uploaded isometric "N" brand icon used everywhere an icon-only mark is needed.
  */
 export function NexoraLogoGlyph({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
+    <img
+      src={asset("/logo-icon.png")}
+      alt=""
       aria-hidden="true"
-      className={cn("w-4 h-4", className)}
-    >
-      {/* Clean architectural N monogram */}
-      <path
-        d="M6.25 18V6L17.75 18V6"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="17.75" cy="6" r="1.5" fill="currentColor" />
-    </svg>
+      decoding="async"
+      className={cn("object-contain", className)}
+    />
   );
 }
 
 /**
- * Cobalt-blue rounded brand tile holding the Nexora geometric emblem.
+ * Square brand icon holding the exact uploaded isometric "N" favicon artwork.
  */
 export function NexoraLogoMark({ size = "md", className }: NexoraLogoMarkProps) {
-  const iconSizeClass =
-    size === "xs"
-      ? "w-3 h-3"
-      : size === "sm"
-        ? "w-4 h-4"
-        : size === "lg"
-          ? "w-5 h-5"
-          : "w-[18px] h-[18px]";
-
   return (
-    <span
+    <img
+      src={asset("/logo-icon.png")}
+      alt="Nexora AI"
+      decoding="async"
       className={cn(
-        "inline-flex items-center justify-center shrink-0 bg-gradient-to-br from-[#4F7BFF] to-[#2557F5] text-white shadow-[0_6px_14px_-4px_rgba(37,87,245,0.48),inset_0_1px_0_rgba(255,255,255,0.28)]",
-        SIZE_CLASSES[size],
+        "inline-block shrink-0 object-contain select-none",
+        ICON_SIZE_CLASSES[size],
         className
       )}
-    >
-      <NexoraLogoGlyph className={iconSizeClass} />
-    </span>
+    />
   );
 }
 
 export interface NexoraBrandLogoProps {
-  /** Use light text on dark backgrounds (e.g. root admin sidebar). */
+  /** Use light container pill on dark backgrounds (e.g. root admin sidebar). */
   variant?: "light" | "dark";
   size?: "sm" | "md" | "lg";
-  /** Optional micro-label below the brand name, such as "Enterprise". */
+  /** Optional micro-label beside the brand logo, such as "Enterprise". */
   subtitle?: string;
   className?: string;
 }
 
 /**
- * Unified Nexora AI brand lockup used consistently across navigation bars,
- * mobile drawer, footer, auth screens, and customer/admin dashboards.
+ * Unified Nexora AI logo lockup using the exact uploaded logo asset across
+ * navigation bars, mobile drawer, footer, auth screens, and dashboards.
  */
 export function NexoraBrandLogo({
   variant = "light",
@@ -84,44 +73,36 @@ export function NexoraBrandLogo({
   subtitle,
   className,
 }: NexoraBrandLogoProps) {
-  const titleColor = variant === "dark" ? "text-white" : "text-[#0F172A]";
-  const accentColor = variant === "dark" ? "text-sky-400" : "text-[#2557F5]";
-  const subColor = variant === "dark" ? "text-slate-400" : "text-slate-400";
-  const textSize =
-    size === "sm"
-      ? "text-[15px]"
-      : size === "lg"
-        ? "text-lg"
-        : "text-[16px]";
-
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <NexoraLogoMark
-        size={size}
-        className="transition-transform duration-200 group-hover:scale-105"
-      />
-      <span className="flex flex-col leading-none">
+      <span
+        className={cn(
+          "inline-flex items-center shrink-0",
+          variant === "dark" && "rounded-lg bg-white px-2 py-1 shadow-2xs"
+        )}
+      >
+        <img
+          src={asset("/logo-full.png")}
+          alt="nexora AI"
+          decoding="async"
+          className={cn(
+            "block object-contain transition-transform duration-200 group-hover:scale-[1.02]",
+            LOGO_HEIGHT_CLASSES[size]
+          )}
+        />
+      </span>
+      {subtitle && (
         <span
           className={cn(
-            "font-extrabold tracking-[-0.03em] inline-flex items-baseline gap-1",
-            textSize,
-            titleColor
+            "text-[9px] font-bold uppercase tracking-[0.16em] px-2 py-0.5 rounded-md border",
+            variant === "dark"
+              ? "border-slate-700 bg-slate-800 text-slate-300"
+              : "border-slate-200/90 bg-white text-slate-500"
           )}
         >
-          <span>Nexora</span>
-          <span className={cn("font-extrabold", accentColor)}>AI</span>
+          {subtitle}
         </span>
-        {subtitle && (
-          <span
-            className={cn(
-              "text-[9px] font-bold uppercase tracking-[0.16em] mt-0.5",
-              subColor
-            )}
-          >
-            {subtitle}
-          </span>
-        )}
-      </span>
+      )}
     </span>
   );
 }
