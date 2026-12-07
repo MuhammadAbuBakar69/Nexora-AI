@@ -18,9 +18,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please sign in to initiate checkout." }, { status: 401 });
     }
 
-    const apiKey = process.env.SAFEPAY_API_KEY?.trim();
-    const secretKey = process.env.SAFEPAY_SECRET_KEY?.trim();
-    const env = process.env.SAFEPAY_ENV?.trim() === "production" ? "production" : "sandbox";
+    const cleanEnv = (val?: string) => val?.trim().replace(/^["']|["']$/g, "");
+    const apiKey = cleanEnv(process.env.SAFEPAY_API_KEY);
+    const secretKey = cleanEnv(process.env.SAFEPAY_SECRET_KEY);
+    const env = cleanEnv(process.env.SAFEPAY_ENV)?.toLowerCase() === "production" ? "production" : "sandbox";
 
     if (!apiKey || !secretKey) {
       const locationHint = process.env.VERCEL
@@ -86,11 +87,24 @@ export async function POST(request: Request) {
     const tracker = initData?.data?.token;
 
     if (!initRes.ok || !tracker) {
+      const errorList = Array.isArray(initData?.status?.errors)
+        ? initData.status.errors
+            .map((item: unknown) =>
+              typeof item === "string"
+                ? item
+                : typeof item === "object" && item && "message" in item
+                  ? String((item as { message: unknown }).message)
+                  : JSON.stringify(item)
+            )
+            .filter(Boolean)
+            .join("; ")
+        : "";
+      const detail = [initData?.status?.message, errorList].filter(Boolean).join(" — ");
       return NextResponse.json(
         {
           error:
-            initData?.status?.message ||
-            "Safepay rejected the checkout initialization request.",
+            detail ||
+            `Safepay rejected the checkout initialization request (HTTP ${initRes.status}).`,
         },
         { status: 502 }
       );
