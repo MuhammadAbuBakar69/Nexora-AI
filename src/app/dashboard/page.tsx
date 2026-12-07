@@ -105,7 +105,8 @@ export default function CustomerDashboardOverview() {
   const [keysList, setKeysList] = useState<ApiKey[]>([]);
   const [allocatedTokens, setAllocatedTokens] = useState<number>(0);
   const [consumedTokens, setConsumedTokens] = useState<number>(0);
-  const [currentPlan, setCurrentPlan] = useState<string>("Starter Tier");
+  const [currentPlan, setCurrentPlan] = useState<string>("No Active Plan");
+  const [canCreateKeys, setCanCreateKeys] = useState<boolean>(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [activeSlotIdx, setActiveSlotIdx] = useState<number>(1);
   const [feedbackPage, setFeedbackPage] = useState<number>(0);
@@ -120,7 +121,8 @@ export default function CustomerDashboardOverview() {
         } = await supabase.auth.getUser();
 
         if (user) {
-          const [{ data: keys }, { data: quotas }, { data: sub }] =
+          const nowIso = new Date().toISOString();
+          const [{ data: keys }, { data: quotas }, { data: sub }, { data: adminRole }] =
             await Promise.all([
               supabase
                 .from("api_keys")
@@ -128,12 +130,20 @@ export default function CustomerDashboardOverview() {
                 .order("created_at", { ascending: false }),
               supabase
                 .from("quota_allocations")
-                .select("tokens_allocated, tokens_used")
+                .select("tokens_allocated, tokens_used, period_end")
+                .gt("period_end", nowIso)
                 .order("created_at", { ascending: false }),
               supabase
                 .from("subscriptions")
-                .select("plan, status")
+                .select("plan, status, current_period_end")
                 .eq("status", "active")
+                .gt("current_period_end", nowIso)
+                .maybeSingle(),
+              supabase
+                .from("user_roles")
+                .select("role")
+                .eq("user_id", user.id)
+                .eq("role", "admin")
                 .maybeSingle(),
             ]);
 
@@ -154,11 +164,12 @@ export default function CustomerDashboardOverview() {
             );
           }
 
+          let totalAllocated = 0;
           if (quotas && quotas.length > 0) {
-            const totalAllocated = quotas.reduce(
-              (acc, curr) => acc + (Number(curr.tokens_allocated) || 0),
-              0
-            );
+              totalAllocated = quotas.reduce(
+                (acc, curr) => acc + (Number(curr.tokens_allocated) || 0),
+                0
+              );
             const totalUsed = quotas.reduce(
               (acc, curr) => acc + (Number(curr.tokens_used) || 0),
               0
@@ -167,19 +178,26 @@ export default function CustomerDashboardOverview() {
             setConsumedTokens(totalUsed);
           }
 
-          if (sub?.plan) {
-            setCurrentPlan(
-              `${sub.plan.charAt(0).toUpperCase() + sub.plan.slice(1)} Tier`
-            );
+            const hasSub = Boolean(sub?.plan);
+            setCanCreateKeys(Boolean(adminRole) || hasSub || totalAllocated > 0);
+
+            if (hasSub && sub?.plan) {
+              setCurrentPlan(
+                `${sub.plan.charAt(0).toUpperCase() + sub.plan.slice(1)} Tier`
+              );
+            } else if (totalAllocated > 0) {
+              setCurrentPlan("Allocated Quota");
+            } else {
+              setCurrentPlan("No Active Plan");
+            }
           }
+        } catch {
+          // Safe production zero-state
         }
-      } catch {
-        // Safe production zero-state
       }
-    }
 
     fetchDashboardState();
-  }, []);
+    }, []);
 
   const handleKeyCreated = (newKey: ApiKey) => {
     setKeysList((prev) => [newKey, ...prev]);
@@ -236,13 +254,22 @@ export default function CustomerDashboardOverview() {
         searchValue={searchQuery}
         onSearchChange={setSearchQuery}
         actionButton={
-          <button
-            type="button"
-            onClick={() => setIsKeyModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-slate-50 border border-slate-200/80 shadow-2xs px-4 py-2 text-xs font-semibold text-slate-900 transition-colors cursor-pointer"
-          >
-            <span>Add New →</span>
-          </button>
+          canCreateKeys ? (
+      <button
+        type="button"
+        onClick={() => setIsKeyModalOpen(true)}
+        className="inline-flex items-center gap-2 rounded-full bg-white hover:bg-slate-50 border border-slate-200/80 shadow-2xs px-4 py-2 text-xs font-semibold text-slate-900 transition-colors cursor-pointer"
+      >
+        <span>Add New →</span>
+      </button>
+      ) : (
+      <Link
+        href="/dashboard/billing"
+        className="inline-flex items-center gap-2 rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white shadow-xs px-4 py-2 text-xs font-semibold transition-colors"
+      >
+        <span>Buy API Plan →</span>
+      </Link>
+      )
         }
       />
 
@@ -534,16 +561,27 @@ export default function CustomerDashboardOverview() {
                 <div className="py-7 text-center space-y-2.5 bg-[#F7F7FA] rounded-xl px-4">
                   <Key className="w-5 h-5 text-slate-400 mx-auto" />
                   <p className="text-xs font-semibold text-slate-800">
-                    No keys provisioned yet
+                    {canCreateKeys
+                      ? "No keys provisioned yet"
+                      : "Purchase a plan to create keys"}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setIsKeyModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white text-[11px] font-semibold px-3.5 py-1.5 cursor-pointer transition-colors"
-                  >
-                    <Plus className="w-3 h-3" />
-                    <span>Create API Key</span>
-                  </button>
+                  {canCreateKeys ? (
+                    <button
+                      type="button"
+                      onClick={() => setIsKeyModalOpen(true)}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white text-[11px] font-semibold px-3.5 py-1.5 cursor-pointer transition-colors"
+                    >
+                      <Plus className="w-3 h-3" />
+                      <span>Create API Key</span>
+                    </button>
+                  ) : (
+                    <Link
+                      href="/dashboard/billing"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white text-[11px] font-semibold px-3.5 py-1.5 transition-colors"
+                    >
+                      <span>Purchase API Plan →</span>
+                    </Link>
+                  )}
                 </div>
               ) : (
                 <div className="space-y-1">
@@ -713,8 +751,8 @@ export default function CustomerDashboardOverview() {
                   type="button"
                   onClick={() => setActiveMonthIdx(idx)}
                   className={`px-2.5 py-1 rounded-full transition-colors cursor-pointer ${activeMonthIdx === idx
-                      ? "bg-[#EFEFF3] text-[#111111] font-semibold"
-                      : "text-slate-400 hover:text-slate-700"
+                    ? "bg-[#EFEFF3] text-[#111111] font-semibold"
+                    : "text-slate-400 hover:text-slate-700"
                     }`}
                 >
                   {m.month}

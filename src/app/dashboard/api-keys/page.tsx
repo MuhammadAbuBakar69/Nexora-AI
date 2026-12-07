@@ -1,17 +1,21 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { ApiKeyModal } from "@/components/dashboard/api-key-modal";
 import { ApiKey } from "@/types";
 import { formatDate } from "@/lib/utils";
-import { Plus, Key, Shield } from "lucide-react";
+import { Plus, Key, Shield, Lock, ArrowRight, Clock } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 
 export default function ApiKeysPage() {
   const [keys, setKeys] = useState<ApiKey[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [canCreateKeys, setCanCreateKeys] = useState(false);
+  const [hasPendingPayment, setHasPendingPayment] = useState(false);
+  const [planLabel, setPlanLabel] = useState("No Active Plan");
   const [actionError, setActionError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -22,10 +26,58 @@ export default function ApiKeysPage() {
         const { data: { user } } = await supabase.auth.getUser();
 
         if (user) {
-          const { data } = await supabase
-            .from("api_keys")
-            .select("*")
-            .order("created_at", { ascending: false });
+          const nowIso = new Date().toISOString();
+          const [
+            { data },
+            { data: activeSub },
+            { data: activeQuotas },
+            { data: pendingTx },
+            { data: adminRole },
+          ] = await Promise.all([
+            supabase
+              .from("api_keys")
+              .select("*")
+              .order("created_at", { ascending: false }),
+            supabase
+              .from("subscriptions")
+              .select("plan, status, current_period_end")
+              .eq("status", "active")
+              .gt("current_period_end", nowIso)
+              .maybeSingle(),
+            supabase
+              .from("quota_allocations")
+              .select("tokens_allocated, period_end")
+              .gt("period_end", nowIso),
+            supabase
+              .from("payment_transactions")
+              .select("id, status")
+              .in("status", ["pending_verification", "pending"])
+              .limit(1)
+              .maybeSingle(),
+            supabase
+              .from("user_roles")
+              .select("role")
+              .eq("user_id", user.id)
+              .eq("role", "admin")
+              .maybeSingle(),
+          ]);
+
+          const allocated = (activeQuotas || []).reduce(
+            (sum, q) => sum + Math.max(0, Number(q.tokens_allocated || 0)),
+            0
+          );
+          const isAdmin = Boolean(adminRole);
+          const hasSub = Boolean(activeSub?.plan);
+
+          setCanCreateKeys(isAdmin || hasSub || allocated > 0);
+          setHasPendingPayment(Boolean(pendingTx));
+          setPlanLabel(
+            hasSub && activeSub?.plan
+              ? `${activeSub.plan.charAt(0).toUpperCase() + activeSub.plan.slice(1)} Tier`
+              : allocated > 0
+                ? "Allocated Quota"
+                : "No Active Plan"
+          );
 
           if (data && data.length > 0) {
             setKeys(
@@ -90,14 +142,25 @@ export default function ApiKeysPage() {
         title="API Credentials"
         subtitle="Provision, rotate, and revoke customer keys for the Nexora Gateway"
         actionButton={
-          <button
-            type="button"
-            onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white px-4 py-2 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Create API Key</span>
-          </button>
+          !isLoading &&
+      (canCreateKeys ? (
+      <button
+        type="button"
+        onClick={() => setIsModalOpen(true)}
+        className="inline-flex items-center gap-1.5 rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white px-4 py-2 text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+      >
+        <Plus className="w-3.5 h-3.5" />
+        <span>Create API Key</span>
+      </button>
+      ) : (
+      <Link
+        href="/dashboard/billing"
+        className="inline-flex items-center gap-1.5 rounded-full bg-[#111111] hover:bg-slate-800 text-white px-4 py-2 text-xs font-semibold shadow-xs transition-colors"
+      >
+        <span>Buy API Plan</span>
+        <ArrowRight className="w-3.5 h-3.5" />
+      </Link>
+      ))
         }
       />
 
@@ -105,6 +168,41 @@ export default function ApiKeysPage() {
         {actionError && (
           <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
             {actionError}
+          </div>
+        )}
+
+        {/* Active Plan Gate Notice when Unpaid */}
+        {!isLoading && !canCreateKeys && (
+          <div className="p-5 rounded-2xl bg-amber-50/90 border border-amber-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3.5">
+              <div className="w-9 h-9 rounded-full bg-amber-100 border border-amber-300/70 text-amber-800 flex items-center justify-center shrink-0">
+                {hasPendingPayment ? (
+                  <Clock className="w-4 h-4" />
+                ) : (
+                  <Lock className="w-4 h-4" />
+                )}
+              </div>
+              <div className="text-xs">
+                <h4 className="font-bold text-slate-900">
+                  {hasPendingPayment
+                    ? "Payment Verification Pending"
+                    : "API Key Generation Locked — Plan Required"}
+                </h4>
+                <p className="text-slate-600 mt-0.5 leading-relaxed max-w-2xl">
+                  {hasPendingPayment
+                    ? "We received your payment submission. Once an administrator approves it (or your gateway webhook confirms settlement), API key generation will unlock automatically."
+                    : `Your workspace (${planLabel}) currently has 0 allocated tokens. Purchase a Starter, Growth, or Enterprise plan in Billing & Quotas before generating secret API keys.`}
+                </p>
+              </div>
+            </div>
+
+            <Link
+              href="/dashboard/billing"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white text-xs font-semibold px-4 py-2.5 shrink-0 shadow-xs transition-colors"
+            >
+              <span>{hasPendingPayment ? "View Payment Status" : "Purchase API Plan"}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
         )}
         {/* Security Standard Notice */}
@@ -140,22 +238,38 @@ export default function ApiKeysPage() {
           ) : keys.length === 0 ? (
             <div className="py-16 px-4 text-center flex flex-col items-center justify-center">
               <div className="w-12 h-12 rounded-2xl bg-[#F7F7FA] flex items-center justify-center text-slate-400 mb-3">
-                <Key className="w-5 h-5" />
+                {canCreateKeys ? <Key className="w-5 h-5" /> : <Lock className="w-5 h-5 text-amber-600" />}
               </div>
               <h3 className="text-sm font-semibold text-[#111111]">
-                No API Credentials Provisioned Yet
+                {canCreateKeys
+                  ? "No API Credentials Provisioned Yet"
+                  : "Purchase an API Plan to Generate Keys"}
               </h3>
               <p className="text-xs text-slate-500 max-w-md mt-1 mb-6 leading-relaxed">
-                Generate an API key to connect your application to Gemini, Veo, Claude, and GPT models via the Nexora Anycast Edge Router.
+                {canCreateKeys
+                  ? "Generate an API key to connect your application to Gemini, Veo, Claude, and GPT models via the Nexora Anycast Edge Router."
+                  : hasPendingPayment
+                    ? "Your payment is pending confirmation. Once approved, you can return here to provision secret API keys."
+                    : "Customers must have an active plan or allocated token quota before generating live API credentials."}
               </p>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white text-xs font-semibold px-5 py-2.5 cursor-pointer transition-colors"
-              >
-                <Plus className="w-4 h-4" />
-                Provision Your First API Key
-              </button>
+              {canCreateKeys ? (
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(true)}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white text-xs font-semibold px-5 py-2.5 cursor-pointer transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
+                  Provision Your First API Key
+                </button>
+              ) : (
+                <Link
+                  href="/dashboard/billing"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#E35D3E] hover:bg-[#cf5134] text-white text-xs font-semibold px-5 py-2.5 transition-colors"
+                >
+                  <span>{hasPendingPayment ? "Check Billing Status" : "Buy API Plan"}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
             </div>
           ) : (
             <div className="overflow-x-auto">

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId, useState } from "react";
+import Link from "next/link";
 import { Modal } from "@/components/ui/modal";
 import { AlertCircle, AlertTriangle, Check, Copy, Key, Loader2 } from "lucide-react";
 import { ApiKey } from "@/types";
@@ -32,6 +33,7 @@ export function ApiKeyModal({ isOpen, onClose, onKeyCreated }: ApiKeyModalProps)
   const [hasConfirmedSaved, setHasConfirmedSaved] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [billingRedirect, setBillingRedirect] = useState<string | null>(null);
 
   const keyNameId = useId();
   const rateLimitId = useId();
@@ -41,6 +43,7 @@ export function ApiKeyModal({ isOpen, onClose, onKeyCreated }: ApiKeyModalProps)
     if (!name.trim()) return;
 
     setError("");
+    setBillingRedirect(null);
     setIsSubmitting(true);
 
     try {
@@ -57,6 +60,9 @@ export function ApiKeyModal({ isOpen, onClose, onKeyCreated }: ApiKeyModalProps)
       const payload = await response.json().catch(() => ({}));
       if (!response.ok || !payload.key) {
         setError(payload.error || "Failed to generate API key.");
+        if (typeof payload.redirectTo === "string") {
+          setBillingRedirect(payload.redirectTo);
+        }
         return;
       }
 
@@ -83,6 +89,7 @@ export function ApiKeyModal({ isOpen, onClose, onKeyCreated }: ApiKeyModalProps)
     setCopied(false);
     setHasConfirmedSaved(false);
     setError("");
+    setBillingRedirect(null);
     onClose();
   };
 
@@ -109,7 +116,18 @@ export function ApiKeyModal({ isOpen, onClose, onKeyCreated }: ApiKeyModalProps)
           {error && (
             <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-start gap-2.5 text-xs text-rose-700">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600" />
-              <span>{error}</span>
+              <div className="space-y-1.5">
+                <span className="block">{error}</span>
+                {billingRedirect && (
+                  <Link
+                    href={billingRedirect}
+                    onClick={handleFinish}
+                    className="inline-flex items-center font-semibold text-[#E35D3E] hover:underline"
+                  >
+                    Go to Billing &amp; Quotas →
+                  </Link>
+                )}
+              </div>
             </div>
           )}
 
@@ -163,11 +181,10 @@ export function ApiKeyModal({ isOpen, onClose, onKeyCreated }: ApiKeyModalProps)
                 return (
                   <label
                     key={scope.id}
-                    className={`flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer select-none transition-colors text-xs ${
-                      active
+                    className={`flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer select-none transition-colors text-xs ${active
                         ? "border-[#E35D3E]/40 bg-[#FFF5F2] text-[#111111]"
                         : "border-slate-200/80 bg-[#F7F7FA] text-slate-600 hover:bg-slate-100/70"
-                    }`}
+                      }`}
                   >
                     <input
                       type="checkbox"
@@ -227,11 +244,10 @@ export function ApiKeyModal({ isOpen, onClose, onKeyCreated }: ApiKeyModalProps)
               <button
                 type="button"
                 onClick={handleCopy}
-                className={`inline-flex items-center gap-1.5 shrink-0 h-10 px-4 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
-                  copied
+                className={`inline-flex items-center gap-1.5 shrink-0 h-10 px-4 rounded-full text-xs font-semibold transition-colors cursor-pointer ${copied
                     ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                     : "bg-[#111111] hover:bg-slate-800 text-white"
-                }`}
+                  }`}
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? "Copied" : "Copy"}</span>

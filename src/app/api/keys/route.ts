@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { ensureUserOrganization } from "@/lib/supabase/workspace";
+import { getWorkspaceApiEntitlement } from "@/lib/entitlement";
 
 const ALLOWED_SCOPES = new Set([
   "read",
@@ -60,6 +61,27 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: workspaceError || "Organization workspace not found for this account." },
         { status: 400 }
+      );
+    }
+
+    const entitlement = await getWorkspaceApiEntitlement(
+      supabase,
+      organizationId,
+      user.id
+    );
+
+    if (!entitlement.canCreateKeys) {
+      const hasPlanOrQuota =
+        entitlement.hasActiveSubscription || entitlement.allocatedTokens > 0;
+      return NextResponse.json(
+        {
+          error:
+            entitlement.reason ||
+            "Active plan or token quota required to generate API keys.",
+          code: hasPlanOrQuota ? "KEY_LIMIT_REACHED" : "SUBSCRIPTION_REQUIRED",
+          redirectTo: "/dashboard/billing",
+        },
+        { status: 403 }
       );
     }
 

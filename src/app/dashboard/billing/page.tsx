@@ -8,8 +8,8 @@ import { CreditCard, ShieldCheck, Sparkles, ArrowRight } from "lucide-react";
 import { SadaPayCheckoutModal } from "@/components/dashboard/sadapay-checkout-modal";
 
 export default function BillingPage() {
-  const [currentPlan, setCurrentPlan] = useState<string>("Starter Tier");
-  const [planStatus, setPlanStatus] = useState<string>("Active");
+  const [currentPlan, setCurrentPlan] = useState<string>("No Active Plan");
+  const [planStatus, setPlanStatus] = useState<string>("Unpaid");
   const [accessRequests, setAccessRequests] = useState<any[]>([]);
   const [transactions, setTransactions] = useState<any[]>([]);
   const [billingNotice, setBillingNotice] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -21,12 +21,18 @@ export default function BillingPage() {
       const { data: { user } } = await supabase.auth.getUser();
 
       if (user) {
-        const [{ data: sub }, { data: reqs }, { data: txs }] = await Promise.all([
+        const nowIso = new Date().toISOString();
+        const [{ data: sub }, { data: activeQuotas }, { data: reqs }, { data: txs }] = await Promise.all([
           supabase
             .from("subscriptions")
-            .select("plan, status")
+            .select("plan, status, current_period_end")
             .eq("status", "active")
+            .gt("current_period_end", nowIso)
             .maybeSingle(),
+          supabase
+            .from("quota_allocations")
+            .select("tokens_allocated, period_end")
+            .gt("period_end", nowIso),
           supabase
             .from("access_requests")
             .select("*")
@@ -39,9 +45,23 @@ export default function BillingPage() {
             .limit(20),
         ]);
 
+        const totalAllocated = (activeQuotas || []).reduce(
+          (sum, q) => sum + Math.max(0, Number(q.tokens_allocated || 0)),
+          0
+        );
+
         if (sub?.plan) {
           setCurrentPlan(`${sub.plan.charAt(0).toUpperCase() + sub.plan.slice(1)} Tier`);
           setPlanStatus(sub.status || "Active");
+        } else if (totalAllocated > 0) {
+          setCurrentPlan("Allocated Quota");
+          setPlanStatus("Active");
+        } else {
+          setCurrentPlan("No Active Plan");
+          const hasPending = (txs || []).some(
+            (t) => t.status === "pending_verification" || t.status === "pending"
+          );
+          setPlanStatus(hasPending ? "Pending Approval" : "Unpaid");
         }
         if (reqs) setAccessRequests(reqs);
         if (txs) setTransactions(txs);
@@ -148,9 +168,16 @@ export default function BillingPage() {
                 <span className="text-xs font-medium text-slate-400">
                   Current Subscription
                 </span>
-                <span className="text-[10px] rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 font-semibold">
-                  {planStatus.toUpperCase()}
-                </span>
+                  <span
+                    className={`text-[10px] rounded-full border px-2.5 py-0.5 font-semibold ${planStatus.toLowerCase() === "active"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        : planStatus.toLowerCase().includes("pending")
+                          ? "bg-amber-50 text-amber-800 border-amber-200"
+                          : "bg-slate-100 text-slate-600 border-slate-200"
+                      }`}
+                  >
+                    {planStatus.toUpperCase()}
+                  </span>
               </div>
               <h2 className="text-xl font-semibold text-[#111111]">
                 {currentPlan}

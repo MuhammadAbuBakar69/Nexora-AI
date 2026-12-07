@@ -103,7 +103,7 @@ export async function ensureUserOrganization(
 
   let orgInsert = await admin
     .from("organizations")
-    .insert({ name: orgName, slug, plan: "growth" })
+    .insert({ name: orgName, slug, plan: "free" })
     .select("id")
     .single();
 
@@ -111,7 +111,7 @@ export async function ensureUserOrganization(
     slug = buildWorkspaceSlug(user.email, user.id, crypto.randomBytes(2).toString("hex"));
     orgInsert = await admin
       .from("organizations")
-      .insert({ name: orgName, slug, plan: "growth" })
+      .insert({ name: orgName, slug, plan: "free" })
       .select("id")
       .single();
   }
