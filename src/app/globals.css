@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --font-sans: 'Inter';
+  --font-mono: 'JetBrains Mono';
   --bg-primary: #FFFFFF;
   --bg-paper: #FAFBFF;
   --text-primary: #0F172A;
