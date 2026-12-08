@@ -89,15 +89,15 @@ export async function POST(request: Request) {
     if (!initRes.ok || !tracker) {
       const errorList = Array.isArray(initData?.status?.errors)
         ? initData.status.errors
-            .map((item: unknown) =>
-              typeof item === "string"
-                ? item
-                : typeof item === "object" && item && "message" in item
-                  ? String((item as { message: unknown }).message)
-                  : JSON.stringify(item)
-            )
-            .filter(Boolean)
-            .join("; ")
+          .map((item: unknown) =>
+            typeof item === "string"
+              ? item
+              : typeof item === "object" && item && "message" in item
+                ? String((item as { message: unknown }).message)
+                : JSON.stringify(item)
+          )
+          .filter(Boolean)
+          .join("; ")
         : "";
       const detail = [initData?.status?.message, errorList].filter(Boolean).join(" — ");
       return NextResponse.json(
@@ -141,14 +141,15 @@ export async function POST(request: Request) {
 
     const checkoutBase =
       env === "production"
-        ? "https://www.getsafepay.com/components"
-        : "https://sandbox.api.getsafepay.com/components";
+        ?"https://getsafepay.com/checkout"
+        : "https://sandbox.api.getsafepay.com/checkout";
 
     const checkoutUrl =
       `${checkoutBase}?env=${env}` +
       `&beacon=${encodeURIComponent(tracker)}` +
       `&source=custom` +
       `&order_id=${encodeURIComponent(tx.id)}` +
+      `&webhooks=true` +
       `&redirect_url=${encodeURIComponent(redirectUrl)}` +
       `&cancel_url=${encodeURIComponent(cancelUrl)}`;
 
