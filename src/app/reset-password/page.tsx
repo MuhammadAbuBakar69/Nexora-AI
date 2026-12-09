@@ -2,11 +2,12 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { NexoraBrandLogo } from "@/components/layout/nexora-logo";
-import { Lock, Eye, EyeOff, ArrowRight, CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
+import {
+  AuthPasswordInput,
+  AuthSplitShell,
+} from "@/components/auth/auth-split-shell";
 
 /**
  * Password update form reached from the recovery email.
@@ -66,116 +67,120 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-hero-glow blur-3xl pointer-events-none -z-10" />
-
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Link href="/" aria-label="Nexora AI Home" className="inline-flex items-center justify-center mb-6 group">
-          <NexoraBrandLogo size="lg" />
-        </Link>
-        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-          Set a new password
-        </h2>
-        <p className="mt-2 text-xs sm:text-sm text-secondary">
-          Choose a new password for your Nexora console account.
-        </p>
-      </div>
-
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md px-4 sm:px-0">
-        <div className="bg-white py-8 px-6 sm:px-10 border border-border rounded-3xl shadow-float">
-          {isChecking ? (
-            <p className="text-xs text-secondary text-center py-6">
-              Verifying your recovery link…
+              <AuthSplitShell
+                switchPrompt="Back to sign in?"
+                switchLabel="Login"
+                switchHref="/login"
+                headerIcon={<ShieldCheck className="w-5 h-5" />}
+                title="Set a new password"
+                subtitle="Choose a new password for your Nexora AI workspace."
+                showcaseHeadingLine1="Protected Keys &"
+                showcaseHeadingLine2="Zero-Trust Sessions"
+                showcaseDescription="Updating your password rotates active session credentials and safeguards organization API keys and billing settings."
+                showcaseActiveTask="Rotating encrypted HTTP-only session tokens across edge regions"
+              >
+                {isChecking ? (
+                  <div role="status" className="py-8 flex flex-col items-center justify-center gap-3 text-center">
+                    <Loader2 className="w-5 h-5 animate-spin text-slate-500" />
+                    <p className="text-xs font-medium text-slate-500">
+                      Verifying your recovery link…
+                    </p>
+                  </div>
+                ) : isDone ? (
+        <div role="status" className="text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+            <CheckCircle2 className="w-6 h-6" />
+          </div>
+          <div className="space-y-1">
+            <h2 className="text-base font-semibold text-[#0F172A]">
+              Password updated
+            </h2>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Taking you to your workspace…
             </p>
-          ) : isDone ? (
-            <div className="text-center py-4 space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                <CheckCircle2 className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground">
-                Password updated
-              </h3>
-              <p className="text-xs text-secondary leading-relaxed">
-                Taking you to your console…
-              </p>
+          </div>
+        </div>
+      ) : !hasSession ? (
+        <div role="alert" className="text-center space-y-4">
+          <div className="space-y-1.5">
+            <h2 className="text-base font-semibold text-[#0F172A]">
+              This link has expired
+            </h2>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Recovery links can only be used once and expire quickly.
+            </p>
+          </div>
+          <Link
+            href="/forgot-password"
+            className="w-full h-11 rounded-xl bg-[#111111] hover:bg-black text-white text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2"
+          >
+            <span>Request a new link</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      ) : (
+        <>
+          {error && (
+            <div
+              role="alert"
+              className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-medium text-rose-700"
+            >
+              {error}
             </div>
-          ) : !hasSession ? (
-            <div className="text-center py-4 space-y-4">
-              <h3 className="text-lg font-semibold text-foreground">
-                This link has expired
-              </h3>
-              <p className="text-xs text-secondary leading-relaxed">
-                Recovery links can only be used once and expire quickly.
-              </p>
-              <Button href="/forgot-password" variant="outline" size="sm" className="mt-2">
-                Request a new link
-              </Button>
-            </div>
-          ) : (
-            <>
-              {error && (
-                <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">
-                  {error}
-                </div>
+          )}
+
+          <form onSubmit={handleSubmit} method="post" className="space-y-3">
+            <p className="text-[11px] font-medium text-slate-500">
+              Use at least 8 characters for your new password.
+            </p>
+
+            <AuthPasswordInput
+              id="newPassword"
+              label="New password"
+              placeholder="New password (min. 8 characters)"
+              value={password}
+              onChange={(val) => {
+                setPassword(val);
+                if (error) setError("");
+              }}
+              autoComplete="new-password"
+              showPassword={showPassword}
+              onTogglePassword={() => setShowPassword((prev) => !prev)}
+            />
+
+            <AuthPasswordInput
+              id="confirmNewPassword"
+              label="Confirm new password"
+              placeholder="Confirm new password"
+              value={confirmPassword}
+              onChange={(val) => {
+                setConfirmPassword(val);
+                if (error) setError("");
+              }}
+              autoComplete="new-password"
+              showPassword={showPassword}
+            />
+
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full h-11 rounded-xl bg-[#111111] hover:bg-black disabled:opacity-60 text-white text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Updating password...</span>
+                </>
+              ) : (
+                <>
+                  <span>Update Password</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
               )}
-
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-foreground tracking-wide">
-                    New Password
-                  </label>
-                  <Input
-                    id="newPassword"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Minimum 8 characters"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    leftIcon={<Lock className="w-4 h-4" />}
-                    rightIcon={
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="p-1 hover:text-foreground transition-colors"
-                      >
-                        {showPassword ? (
-                          <EyeOff className="w-4 h-4" />
-                        ) : (
-                          <Eye className="w-4 h-4" />
-                        )}
-                      </button>
-                    }
-                    required
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-foreground tracking-wide">
-                    Confirm New Password
-                  </label>
-                  <Input
-                    id="confirmNewPassword"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Re-enter password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    leftIcon={<Lock className="w-4 h-4" />}
-                    required
-                  />
-                </div>
-
-                <Button
-                  type="submit"
-                  className="w-full text-xs font-semibold h-11 mt-2"
-                  isLoading={isLoading}
-                >
-                  Update Password
-                  <ArrowRight className="w-4 h-4 ml-1.5" />
-                </Button>
-              </form>
+            </button>
+          </form>
             </>
           )}
-        </div>
-      </div>
-    </div>
-  );
+        </AuthSplitShell>
+        );
 }
