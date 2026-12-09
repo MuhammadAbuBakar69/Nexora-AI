@@ -14,44 +14,47 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, error, label, helperText, leftIcon, rightIcon, id, ...props }, ref) => {
     return (
-      <div className="w-full space-y-1 font-sans">
-        {label && (
-          <label htmlFor={id} className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#777783]">
-            // {label}
-          </label>
+        <div className="w-full space-y-1.5 font-sans">
+          {label && (
+              <label
+                htmlFor={id}
+                className="block text-xs font-semibold text-slate-700"
+              >
+                {label}
+              </label>
         )}
-        <div className="relative flex items-center">
-          {leftIcon && (
-            <div className="absolute left-3 flex items-center pointer-events-none text-[#777783]">
-              {leftIcon}
-            </div>
+              <div className="relative flex items-center">
+                {leftIcon && (
+                    <div className="absolute left-3.5 flex items-center pointer-events-none text-slate-400">
+                      {leftIcon}
+                    </div>
           )}
-          <input
-            id={id}
-            ref={ref}
-            className={cn(
-              "w-full bg-white border border-[#E2E2DA] px-3 py-2 text-xs font-mono text-[#111111] placeholder:text-[#999990] focus:outline-none focus:border-[#111111] transition-colors",
-              leftIcon && "pl-9",
-              rightIcon && "pr-9",
-              error && "border-rose-500 focus:border-rose-600",
-              className
-            )}
-            {...props}
-          />
-          {rightIcon && (
-            <div className="absolute right-3 flex items-center text-[#777783]">
-              {rightIcon}
-            </div>
+                    <input
+                      id={id}
+                      ref={ref}
+                      className={cn(
+                        "w-full h-10 rounded-xl bg-white border border-slate-200/90 px-3.5 py-2 text-xs sm:text-sm font-medium text-[#111111] placeholder:text-slate-400 focus:outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-900/10 transition-all shadow-2xs",
+                        leftIcon && "pl-10",
+                        rightIcon && "pr-10",
+                        error && "border-rose-400 bg-rose-50/40 focus:border-rose-500 focus:ring-rose-500/15",
+                        className
+                      )}
+                      {...props}
+                    />
+                    {rightIcon && (
+                        <div className="absolute right-3.5 flex items-center text-slate-400">
+                          {rightIcon}
+                        </div>
           )}
-        </div>
+                      </div>
         {error ? (
-          <p className="text-[10px] font-mono text-rose-600">{error}</p>
-        ) : helperText ? (
-          <p className="text-[10px] font-mono text-[#777783]">{helperText}</p>
-        ) : null}
-      </div>
-    );
+          <p className="text-xs font-medium text-rose-600">{error}</p>
+                    ) : helperText ? (
+          <p className="text-xs text-slate-500">{helperText}</p>
+                    ) : null}
+                  </div>
+                );
   }
-);
+                );
 
-Input.displayName = "Input";
+                Input.displayName = "Input";

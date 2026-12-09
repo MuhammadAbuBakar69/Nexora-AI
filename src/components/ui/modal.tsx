@@ -25,7 +25,7 @@ export function Modal({
   description,
   children,
   className,
-  variant = "technical",
+  variant = "portal",
 }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const isOpenRef = useRef(isOpen);
@@ -104,10 +104,10 @@ export function Modal({
           isPortal
             ? "rounded-2xl border border-slate-100 p-6"
             : cn(
-                "border border-[#E2E2DA] p-6",
-                "before:content-['+'] before:absolute before:-top-2.5 before:-left-2.5 before:text-xs before:font-mono before:text-[#999990] before:select-none",
-                "after:content-['+'] after:absolute after:-bottom-2.5 after:-right-2.5 after:text-xs after:font-mono after:text-[#999990] after:select-none"
-              )
+              "border border-[#E2E2DA] p-6",
+              "before:content-['+'] before:absolute before:-top-2.5 before:-left-2.5 before:text-xs before:font-mono before:text-[#999990] before:select-none",
+              "after:content-['+'] after:absolute after:-bottom-2.5 after:-right-2.5 after:text-xs after:font-mono after:text-[#999990] after:select-none"
+            )
         )}
       >
         <div

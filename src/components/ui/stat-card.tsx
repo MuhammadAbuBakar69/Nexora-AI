@@ -28,34 +28,32 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "relative bg-white border border-[#E2E2DA] p-5 font-sans transition-all",
-        "before:content-['+'] before:absolute before:-top-2 before:-left-2 before:text-[10px] before:font-mono before:text-[#999990] before:select-none",
-        "after:content-['+'] after:absolute after:-bottom-2 after:-right-2 after:text-[10px] after:font-mono after:text-[#999990] after:select-none",
+        "rounded-2xl bg-white border border-slate-100 p-5 font-sans shadow-[0_2px_12px_rgba(15,23,42,0.03)] transition-all hover:border-slate-200/90",
         className
       )}
     >
-      <div className="flex items-center justify-between mb-3 border-b border-[#E2E2DA]/60 pb-2">
-        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#777783]">
-          // {title}
-        </span>
-        {icon && (
-          <div className="p-1.5 bg-[#F6F6F3] border border-[#E2E2DA] text-[#111111]">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs font-semibold text-slate-500">
+              {title}
+            </span>
+            {icon && (
+          <div className="w-9 h-9 rounded-full bg-[#F7F7F8] border border-slate-100 flex items-center justify-center text-slate-700 shrink-0">
             {icon}
           </div>
         )}
       </div>
 
-      <div className="flex items-baseline gap-2">
-        <div className="text-2xl sm:text-3xl font-mono font-bold tracking-tight text-[#111111]">
+      <div className="flex items-baseline gap-2.5">
+        <div className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] tabular-nums">
           {value}
         </div>
         {change && (
           <span
             className={cn(
-              "inline-flex items-center text-[10px] font-mono font-bold px-1.5 py-0.5 border",
+              "inline-flex items-center rounded-full text-[11px] font-semibold px-2 py-0.5 border",
               change.isPositive
-                ? "text-emerald-800 bg-emerald-50 border-emerald-300"
-                : "text-rose-800 bg-rose-50 border-rose-300"
+                ? "text-emerald-700 bg-emerald-50 border-emerald-200"
+                : "text-rose-700 bg-rose-50 border-rose-200"
             )}
           >
             {change.isPositive ? (
@@ -69,7 +67,7 @@ export function StatCard({
       </div>
 
       {subtitle && (
-        <p className="text-[11px] font-mono text-[#777783] mt-2 leading-normal">
+        <p className="text-xs text-slate-400 mt-1.5 leading-normal">
           {subtitle}
         </p>
       )}

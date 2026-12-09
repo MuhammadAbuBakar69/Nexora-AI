@@ -15,21 +15,22 @@ export function Badge({
   children,
   ...props
 }: BadgeProps) {
-  const baseStyles = "inline-flex items-center font-mono font-bold uppercase select-none border";
+  const baseStyles =
+    "inline-flex items-center rounded-full font-sans font-semibold select-none border capitalize";
 
   const sizeStyles = {
-    sm: "text-[9px] px-1.5 py-0.5 tracking-wider",
-    md: "text-[10px] px-2 py-0.5 tracking-wider",
+    sm: "text-[11px] px-2.5 py-0.5",
+    md: "text-xs px-3 py-0.5",
   };
 
   const variantStyles = {
-    default: "bg-[#F6F6F3] text-[#333333] border-[#E2E2DA]",
-    violet: "bg-[#F4F0FF] text-[#5533FF] border-[#D4C4FF]",
-    blue: "bg-[#EEF4FF] text-[#1D4ED8] border-[#BFDBFE]",
-    success: "bg-[#EDFCF2] text-[#15803D] border-[#BBF7D0]",
-    warning: "bg-[#FEFCE8] text-[#A16207] border-[#FEF08A]",
-    danger: "bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]",
-    outline: "bg-transparent text-[#555562] border-[#E2E2DA]",
+    default: "bg-slate-100 text-slate-700 border-slate-200/80",
+    violet: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    blue: "bg-sky-50 text-sky-700 border-sky-200",
+    success: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    warning: "bg-amber-50 text-amber-800 border-amber-200",
+    danger: "bg-rose-50 text-rose-700 border-rose-200",
+    outline: "bg-white text-slate-600 border-slate-200",
   };
 
   return (

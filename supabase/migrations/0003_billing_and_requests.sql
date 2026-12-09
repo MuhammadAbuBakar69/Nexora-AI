@@ -34,10 +34,12 @@ create trigger access_requests_set_updated_at
 
 alter table public.access_requests enable row level security;
 
+drop policy if exists access_requests_select_org_or_admin on public.access_requests;
 create policy access_requests_select_org_or_admin
   on public.access_requests for select to authenticated
   using (organization_id = (select public.current_org_id()) or (select public.is_admin()));
 
+drop policy if exists access_requests_insert_own_org on public.access_requests;
 create policy access_requests_insert_own_org
   on public.access_requests for insert to authenticated
   with check (
@@ -46,6 +48,7 @@ create policy access_requests_insert_own_org
     and status = 'pending'
   );
 
+drop policy if exists access_requests_admin_update on public.access_requests;
 create policy access_requests_admin_update
   on public.access_requests for update to authenticated
   using ((select public.is_admin()))
@@ -88,10 +91,12 @@ create trigger payment_transactions_set_updated_at
 
 alter table public.payment_transactions enable row level security;
 
+drop policy if exists payment_transactions_select_org_or_admin on public.payment_transactions;
 create policy payment_transactions_select_org_or_admin
   on public.payment_transactions for select to authenticated
   using (organization_id = (select public.current_org_id()) or (select public.is_admin()));
 
+drop policy if exists payment_transactions_insert_own_org on public.payment_transactions;
 create policy payment_transactions_insert_own_org
   on public.payment_transactions for insert to authenticated
   with check (
@@ -100,6 +105,7 @@ create policy payment_transactions_insert_own_org
     and status in ('pending', 'pending_verification')
   );
 
+drop policy if exists payment_transactions_admin_update on public.payment_transactions;
 create policy payment_transactions_admin_update
   on public.payment_transactions for update to authenticated
   using ((select public.is_admin()))

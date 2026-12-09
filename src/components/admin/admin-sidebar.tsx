@@ -1,23 +1,24 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { NexoraBrandLogo } from "@/components/layout/nexora-logo";
 import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard,
-  Users2,
-  Key,
+  ArrowLeft,
   Coins,
-  LineChart,
-  HardDrive,
   CreditCard,
   FileText,
-  Settings,
-  ArrowLeft,
+  HardDrive,
+  Key,
+  LayoutDashboard,
+  LineChart,
   Server,
+  Settings,
+  Users2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { NexoraBrandLogo } from "@/components/layout/nexora-logo";
+import { SignOutButton } from "@/components/auth/sign-out-button";
 import { createClient } from "@/utils/supabase/client";
 
 interface AdminSidebarProps {
@@ -32,11 +33,13 @@ export function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
     async function loadAdminUser() {
       try {
         const supabase = createClient();
-        const { data: { user } } = await supabase.auth.getUser();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
         if (user?.email) {
           setAdminEmail(user.email);
         }
-      } catch (err) {
+      } catch {
         // Safe fallback
       }
     }
@@ -53,76 +56,108 @@ export function AdminSidebar({ onCloseMobile }: AdminSidebarProps) {
     { name: "Cloud Storage", href: "/admin/storage", icon: HardDrive },
     { name: "Subscriptions", href: "/admin/subscriptions", icon: CreditCard },
     { name: "Audit Logs", href: "/admin/audit-logs", icon: FileText },
-    { name: "Admin Settings", href: "/admin/settings", icon: Settings },
   ];
 
   return (
-    <aside className="w-64 bg-[#0E0E14] text-white border-r border-[#22222E] h-full flex flex-col justify-between select-none font-mono text-xs">
-      <div>
-        {/* Brand Logo & Admin Badge in CAD Drafting Style */}
-        <div className="h-16 flex items-center justify-between px-5 border-b border-[#22222E] bg-[#14141C]">
-          <Link href="/admin" aria-label="Nexora AI Admin" className="group flex items-center">
-            <NexoraBrandLogo variant="dark" size="sm" />
-          </Link>
-          <span className="px-1.5 py-0.5 text-[8px] font-bold uppercase bg-rose-950 text-rose-300 border border-rose-800">
-            ROOT
-          </span>
-        </div>
+            <aside className="w-64 bg-white border-r border-slate-100 h-full flex flex-col justify-between px-4 py-6 select-none font-sans">
+              <div className="space-y-6 overflow-y-auto pr-0.5">
+                {/* Unified Brand Header */}
+                <div className="flex items-center justify-between px-2">
+                  <Link
+                    href="/admin"
+                    aria-label="Nexora AI Admin Home"
+                    className="flex items-center group"
+                    onClick={onCloseMobile}
+                  >
+                    <NexoraBrandLogo size="md" />
+                  </Link>
+                    <span className="rounded-full bg-rose-50 border border-rose-200 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-700">
+                      Admin
+                    </span>
+                </div>
 
-        {/* Status Pill */}
-        <div className="px-4 py-2.5 border-b border-[#22222E] bg-[#101018] text-[10px]">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-[#AAAAAA]">CLUSTER: US-WEST</span>
-            </div>
-            <span className="text-emerald-400 font-bold">99.99%</span>
-          </div>
-        </div>
+                  {/* Navigation Links */}
+                  <div>
+                    <p className="px-3 mb-2.5 text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-slate-400">
+                      Platform Control
+                    </p>
+                    <nav className="space-y-1">
+                      {navigation.map((item) => {
+                        const Icon = item.icon;
+                        const isActive = pathname === item.href;
+                        return (
+                          <Link
+                            key={item.name}
+                            href={item.href}
+                            onClick={onCloseMobile}
+                            className={cn(
+                              "flex items-center gap-3 rounded-full transition-all text-sm tracking-[-0.01em]",
+                              isActive
+                                ? "bg-[#E35D3E] text-white font-bold p-1.5 pr-4 shadow-[0_8px_20px_-6px_rgba(227,93,62,0.55)]"
+                                : "text-slate-700 hover:text-[#111111] hover:bg-slate-50 font-semibold px-3 py-2"
+                            )}
+                          >
+                            {isActive ? (
+                              <span className="w-7 h-7 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0">
+                                <Icon className="w-3.5 h-3.5" />
+                              </span>
+                            ) : (
+                              <Icon className="w-4 h-4 text-slate-400 shrink-0" />
+                            )}
+                            <span className="truncate">{item.name}</span>
+                          </Link>
+                        );
+                      })}
+                    </nav>
+                  </div>
+                </div>
 
-        {/* Navigation Links */}
-        <nav className="p-2.5 space-y-0.5">
-          {navigation.map((item) => {
-            const Icon = item.icon;
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.name}
-                href={item.href}
-                onClick={onCloseMobile}
-                className={cn(
-                  "flex items-center gap-2.5 px-3 py-2 text-xs transition-colors",
-                  isActive
-                    ? "bg-[#222230] text-white font-bold border-l-2 border-white"
-                    : "text-[#888899] hover:text-white hover:bg-[#181822]"
-                )}
-              >
-                <Icon className={cn("w-3.5 h-3.5", isActive ? "text-white" : "text-[#666677]")} />
-                <span>{item.name}</span>
-              </Link>
-            );
-          })}
-        </nav>
-      </div>
+                  {/* Bottom Workspace & Account Controls */}
+                  <div className="pt-4 border-t border-slate-100 space-y-1">
+                    <p className="px-3 mb-2 text-[0.6875rem] font-bold uppercase tracking-[0.12em] text-slate-400">
+                      Workspace
+                    </p>
 
-      {/* Admin User Status & Switch to Customer Portal */}
-      <div className="p-3 border-t border-[#22222E] bg-[#12121A] space-y-2">
-        <Link
-          href="/dashboard"
-          className="flex items-center justify-between p-2 bg-[#1A1A24] hover:bg-[#242432] border border-[#2E2E3E] transition-colors text-xs text-white"
-        >
-          <div className="flex items-center gap-2">
-            <ArrowLeft className="w-3.5 h-3.5 text-[#888899]" />
-            <span className="font-bold">Customer Portal</span>
-          </div>
-          <span className="text-[9px] text-[#777788] uppercase">Exit Admin</span>
-        </Link>
+                    <Link
+                      href="/admin/settings"
+                      onClick={onCloseMobile}
+                      className={cn(
+                        "flex items-center gap-3 rounded-full transition-all text-sm tracking-[-0.01em]",
+                        pathname === "/admin/settings"
+                          ? "bg-[#E35D3E] text-white font-bold p-1.5 pr-4 shadow-[0_8px_20px_-6px_rgba(227,93,62,0.55)]"
+                          : "text-slate-700 hover:text-[#111111] hover:bg-slate-50 font-semibold px-3 py-2"
+                      )}
+                    >
+                      {pathname === "/admin/settings" ? (
+                        <span className="w-7 h-7 rounded-full bg-[#111111] text-white flex items-center justify-center shrink-0">
+                          <Settings className="w-3.5 h-3.5" />
+                        </span>
+                      ) : (
+                        <Settings className="w-4 h-4 text-slate-400 shrink-0" />
+                      )}
+                      <span>Admin Settings</span>
+                    </Link>
 
-        <div className="px-2 py-1 text-[10px] text-[#777788] truncate">
-          <span className="block text-[#555566] text-[8px] uppercase">OPERATOR IDENTITY</span>
-          <span className="text-white truncate font-mono">{adminEmail}</span>
-        </div>
-      </div>
-    </aside>
-  );
+                    <Link
+                      href="/dashboard"
+                      onClick={onCloseMobile}
+                      className="flex items-center gap-3 px-3 py-2 rounded-full text-sm font-semibold tracking-[-0.01em] text-slate-700 hover:text-[#111111] hover:bg-slate-50 transition-colors"
+                    >
+                      <ArrowLeft className="w-4 h-4 text-slate-400 shrink-0" />
+                      <span>Customer Portal</span>
+                    </Link>
+
+                      <SignOutButton label="Log Out" />
+
+                      <div className="px-3 pt-2 mt-1 border-t border-slate-100">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                          Operator
+                        </p>
+                        <p className="text-xs font-medium text-slate-600 truncate mt-0.5">
+                          {adminEmail}
+                        </p>
+                      </div>
+                    </div>
+                  </aside>
+                  );
 }

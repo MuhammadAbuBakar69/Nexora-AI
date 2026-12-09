@@ -22,30 +22,30 @@ export const buttonVariants = ({
   className?: string;
 } = {}) => {
   const baseStyles =
-    "inline-flex items-center justify-center font-mono font-bold uppercase select-none disabled:opacity-50 disabled:pointer-events-none transition-colors cursor-pointer";
+  "inline-flex items-center justify-center rounded-full font-sans font-semibold select-none disabled:opacity-50 disabled:pointer-events-none transition-colors cursor-pointer";
 
   const sizeStyles = {
-    sm: "text-[11px] px-3 py-1.5 h-8 gap-1.5 tracking-wider border",
-    md: "text-xs px-4 py-2 h-9 gap-2 tracking-wider border",
-    lg: "text-xs px-6 py-3 h-11 gap-2.5 tracking-wider border",
-    icon: "w-8 h-8 p-0 border",
+    sm: "text-xs px-3.5 py-1.5 h-8 gap-1.5 border",
+    md: "text-xs px-4 py-2 h-9 gap-2 border",
+    lg: "text-sm px-6 py-3 h-11 gap-2 border",
+    icon: "w-9 h-9 p-0 border",
   };
 
   const variantStyles = {
     primary:
-      "bg-[#111111] text-white border-[#111111] hover:bg-[#2A2A2A] hover:border-[#2A2A2A]",
+    "bg-[#111111] text-white border-[#111111] hover:bg-slate-800 hover:border-slate-800 shadow-2xs",
     violet:
-      "bg-[#5533FF] text-white border-[#5533FF] hover:bg-[#4422EE]",
+    "bg-[#E35D3E] text-white border-[#E35D3E] hover:bg-[#cf5134] shadow-2xs",
     secondary:
-      "bg-white text-[#111111] border-[#E2E2DA] hover:bg-[#F6F6F3] hover:border-[#111111]",
+    "bg-white text-[#111111] border-slate-200/90 hover:bg-slate-50 hover:border-slate-300 shadow-2xs",
     outline:
-      "bg-transparent text-[#111111] border-[#E2E2DA] hover:bg-white hover:border-[#111111]",
+    "bg-white text-slate-700 border-slate-200/90 hover:bg-slate-50 hover:text-[#111111] hover:border-slate-300",
     ghost:
-      "bg-transparent text-[#555562] border-transparent hover:bg-white hover:text-[#111111] hover:border-[#E2E2DA]",
+    "bg-transparent text-slate-600 border-transparent hover:bg-slate-100/80 hover:text-[#111111]",
     danger:
       "bg-rose-600 text-white border-rose-600 hover:bg-rose-700",
     dark:
-      "bg-[#111111] text-white border-[#333333] hover:bg-black",
+    "bg-[#111111] text-white border-[#111111] hover:bg-black",
   };
 
   return cn(baseStyles, sizeStyles[size], variantStyles[variant], className);
