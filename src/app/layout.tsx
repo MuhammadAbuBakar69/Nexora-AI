@@ -24,6 +24,12 @@ export const metadata: Metadata = {
     shortcut: `${basePath}/favicon.ico?v=4`,
     apple: `${basePath}/apple-icon.png?v=4`,
   },
+  verification: {
+    google: [
+      "cEPtl2j7WYbzBj7oMv1go2-OYR_ZiLx6FwGCOs9j5OU",
+      "zaiWXeXkzBhk1BPYNslIk_GwfLj4pXOGay9AwqVXvSU",
+    ],
+  },
 };
 
 export default function RootLayout({
