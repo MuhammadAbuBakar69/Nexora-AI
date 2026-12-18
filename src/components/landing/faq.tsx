@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import { SITE_TEXT } from "@/content/site-text";
+import { GsapSplitText } from "@/components/animations/gsap-split-text";
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -19,9 +20,10 @@ export function FaqSection() {
           <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-slate-700 shadow-2xs mb-4">
             <span>Common Questions</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
-            {SITE_TEXT.faq.heading}
-          </h2>
+          <GsapSplitText
+            text={SITE_TEXT.faq.heading}
+            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight"
+          />
           <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.faq.subtitle}
           </p>

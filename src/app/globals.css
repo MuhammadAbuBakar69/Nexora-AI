@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  --in-oklab: ;
   --font-sans: 'Inter';
   --font-mono: 'JetBrains Mono';
   --bg-primary: #FFFFFF;
@@ -83,6 +84,28 @@
 /* Radiant hero glow utility */
 .bg-hero-glow {
   background: radial-gradient(circle at 50% 20%, rgba(117, 87, 255, 0.15) 0%, rgba(180, 163, 255, 0.08) 40%, transparent 75%);
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+/* Off-white surface with subtle purple-tinted gradient for post-hero sections */
+.bg-nexora-lavender-surface {
+  background-color: #fbfaff;
+  background-image:
+    radial-gradient(ellipse 75% 42% at 85% 6%, rgba(139, 92, 246, 0.09) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 38% at 12% 38%, rgba(167, 139, 250, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 42% at 82% 72%, rgba(139, 92, 246, 0.07) 0%, transparent 65%),
+    linear-gradient(
+      180deg var(--in-oklab),
+      #fcfbff 0%,
+      #f6f2ff 32%,
+      #faf8ff 68%,
+      #f4effe 100%
+    );
 }
 
 /* Native Scroll-Driven Entry Reveal (Progressive Enhancement per modern-web-guidance) */

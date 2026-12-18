@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { animate } from "animejs";
 import { Copy, Check, ArrowRight, Terminal } from "lucide-react";
+import { GsapSplitText } from "@/components/animations/gsap-split-text";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -133,9 +134,10 @@ export function DeveloperSection() {
             <Terminal className="w-3.5 h-3.5" />
             <span>{SITE_TEXT.developerSection.badge}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-slate-900 leading-[1.12] mb-4">
-            {SITE_TEXT.developerSection.heading}
-          </h2>
+          <GsapSplitText
+            text={SITE_TEXT.developerSection.heading}
+            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-slate-900 leading-[1.12] mb-4"
+          />
           <p className="text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.developerSection.subtitle}
           </p>

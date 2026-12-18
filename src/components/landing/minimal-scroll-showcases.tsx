@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, CheckCircle2, Globe2, Shield, Sparkles } from "lucide-react";
 import { SITE_TEXT } from "@/content/site-text";
+import { GsapSplitText } from "@/components/animations/gsap-split-text";
 
 const EDGE_NODES = [
   { region: "US-East • Virginia", code: "iad-01", ttft: "14 ms", status: "Optimal" },
@@ -77,11 +78,13 @@ export function EdgeParallaxSection() {
 
           <div className="rounded-3xl bg-white/95 backdrop-blur-md border border-slate-200/90 p-6 sm:p-7 shadow-[0_18px_46px_rgba(15,23,42,0.06)] space-y-5">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
-                {SITE_TEXT.edgeParallax.headingLine1}
-                <br />
-                {SITE_TEXT.edgeParallax.headingLine2}
-              </h2>
+              <GsapSplitText
+                lines={[
+                  SITE_TEXT.edgeParallax.headingLine1,
+                  SITE_TEXT.edgeParallax.headingLine2,
+                ]}
+                className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight"
+              />
 
               <p className="mt-3 text-base font-medium text-slate-600 leading-[1.65] max-w-lg">
                 {SITE_TEXT.edgeParallax.subtitle}

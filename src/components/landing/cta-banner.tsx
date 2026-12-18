@@ -6,6 +6,7 @@ import { SITE_TEXT } from "@/content/site-text";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Sparkles, Terminal } from "lucide-react";
+import { GsapSplitText } from "@/components/animations/gsap-split-text";
 
 export function CtaBanner() {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -59,9 +60,10 @@ export function CtaBanner() {
                 <span>{SITE_TEXT.ctaBanner.badge}</span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight mb-4">
-                {SITE_TEXT.ctaBanner.heading}
-              </h2>
+              <GsapSplitText
+                text={SITE_TEXT.ctaBanner.heading}
+                className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight mb-4"
+              />
 
               <p className="text-base font-medium text-slate-600 leading-[1.65] mb-8">
                 {SITE_TEXT.ctaBanner.subtitle}

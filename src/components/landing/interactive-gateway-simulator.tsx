@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Play, Check, RotateCw, Copy, Sparkles } from "lucide-react";
 import { SITE_TEXT } from "@/content/site-text";
+import { GsapSplitText } from "@/components/animations/gsap-split-text";
 
 export function InteractiveGatewaySimulator() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -100,9 +101,10 @@ export function InteractiveGatewaySimulator() {
             <Sparkles className="w-3.5 h-3.5 text-sky-600" />
             <span>{SITE_TEXT.simulator.badge}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
-            {SITE_TEXT.simulator.heading}
-          </h2>
+          <GsapSplitText
+            text={SITE_TEXT.simulator.heading}
+            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight"
+          />
           <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.simulator.subtitle}
           </p>

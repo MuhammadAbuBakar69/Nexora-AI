@@ -23,11 +23,12 @@ import { InteractiveGatewaySimulator } from "@/components/landing/interactive-ga
 import { PricingPreview } from "@/components/landing/pricing-preview";
 import { FaqSection } from "@/components/landing/faq";
 import { CtaBanner } from "@/components/landing/cta-banner";
-import GhostFibers from "@/components/ui/ghost-fibers";
+import { LocomotiveScrollProvider } from "@/components/animations/locomotive-scroll-provider";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <LocomotiveScrollProvider>
+      <div className="min-h-screen flex flex-col bg-white">
 
       <Navbar />
 
@@ -38,31 +39,8 @@ export default function HomePage() {
         {/* 2. 2x2 Metrics Grid with GSAP Counters */}
         <MetricsSection />
 
-        {/* 3–16. Shared GhostFibers WebGL2 backdrop starting at Request Lifecycle */}
-        <div className="relative bg-white overflow-x-clip">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none sticky top-0 z-0 h-screen -mb-[100vh] w-full overflow-hidden"
-          >
-            <GhostFibers
-              glowColor="#3B6EFF"
-              lineColor="#2557F5"
-              secondaryColor="#7DD3FC"
-              layers={3}
-              twist={1.2}
-              threads={72}
-              fiberStyle="dots"
-              depthOfField={0.85}
-              hoverEffect="focus"
-              intro={true}
-              mouseInteraction={true}
-              lightMode={true}
-              brightness={0.42}
-              grain={0.02}
-              vignette={0.35}
-            />
-          </div>
-
+        {/* 3–16. Off-white with subtle purple-tinted gradient starting at Request Lifecycle */}
+        <div className="relative bg-nexora-lavender-surface overflow-x-clip">
           <div className="relative z-10">
             {/* 3. Scroll-Driven 4-Stage Gateway Request Lifecycle (Scrollytelling) */}
             <ScrollStorySection />
@@ -114,6 +92,7 @@ export default function HomePage() {
       </main>
 
       <Footer />
-    </div>
+      </div>
+    </LocomotiveScrollProvider>
   );
 }

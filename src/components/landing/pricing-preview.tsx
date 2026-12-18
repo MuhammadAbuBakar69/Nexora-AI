@@ -6,6 +6,7 @@ import { Check, ArrowRight, CreditCard } from "lucide-react";
 import { QuotaQuoteCalculator } from "@/components/dashboard/quota-quote-calculator";
 import { SadaPayCheckoutModal } from "@/components/dashboard/sadapay-checkout-modal";
 import { SITE_TEXT } from "@/content/site-text";
+import { GsapSplitText } from "@/components/animations/gsap-split-text";
 
 export function PricingPreview() {
   const [activeTab, setActiveTab] = useState<"tiers" | "calculator">("calculator");
@@ -30,9 +31,10 @@ export function PricingPreview() {
             <span>{SITE_TEXT.pricing.badge}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
-            {SITE_TEXT.pricing.heading}
-          </h2>
+          <GsapSplitText
+            text={SITE_TEXT.pricing.heading}
+            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight"
+          />
           <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.pricing.subtitle}
           </p>

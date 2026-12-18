@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { SITE_TEXT } from "@/content/site-text";
 import { NexoraLogoMark } from "@/components/layout/nexora-logo";
+import { GsapSplitText } from "@/components/animations/gsap-split-text";
 
 /* ============================================================================
    1. SPLIT WORKSPACE SHOWCASE ("Your all-in-one AI gateway workspace")
@@ -66,11 +67,13 @@ export function WorkspaceSplitSection() {
           <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-200/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-sky-700 shadow-2xs mb-4">
             <span>Gateway Workspace</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
-            {SITE_TEXT.workspaceSplit.headingLine1}
-            <br />
-            {SITE_TEXT.workspaceSplit.headingLine2}
-          </h2>
+          <GsapSplitText
+            lines={[
+              SITE_TEXT.workspaceSplit.headingLine1,
+              SITE_TEXT.workspaceSplit.headingLine2,
+            ]}
+            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight"
+          />
           <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.workspaceSplit.subtitle}
           </p>
@@ -259,11 +262,13 @@ export function TabbedWorkflowSection() {
           <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-200/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-sky-700 shadow-2xs mb-4">
             <span>Workflow Engine</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
-            {SITE_TEXT.tabbedWorkflow.headingLine1}
-            <br />
-            {SITE_TEXT.tabbedWorkflow.headingLine2}
-          </h2>
+          <GsapSplitText
+            lines={[
+              SITE_TEXT.tabbedWorkflow.headingLine1,
+              SITE_TEXT.tabbedWorkflow.headingLine2,
+            ]}
+            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight"
+          />
           <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.tabbedWorkflow.subtitle}
           </p>
@@ -393,11 +398,13 @@ export function ThreeCardFeatureGrid() {
           <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-200/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-sky-700 shadow-2xs mb-4">
             <span>Core Primitives</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
-            {SITE_TEXT.threeCardGrid.headingLine1}
-            <br />
-            {SITE_TEXT.threeCardGrid.headingLine2}
-          </h2>
+          <GsapSplitText
+            lines={[
+              SITE_TEXT.threeCardGrid.headingLine1,
+              SITE_TEXT.threeCardGrid.headingLine2,
+            ]}
+            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight"
+          />
           <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.threeCardGrid.subtitle}
           </p>
@@ -546,9 +553,10 @@ export function IntegrationsSplitSection() {
           <div className="inline-flex items-center gap-2 rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-sky-700">
             <span>Ecosystem &amp; Rails</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
-            {SITE_TEXT.integrationsSplit.heading}
-          </h2>
+          <GsapSplitText
+            text={SITE_TEXT.integrationsSplit.heading}
+            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight"
+          />
           <p className="text-base font-medium text-slate-600 leading-[1.65]">
             {SITE_TEXT.integrationsSplit.subtitle}
           </p>
@@ -636,11 +644,13 @@ export function ConsoleShowcaseSection() {
           <div className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-200/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-widest text-sky-700 shadow-2xs mb-4">
             <span>Client Console</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight">
-            {SITE_TEXT.consoleShowcase.headingLine1}
-            <br />
-            {SITE_TEXT.consoleShowcase.headingLine2}
-          </h2>
+          <GsapSplitText
+            lines={[
+              SITE_TEXT.consoleShowcase.headingLine1,
+              SITE_TEXT.consoleShowcase.headingLine2,
+            ]}
+            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-[#0F172A] leading-tight"
+          />
           <p className="mt-3.5 text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.consoleShowcase.subtitle}
           </p>
@@ -664,6 +674,8 @@ export function ConsoleShowcaseSection() {
         {/* Clean Light Dashboard Mockup Window */}
         <div
           ref={previewRef}
+          data-scroll
+          data-scroll-speed="0.06"
           className="relative rounded-3xl border border-slate-200/95 bg-white shadow-[0_28px_75px_-18px_rgba(15,23,42,0.18)] overflow-hidden"
         >
           {/* Window Chrome */}

@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ShieldCheck, Lock, Key, Server, EyeOff, FileText, Check } from "lucide-react";
 import { SITE_TEXT } from "@/content/site-text";
+import { GsapSplitText } from "@/components/animations/gsap-split-text";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -102,9 +103,10 @@ export function SecurityComplianceSection() {
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>{SITE_TEXT.securityCompliance.badge}</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-slate-900 leading-[1.12] mb-4">
-            {SITE_TEXT.securityCompliance.heading}
-          </h2>
+          <GsapSplitText
+            text={SITE_TEXT.securityCompliance.heading}
+            className="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-slate-900 leading-[1.12] mb-4"
+          />
           <p className="text-base font-medium text-slate-700 leading-[1.65]">
             {SITE_TEXT.securityCompliance.subtitle}
           </p>
