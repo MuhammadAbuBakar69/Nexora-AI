@@ -69,35 +69,57 @@ export async function POST(request: Request) {
         ? "https://api.getsafepay.com"
         : "https://sandbox.api.getsafepay.com";
 
-    const initRes = await fetch(`${apiBase}/order/v1/init`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-SFPY-MERCHANT-SECRET": secretKey,
-      },
-      body: JSON.stringify({
-        client: apiKey,
-        amount: amountPkr,
-        currency: "PKR",
-        environment: env,
+    // Step 1: Initialize Payments 2.0 tracker session (/order/v1/init was retired with 404).
+    // Safepay's v3 session API expects amounts in the lowest currency denomination (paisas for PKR).
+    const [initRes, passportRes] = await Promise.all([
+      fetch(`${apiBase}/order/payments/v3/`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-SFPY-MERCHANT-SECRET": secretKey,
+        },
+        body: JSON.stringify({
+          merchant_api_key: apiKey,
+          intent: "CYBERSOURCE",
+          mode: "payment",
+          currency: "PKR",
+          amount: amountPkr * 100,
+          metadata: {
+            plan: planName,
+            tier,
+          },
+        }),
       }),
-    });
+      fetch(`${apiBase}/client/passport/v1/token`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-SFPY-MERCHANT-SECRET": secretKey,
+        },
+      }),
+    ]);
 
     const initData = await initRes.json().catch(() => null);
-    const tracker = initData?.data?.token;
+    const passportData = await passportRes.json().catch(() => null);
+    const tracker: string | undefined =
+      initData?.data?.tracker?.token || initData?.data?.token;
+    const tbt: string | undefined =
+      typeof passportData?.data === "string"
+        ? passportData.data
+        : passportData?.data?.token;
 
     if (!initRes.ok || !tracker) {
       const errorList = Array.isArray(initData?.status?.errors)
         ? initData.status.errors
-          .map((item: unknown) =>
-            typeof item === "string"
-              ? item
-              : typeof item === "object" && item && "message" in item
-                ? String((item as { message: unknown }).message)
-                : JSON.stringify(item)
-          )
-          .filter(Boolean)
-          .join("; ")
+            .map((item: unknown) =>
+              typeof item === "string"
+                ? item
+                : typeof item === "object" && item && "message" in item
+                  ? String((item as { message: unknown }).message)
+                  : JSON.stringify(item)
+            )
+            .filter(Boolean)
+            .join("; ")
         : "";
       const detail = [initData?.status?.message, errorList].filter(Boolean).join(" — ");
       return NextResponse.json(
@@ -105,6 +127,15 @@ export async function POST(request: Request) {
           error:
             detail ||
             `Safepay rejected the checkout initialization request (HTTP ${initRes.status}).`,
+        },
+        { status: 502 }
+      );
+    }
+
+    if (!passportRes.ok || !tbt) {
+      return NextResponse.json(
+        {
+          error: `Safepay rejected client session authentication (HTTP ${passportRes.status}).`,
         },
         { status: 502 }
       );
@@ -141,17 +172,20 @@ export async function POST(request: Request) {
 
     const checkoutBase =
       env === "production"
-        ?"https://getsafepay.com/checkout"
-        : "https://sandbox.api.getsafepay.com/checkout";
+        ? "https://getsafepay.com/embedded/"
+        : "https://sandbox.api.getsafepay.com/embedded/";
 
-    const checkoutUrl =
-      `${checkoutBase}?env=${env}` +
-      `&beacon=${encodeURIComponent(tracker)}` +
-      `&source=custom` +
-      `&order_id=${encodeURIComponent(tx.id)}` +
-      `&webhooks=true` +
-      `&redirect_url=${encodeURIComponent(redirectUrl)}` +
-      `&cancel_url=${encodeURIComponent(cancelUrl)}`;
+    const checkoutParams = new URLSearchParams({
+      environment: env,
+      tracker,
+      tbt,
+      source: "hosted",
+      order_id: tx.id,
+      redirect_url: redirectUrl,
+      cancel_url: cancelUrl,
+    });
+
+    const checkoutUrl = `${checkoutBase}?${checkoutParams.toString()}`;
 
     return NextResponse.json({
       checkoutUrl,

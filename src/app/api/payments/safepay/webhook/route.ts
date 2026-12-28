@@ -36,8 +36,11 @@ export async function POST(request: Request) {
 
     const event = JSON.parse(rawBody);
     const eventType: string = event?.type || event?.data?.state || "";
+    const rawTracker = event?.data?.tracker;
     const tracker: string | undefined =
-      event?.data?.tracker || event?.data?.token || event?.tracker;
+      (typeof rawTracker === "string" ? rawTracker : rawTracker?.token) ||
+      event?.data?.token ||
+      event?.tracker;
 
     if (!tracker) {
       return NextResponse.json({ received: true });
