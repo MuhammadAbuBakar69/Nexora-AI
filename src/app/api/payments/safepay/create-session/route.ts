@@ -84,10 +84,6 @@ export async function POST(request: Request) {
           mode: "payment",
           currency: "PKR",
           amount: amountPkr * 100,
-          metadata: {
-            plan: planName,
-            tier,
-          },
         }),
       }),
       fetch(`${apiBase}/client/passport/v1/token`, {
