@@ -45,33 +45,50 @@ export default function RootLayout({
     >
       <head>
         <link rel="stylesheet" href={`${basePath}/fonts/fonts.css`} />
-      </head>
-      <body
-        className="min-h-screen bg-white text-[#0F172A] antialiased selection:bg-sky-100 selection:text-sky-900 font-sans"
-        suppressHydrationWarning
-      >
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 if (typeof window === 'undefined') return;
+                function isExtensionSource(text) {
+                  return typeof text === 'string' && (
+                    text.indexOf('chrome-extension://') !== -1 ||
+                    text.indexOf('moz-extension://') !== -1 ||
+                    text.indexOf('safari-extension://') !== -1
+                  );
+                }
+                window.addEventListener('error', function(event) {
+                  var stack = event && event.error && event.error.stack;
+                  if (isExtensionSource(event && event.filename) || isExtensionSource(stack)) {
+                    event.preventDefault();
+                    if (typeof event.stopImmediatePropagation === 'function') {
+                      event.stopImmediatePropagation();
+                    }
+                  }
+                }, true);
                 window.addEventListener('unhandledrejection', function(event) {
                   var r = event && event.reason;
+                  var stack = r && r.stack;
                   if (
                     r instanceof Event ||
+                    isExtensionSource(stack) ||
                     (r && typeof r === 'object' && ('isTrusted' in r || 'target' in r || 'currentTarget' in r))
                   ) {
                     event.preventDefault();
                     if (typeof event.stopImmediatePropagation === 'function') {
                       event.stopImmediatePropagation();
                     }
-                    console.warn('[Nexora Shield] Intercepted non-Error unhandled rejection:', r);
                   }
                 }, true);
               })();
             `,
           }}
         />
+      </head>
+      <body
+        className="min-h-screen bg-white text-[#0F172A] antialiased selection:bg-sky-100 selection:text-sky-900 font-sans"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>
